@@ -19,6 +19,16 @@ The sections follow the calculations that use each source. Entries link to the p
 - <a id="Thebaud2020"></a>`Thebaud2020` · Thébaud et al. (2020). [Success and breakdown of the T-matrix approximation for phonon-disorder scattering](https://doi.org/10.1103/PhysRevB.102.094206). Physical Review B **102**, 094206.
 - <a id="Zhang2026"></a>`Zhang2026` · Zhang et al. (2026). [Phonon Spectral Functions in Harmonic Mass-disordered Alloys: the Coherent Potential Approximation and Cluster Extensions](https://doi.org/10.48550/arXiv.2612.02933). arXiv preprint 2612.02933.
 
+## Inverse moments, identifiability and polarization probes
+
+- <a id="Bosak2008"></a>`Bosak2008` · Bosak and Chernyshov (2008). [On model-free reconstruction of lattice dynamics from thermal diffuse scattering](https://doi.org/10.1107/S0108767308020060). Acta Crystallographica Section A Foundations of Crystallography **64**, 598–600.
+- <a id="Spalt1988"></a>`Spalt1988` · Spalt et al. (1988). [Coherent x-ray scattering by phonons: Determination of phonon eigenvectors](https://doi.org/10.1103/PhysRevLett.60.1868). Physical Review Letters **60**, 1868–1871.
+- <a id="Li2010"></a>`Li2010` · Li et al. (2010). [A generalized flexibility matrix based approach for structural damage detection](https://doi.org/10.1016/j.jsv.2010.05.024). Journal of Sound and Vibration **329**, 4583–4587.
+- <a id="Sun2022"></a>`Sun2022` · Sun et al. (2022). [Structural Damage Assessment Using Multiple-Stage Dynamic Flexibility Analysis](https://doi.org/10.3390/aerospace9060295). Aerospace **9**, 295.
+- <a id="Bhatia2000"></a>`Bhatia2000` · Bhatia and Davis (2000). [A Better Bound on the Variance](https://doi.org/10.1080/00029890.2000.12005203). The American Mathematical Monthly **107**, 353–357.
+- <a id="Wang2026"></a>`Wang2026` · Wang et al. (2026). [Inelastic neutron scattering signatures of chiral phonons](https://doi.org/10.1103/nmdy-9tkl). Physical Review B **114**, 034302.
+- <a id="Grimes2026"></a>`Grimes2026` · Grimes et al. (2026). [Electric-field switching of g-wave phonon chirality in ferroelectric BaTiO3](https://doi.org/10.1038/s41563-026-02737-w). Nature Materials.
+
 ## Diamond isotopes and Weyl phonons
 
 - <a id="Hass1991"></a>`Hass1991` · Hass et al. (1991). [Effects of isotopic disorder on the phonon spectrum of diamond](https://doi.org/10.1103/PhysRevB.44.12046). Physical Review B **44**, 12046–12049.
@@ -75,4 +85,4 @@ The sections follow the calculations that use each source. Entries link to the p
 - [NIST isotopic compositions of carbon](https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=6) supplies the central masses. No mass uncertainty is propagated.
 - [Phonix v2026.03.28, pinned dataset](https://huggingface.co/datasets/phonix-db/phonix-full/tree/a2a9dfc422a088003b05a9dfd45396d0b233a872) supplies the archived harmonic blocks. The newer release changes some identifiers and non-analytic corrections. See the [replication records](replication.md) for the frozen selection.
 - [Carbon inputs, pseudopotential hashes and versions](../data/carbon/README.md) and [Phonopy data records](../data/sources.csv) identify individual numerical inputs. See also the [CP2K documentation on grid cutoffs](https://manual.cp2k.org/cp2k-2025_1-branch/methods/dft/cutoff.html).
-- [Scope of the isotope literature comparison](isotopes.md#scope-of-the-literature-check) · [Order and correlations](isotope-order.md#relation-to-earlier-work) · [Supercell design](prior-art.md).
+- [Scope of the isotope literature comparison](isotopes.md#scope-of-the-literature-check) · [Order and correlations](isotope-order.md#relation-to-earlier-work) · [Circular spectra](circular.md) · [Self-calibration](self-calibration.md) · [Supercell design](prior-art.md).

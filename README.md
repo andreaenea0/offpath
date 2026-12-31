@@ -1,8 +1,37 @@
 # OffPath
 
-**What can a phonon spectrum hide?** OffPath connects atomic force constants to questions about isotope order, topological crossings and lattice stability. Each result comes with the input data, a derivation and a calculation you can repeat offline.
+**How much of a crystal can you reconstruct from its phonons?** OffPath gives constructive answers for isotope order, topological crossings and lattice stability, with the proofs, force constants and numerical checks alongside each result.
 
-[Isotope order](docs/isotope-order.md) · [Weyl phonons](docs/isotopes.md) · [Silicon stability](docs/stability.md) · [Audit a Phonopy file](#audit-your-calculation) · [Results](docs/results.md) · [References](docs/references.md)
+[Inverse problem](docs/circular.md) · [Diamond lattices](docs/diamond-lift.md) · [Weyl phonons](docs/isotopes.md) · [Silicon stability](docs/stability.md) · [Phonopy tools](#audit-your-calculation) · [Bibliography](docs/references.md)
+
+## Which sublattice carries the lighter isotope?
+
+Take a diamond lattice with more ¹²C on sublattice A than on B. Invert the isotope pattern about the midpoint of a bond. Now B is richer in ¹²C. Every phonon frequency stays fixed, as does every real linear intensity of the equal-weight coherent displacement. When the circular response is nonzero, its sign tells the twins apart.
+
+![The spectra of inversion twins and the result of removing each of 270 lines in turn.](docs/figures/circular.png)
+
+**a** In a simulated 90-atom sample, the two linear spectra coincide and their circular differences have opposite signs. **b** Remove one frequency at a time. Summing the remaining lines gives the wrong sign in 28 cases. With the parent response and bulk composition known, two moment bounds recover the correct order in all 270 cases. [Proof and missing-band tests](docs/circular.md)
+
+### What if the forces are unknown?
+
+Looking in different Brillouin zones changes the relative phase of the two sites. At one reduced wavevector, in a harmonic model where isotopes change only the masses, there is a sharp distinction.
+
+* **Two phase classes can fail even with every spectral line.** For any fixed pair we construct two positive parent matrices with opposite isotope orders, identical frequencies and identical complex displacement tensors at both phases. The example extends to [stable, finite-range lattices with full diamond symmetry](docs/diamond-lift.md).
+* **Three phase classes suffice under a rank condition and nonzero circular contrast.** Eighteen ideal longitudinal spectra recover the parent matrix at that wavevector. One signed circular integral then gives the order. The [reconstruction](docs/self-calibration.md) was tested on 2,048 simulated cases from eight sets of carbon inputs.
+
+[Two-phase proof](docs/two-phases.md) · [Three-phase reconstruction](docs/self-calibration.md) · [Numerical sensitivity](docs/self-calibration.md#the-signed-measurement-and-its-sensitivity) · [BibTeX](references.bib)
+
+The counterexample uses deliberately constructed interactions. The carbon calculations test the inverse with first-principles inputs. Relating the required absolute displacement weights to an experimental cross section remains open.
+
+```sh
+git clone https://github.com/andreaenea0/offpath.git
+cd offpath
+python -m pip install -e ".[phonopy,proof]"
+python research/two_phases.py
+python research/diamond_lift.py
+python research/self_calibration.py
+python research/twins.py
+```
 
 ## When a polarization estimate gives the wrong sign
 
@@ -15,15 +44,6 @@ In diamond, alternate ¹²C and ¹³C along one direction on sublattice A and a 
 The difference comes from spatial correlations. A spectral sum combining displacement and momentum recovers the imbalance exactly in the harmonic mass-only model. We checked the identities by diagonalising all 65,536 arrangements on 16 sites. The isotope patterns are theoretical. Experimental access to the required vector correlations is an open question.
 
 [Derivation and counterexample](docs/isotope-order.md) · [Raw calculations](data/carbon/README.md) · [Code](src/offpath/isotope.py) · [BibTeX](references.bib)
-
-```sh
-git clone https://github.com/andreaenea0/offpath.git
-cd offpath
-python -m pip install -e ".[phonopy,proof]"
-python research/isotope_order.py
-python research/one_pair.py
-python research/carbon.py --stars
-```
 
 ## Same frequencies everywhere. Opposite motion.
 

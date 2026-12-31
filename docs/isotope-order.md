@@ -10,7 +10,7 @@ In a harmonic mass-only model we can separate these two effects. **One spectral 
 
 **a** View along $x$. Circles denote A, squares B. Colour gives the isotope. Light lines connect equal-isotope rows in projection, with $y$ horizontal and $z$ vertical. **b** NC-PBE response at $q_\ast$. Exchanging the axes of modulation on A and B reverses the signed spectrum. A common modulation gives zero. **c** Start from the first arrangement and exchange one heavy A with one light B per periodic repeat. The dots are allowed even repeats, the curves give the analytic dependence on inverse size. At 1,024 atoms the estimates have opposite signs. [Regenerate the figure](../research/order_figure.py)
 
-This is a statement about **projected eigenvectors**, not a claim that a conventional intensity measurement determines the isotope pattern. The exact channel uses a displacement–momentum cross correlation. It requires more information than the ordinary mass-weighted spectral projection. The calculation does not establish that the ordered crystal's Weyl points survive random disorder.
+This is a statement about **projected eigenvectors**, not a claim that a conventional intensity measurement determines the isotope pattern. The exact first-moment channel below uses a displacement–momentum cross correlation. A [separate inverse-frequency identity](circular.md) needs only coherent circular displacement spectra when the folded force matrix is positive definite. It requires more information than the ordinary mass-weighted spectral projection. The calculation does not establish that the ordered crystal's Weyl points survive random disorder.
 
 ## A prospective test with no sublattice imbalance
 
