@@ -85,7 +85,12 @@ def gain_floor(first, field, ratio):
 
 
 def construct(row, field):
-    """A positive five-Gaussian kernel matching both complex harmonics at gain 1.70."""
+    """A positive five-Gaussian kernel matching both complex harmonics at gain 1.70.
+
+    These MHz shifts act on f - carrier(field), producing offsets about the
+    plotted reference. To use absolute lines, add reference - carrier(field)
+    to the shifts. Fig. 3 only supplies offsets about its plotted zero.
+    """
     even = 1.70
     areas = np.array([even, 3, 3 * even, 1])
     pre = areas @ sector_response(field) / areas.sum()

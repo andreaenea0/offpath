@@ -36,16 +36,16 @@ def matched(level=0.4):
     return ts, np.array([left, -1.0, 1 - left])
 
 
-def response(times, tensor=None, sigma=0.0, outer=OUTER):
+def response(times, tensor=None, sigma=0.0, outer=OUTER, *, shift=0.0):
     """Real Fourier response, rows indexed by PAIRS. Tensor=None is the secular model."""
     y = np.cos(pi * outer * times)
     r = []
     for k in range(4):
         if tensor is None:
-            r.append(np.cos(pi * SPLITTING_MHZ * times) ** k)
+            r.append(np.cos(pi * SPLITTING_MHZ * times) ** k * np.cos(2 * pi * shift * times))
         else:
             f, area = np.array(lines(k, tensor)).T
-            r.append(area @ np.cos(2 * pi * np.outer(f - carrier(), times)))
+            r.append(area @ np.cos(2 * pi * np.outer(f - carrier() + shift, times)))
     return np.array([r[k] * y**ell for k, ell in PAIRS]) * np.exp(
         -2 * (pi * sigma * times) ** 2
     )
@@ -206,6 +206,9 @@ def check():
         )
     time, w = np.array(ALL).T
     wrong = (response(time * 0.001, 1, 5, 13.7) @ w)[~FLAG].mean()
+    shifted = (response(time * 0.001, 3, 5, 14, shift=0.050) @ w)[~FLAG].mean()
+    assert shifted > 1.8e-6
+    print(f"+50 kHz frequency offset, parent score {shifted:.5g}")
     assert wrong > 9e-6
     print(f"13.7 MHz instead of 14 MHz, parent score {wrong:.5g}")
 

@@ -44,7 +44,7 @@ The last column takes the smallest bound over the surviving scenarios, using the
 
 ## A constructive alternative with random occupancy
 
-Now fix tensor 1 at its central values and restore equal initial populations. Give each centre of shell count $k$ a positive integrated contrast $d_k$. The underlying fractions remain $p_k=\binom3k/8$. The four sectors enter the signal with normalized weights $p_k d_k/\sum_j p_j d_j$. This describes both response and sampling biases that depend on $K$ alone.
+Now fix tensor 1 at its central values and restore equal weights for the separately area-normalized initial-state spectra. These are detected weights, which need not equal the physical spin populations. Give each centre of shell count $k$ a positive integrated contrast $d_k$. The underlying fractions remain $p_k=\binom3k/8$. The four sectors enter the signal with normalized weights $p_k d_k/\sum_j p_j d_j$. This describes both response and sampling biases that depend on $K$ alone.
 
 **Lower limit.** If $\max d_k/\min d_k\le R$, rescale the gains to the box $[1,R]^4$. The normalized spectra are in the convex hull of those at its sixteen vertices. To see this, express the unnormalized areas as a convex combination and reweight each vertex by its positive total area before normalizing. Take $\alpha=1$ above and maximize $|P_1|$ and $|P_3-P_1|$ over the vertices. At $R=1.665$ this requires $|C_3|\ge0.10401$ in Fig. 2(b), above 0.09723 even on the most permissive baseline. The same exclusion applies to all smaller $R$.
 
@@ -54,6 +54,8 @@ $$
 \frac{A}{2\pi}\arg(C_1/P_1) + (-22,-8,0,8,22)\ \text{MHz},
 \qquad A=131.14\ \text{MHz}.
 $$
+
+The returned centres act on the calculated offsets $\nu-\nu_{\rm carrier}(B)$ in MHz. They yield the plotted offsets about 16,100 MHz in Fig. 2(b) or about the plotted zero in Fig. 3. To add shifts to **absolute** theoretical frequencies for Fig. 2(b), first add $16100-\nu_{\rm carrier}(B)$ to the kernel centres. Fig. 3 supplies only relative frequencies. A translation of the kernel is free in the model.
 
 With the frequency convention of the [primary test](odmr.md#intensities), solve five real linear equations for the mixture weights. Require total mass one and the real and imaginary parts of $H_1=C_1/P_1$ and $H_3=C_3/P_3$. The [replay](../research/joint_harmonics.py) checks positivity, normalization and both reconstructed complex values. Across all twelve reductions and field choices the smallest component exceeds 0.006 and the absolute residuals are below $10^{-12}$ for the archived numbers. This uses double precision. It does not imply experimental accuracy of twelve decimal places.
 

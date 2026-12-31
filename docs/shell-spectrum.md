@@ -4,7 +4,7 @@
 
 A local probe can report a distribution of frequencies even when it cannot identify each centre's isotope environment. Does averaging destroy the ability to test the rule? In a two-shell model, **three Fourier samples of one spectrum suffice to decide whether $L=2K$ throughout the sampled population**. The mechanism is strict convexity. A more complete spin calculation breaks this three-sample test. We quantify what replacing it costs.
 
-Here $K=0,\ldots,3$ and $L=0,\ldots,6$ are heavy-carbon counts around the same vacancy, in the [three-site and six-site orbits](nv-parity.md#the-geometry). Their joint distribution is arbitrary. No independence of isotope labels is needed. A claim about every site requires positive sampling weight at every site. A quantitative claim about the fraction of sites requires uniform sampling.
+Here $K=0,\ldots,3$ and $L=0,\ldots,6$ are heavy-carbon counts around the same vacancy, in the [three-site and six-site orbits](nv-parity.md#the-geometry). Their joint distribution is arbitrary. No independence of isotope labels is needed. A claim about every site requires positive sampling weight at every site. A quantitative claim about the fraction of sites requires uniform sampling and equal detected area per centre, or independently corrected weights. With nonzero error, sufficiently rare violations may be undetectable.
 
 ## Matching three arguments
 
@@ -36,7 +36,7 @@ Keep the six independent outer spins and replace the inner cosines by the [first
 
 ## A filter that also detects extreme shell counts
 
-Let $r_k(t)$ be the real transform of the centred, unbroadened first-shell spectrum from the spin calculation, with equal initial populations. We compute each response
+Let $r_k(t)$ be the real transform of the centred, unbroadened first-shell spectrum from the spin calculation, with equal weights **after normalizing each initial state’s transition strengths**. This assumption concerns the detected mixture. We compute each response
 
 $$
 R_{k\ell}(t)=r_k(t)\cos^\ell(\pi B t)\exp(-2\pi^2\sigma^2t^2)
@@ -64,7 +64,9 @@ Separation uses $pm-2d$, rounded down. The sum of absolute weights is below 1.00
 
 **Between calibration points.** The replay evaluates the rounded filter at 81 points along each calibration axis. For $a=2\pi t$ and $z=\exp[-(4.9a)^2/2]$, the magnitudes of the second derivatives of $R$ with respect to $\sigma$ and $B$ are at most $z(a^2+5.1^2 a^4)$ and $9za^2$. The latter follows by writing the cosine power as the transform of a sum of at most six signs. Sum the bounds with absolute weights and use the linear interpolation remainder $h^2/8$ times each derivative bound. Bilinear interpolation is a succession of convex combinations, so the two errors add. This covers the rectangle analytically, conditional on the computed grid values. The eigensolves, grid evaluations and rounding checks are floating-point calculations.
 
-**Negative control.** With tensor 1, $\sigma=5$ MHz and $B=13.7$ MHz, the 28-sample filter scores a perfect half-filled parent at $9.71\times10^{-6}$, above its nominal null budget. The 13.7 MHz scale appears in [earlier multi-shell modelling](references.md#Jarmola2016). Uncontrolled outer couplings, populations or optical response can invalidate this test. [Existing ensemble data](odmr.md) already fail a simpler intensity check. We do not apply these filters to infer order from those spectra.
+**Carrier control.** The filter assumes exact centring at the calculated carrier. For tensor 3, $B=14$ MHz and $\sigma=5$ MHz, a common shift of just +50 kHz relative to this reference takes the 28-sample score of a clean half-filled parent to $1.88\times10^{-6}$, outside its allowed range. This affects real samples even though the [harmonic magnitudes](joint-harmonics.md) are insensitive to a common shift.
+
+**Outer coupling control.** With tensor 1, $\sigma=5$ MHz and $B=13.7$ MHz, the 28-sample filter scores a perfect half-filled parent at $9.71\times10^{-6}$, above its nominal null budget. The 13.7 MHz scale appears in [earlier multi-shell modelling](references.md#Jarmola2016). Uncontrolled outer couplings, populations or optical response can invalidate this test. [Existing ensemble data](odmr.md) already fail a simpler intensity check. We do not apply these filters to infer order from those spectra.
 
 ## Reproduce
 
