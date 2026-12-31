@@ -1,100 +1,60 @@
 # OffPath
 
-**How much of a phonon calculation can you recover from one displaced atom?**
+**Can two crystals have the same phonon dispersion along the entire standard path, yet disagree on stability?**
 
-In silicon, move one atom along $[111]$ in a **32-atom** supercell and calculate the forces for both signs. Those two force tables determine all **32 complex dynamical matrices** of the conventional **64-atom** calculation in the harmonic limit. Half the wavevectors are absent from the smaller cell.
+Yes, even if you also know the full complex dynamical matrix on **every cubic mirror plane**, two complete phonon grids and every derivative through order 17 at Γ. OffPath constructs a pair of finite harmonic models on the silicon lattice and proves where the first unstable mode appears.
 
-[Read the proof · PDF](docs/diamond.pdf) · [Use your own forces](docs/diamond.md#run-it-with-your-own-forces) · [Inspect the CP2K measurements](docs/silicon.md) · [Audit a Phonopy file](#audit-your-calculation) · [Prior work](docs/prior-art.md)
+[Check the proof](docs/stability.md) · [Inspect the CP2K forces](docs/mirror-forces.md) · [Audit a Phonopy file](#audit-your-calculation) · [Design a smaller cell](docs/diamond.md) · [All results](docs/results.md)
 
-![A 32-atom silicon prism, the sampled reciprocal layers and a direct test of the predicted response at all 16 missing wavevectors.](docs/figures/diamond.png)
+![Identical silicon path spectra, two pockets of negative squared frequency off the path, and a cut across the first instability.](docs/figures/instability.png)
 
-**a** The smaller cell contains one representative of each coloured site. **b** Its two sampled layers contain a representative of every symmetry orbit. **c** A separate 64-atom calculation measured the response to a z displacement. On the 16 missing points the relative error was **0.0162%**. Remove the local imaginary blocks and it rises to **3.09%**. Each row represents a pair of opposite points. [Protocol recorded before the check](https://github.com/andreaenea0/offpath/blob/cdee04a3f2de296f4eb7008523b844b930d43210/docs/diamond-protocol.md) · [Figure code](research/diamond_figure.py)
+**a** Both models give the same six branches. **b** A section through reciprocal space reveals two pockets with negative squared frequency. **c** The lowest branch touches zero away from the mirrors, then goes negative. The reference comes from CP2K. The additional interaction is constructed to test what the measurements can establish. **No instability of real silicon is inferred.**
 
-## How small can the cell be?
+## What would distinguish the two models?
 
-For an ideal diamond crystal with $n$ repeats of the conventional cell in each direction, the minimum volume of a **single periodic supercell** is one third of the original when $3$ divides $n$, and one half otherwise. The proof allows unlimited displacements in the competing cell. The construction needs one atom and one direction. No interaction cutoff enters.
+A single wavevector in a **14-atom** periodic cell suffices. Every smaller periodic cell is blind to this interaction, regardless of its shape or the displacement pattern. The conventional 64- and 216-atom cells are blind too. The distinction comes from which waves fit inside the cell.
 
-| Target grid | Full cell | Minimum cell | Independent test in Si |
-| --- | ---: | ---: | --- |
-| 32 matrices | 64 atoms | **32 atoms** | One column at 16 absent points · **0.0162%** error |
-| 108 matrices | 216 atoms | **72 atoms** | [36 entries at one absent point](docs/silicon.md#a-complete-off-cell-matrix) · **0.0114%** error |
+| Exact observations | Shortest invisible softening | First detecting probe, primitive fractions |
+| --- | ---: | --- |
+| All cubic mirror planes | $\sqrt{14}\,a$ | $(1,2,4)/6$ in 12 atoms |
+| All mirrors plus Γ–X–U and K–Γ–L–W–X | $\sqrt{21}\,a$ | $(4,3,2)/7$ in 14 atoms |
 
-Volume and computer time are different quantities. The reduced cells require more electronic k points for matched sampling. The theorem assumes ideal symmetry and exact harmonic response. The numerical tests compare finite displacements on matched electronic meshes and track changes under mesh refinement.
+Here $a$ is the conventional lattice constant. The range bounds apply to finite diamond-symmetric perturbations that can only soften the crystal. The W–L segment makes the difference between the two rows. [Derivation and scope](docs/stability.md#why-these-ranges-are-sharp)
+
+For the second row, normalise the softening to unit gain at the seven-cell probe. On the Si32 reference its first instability occurs between **12.713756 and 12.713757 THz²** of coupling, near conventional coordinates $(0.1662,0.3735,0.6396)$. The enclosure covers the continuous Brillouin zone. Changing the reference moves the threshold substantially more than the numerical proof tolerance. [All three enclosures](docs/stability.md#enclosing-the-first-instability)
 
 ```sh
 git clone https://github.com/andreaenea0/offpath.git
 cd offpath
 python -m pip install -e ".[phonopy,proof]"
-python research/diamond.py
-python research/silicon.py --export out/si
+python research/stability.py
+python research/onset.py
+python research/mirrors.py
 ```
 
-This replays the archived forces offline and checks every complex matrix after export. The Phonopy models are also available directly for [32 points](data/cp2k/silicon/phonopy_params.yaml) and [108 points](data/cp2k/silicon/108/phonopy_params.yaml). They use 864 and 108 primitive electronic k points respectively. [How to run CP2K from scratch](docs/silicon.md#reproduce) · [Which symmetries are essential?](docs/diamond.md#constructive-inverse-and-optimal-direction)
+These commands verify the archived rational energy identities, enclose the onset and replay the force calculations offline.
 
-## What can two entire reciprocal planes miss?
+**A check against new forces.** In 18 additional CP2K calculations, the best scalar correction predicts the wrong sign for the change in the lowest eigenvalue at all three probes. At the off-path point, 97.0% of the matrix residual survives the fit. [Raw forces, matched controls and limitations](docs/mirror-forces.md)
 
-On the CdGeO₃ lattice, **469 independent changes to the force constants** leave both planes exactly unchanged in a finite-range model. One well-chosen point detects every one of them with equal sensitivity. OffPath finds such gaps in reciprocal-space sampling and designs the supercells needed to test them.
+## What if the perturbation varies from atom to atom?
 
-[Read the proof · PDF](docs/four.pdf) · [New force measurements · PDF](docs/parity.pdf) · [17,364 supercells](docs/phonix.md) · [Audit a Phonopy file](#audit-your-calculation) · [Explore 149 structures](https://offpath.ableoasis34.chatgpt.site/#screen)
+For two families of local changes that leave uniform strain untouched, the full stability region has just **two straight edges** on each of the three reference models. One is set by a transverse L mode, the other by X. The bounds hold even when the changes break translation symmetry.
 
-![Opposite changes to four image blocks cancel on two reciprocal planes. A single point at one half, one half, one quarter has the highest worst-case sensitivity.](docs/figures/planes.png)
+![A 30-atom Gram certificate, the stability polygon for Si32 and the two transverse modes that soften together.](docs/figures/robustness.png)
 
-**a** Change the interaction of a pair of atoms with four images in neighbouring cells. **b** The alternating signs cancel on $h=0$ and $k=0$. Sampling those planes more densely cannot reveal the change. **c** At $(1/2,1/2,1/4)$ the two possible layers enter the real and imaginary parts separately. Every invisible perturbation has exactly twice its coefficient norm in the measured matrix. [Figure code](research/plane_figure.py)
+**a** A rational quadratic form on a finite patch proves a lattice-wide inequality. **b** The axes bound two local curvature energies. **c** At the corner, L and X both reach zero. The three rigid translations at Γ are retained throughout. [Definition, sharpness and independent verifier](docs/stability.md#a-local-proof-on-the-entire-lattice)
 
-## How many matrices do you need?
+## Designing a calculation
 
-**Four, even if you start without the planes.** In the primitive coordinates of [mp-2951](https://mdr.nims.go.jp/concern/datasets/8336h5937), measure
+| Goal | Reproducible result |
+| --- | --- |
+| Recover a prescribed grid in diamond | [One displaced atom in 32 atoms recovers all 32 matrices of a 64-atom calculation](docs/diamond.md) · [direct holdout error of 0.0162%](docs/silicon.md) |
+| Identify a finite-range force field | [Four matrices suffice for a constrained model of CdGeO₃. Any three leave at least 52 degrees of freedom](docs/four.md) |
+| Test a missing response with new forces | [A prediction within 1% in one entry leaves a 20% full-block discrepancy](docs/prediction.md) |
+| Change a cell without adding atoms | [4,459 alternative cells in a survey of 17,364 calculations](docs/phonix.md) |
+| Check whether a symmetry reduction is justified | [Imaginary same-site responses across 112 independent calculations](docs/replication.md) |
 
-$$
-(0,1,0)/3,\qquad(0,1,1)/3,\qquad(0,1,-1)/3,\qquad(2,2,1)/4.
-$$
-
-These four full complex matrices determine all 3,512 allowed ordered image blocks. Any three points leave at least 52 real degrees of freedom. [Construct a model difference invisible at your three points](research/blind.py) or [use the reconstruction API](docs/four.md#use-four-matrices).
-
-The proof assumes a hard 8.193 Å cutoff, transpose reciprocity, ideal C2/c covariance, local translation and rotation sum rules and a fixed global second moment. The four-point minimum holds from 8.09998 to 8.24272 Å. The cutoff is a hypothesis. A full matrix may require many electronic calculations.
-
-**Across seven geometries.** Once both planes are fixed, one sequence of additional measurements reaches the exact minimum on all seven archived structures. Under a common 8 Å cutoff and transpose reciprocity alone, LiAlSi₂O₆ needs two points while Si needs eleven. [Rank table and code](docs/transfer.md)
-
-**What changes with the assumptions?** With only transpose reciprocity, [six points are necessary and sufficient](docs/locality.md) and a 3 × 3 × 3 grid misses an oxygen interaction. The glide and rotation constraints remove that ambiguity. The uniform grid then works too. [Derivation](docs/four.pdf)
-
-**When the model is wrong.** Drop the outermost shell in the six-point CdGeO₃ fit. The relative matrix error at 128 held-out points is only 0.283%, yet the lowest signed frequency at $(1,1,-2)/8$ moves from −0.545 to −0.403 THz. A threshold of −0.5 THz now gives the opposite verdict there.
-
-## Can the missing interaction predict a new measurement?
-
-On CdGeO₃ a different constraint gives a simple test. Fix the source grid and nine ideal symmetry segments. At 8.193 Å the only remaining change couples each atom to its own images with [one known wavevector dependence](docs/locality.md#how-large-a-change-matters). The original interpolation sets this imaginary response to zero.
-
-At $(1,1,1)/3$ we [measured a nonzero response](docs/probe.md) on oxygen 8 with CP2K. If that one function explains the signal, it must scale by $4/(3\sqrt{3})$ at $(2,2,1)/4$. We [committed the prediction](https://github.com/andreaenea0/offpath/blob/270bb49d7007f18118368c6283f29ea8aed26c9c/docs/prediction.md) before running the new 80-atom calculation.
-
-| 600 Ry, THz² | Predicted | Measured | Difference |
-| --- | ---: | ---: | ---: |
-| Im D<sub>zy</sub> | 0.24931 | 0.25097 | +0.67% |
-| −Im D<sub>yz</sub> | 0.24856 | 0.25111 | +1.03% |
-
-**The agreement depends on which entry you test.** At 900 Ry the two independent estimates agree to within 0.000006 THz². Yet even if we let the scalar function take *any* values, a common tensor direction leaves a minimum relative error of **20.48%** across the two imaginary skew blocks.
-
-![The selected entry agrees, while the other two components break the prediction. The best common direction leaves a residual.](docs/figures/response.png)
-
-**Does this survive a change of electronic sampling?** The [original measurements](docs/prediction.md#results) above used supercell Γ, so the two cells had different electronic meshes. [Twelve further calculations](docs/matched.md#results) match the same 12 primitive k points. The discrepancy on zy rises from 1.33% to 6.87% at 900 Ry. The best common direction still misses **19.976%** of the two-block signal. The full-block test was exploratory. The common mesh lies in a plane, so three-dimensional convergence remains open. [Figure code](research/response_figure.py)
-
-## Can a local response keep a fixed axis?
-
-In a [second set of Phonix force constants](docs/replication.md#results), **60 of 112** eligible calculations contain a site where even the best fixed direction misses at least 20% of the imaginary same-site signal. That signal must amount to at least 1% of the whole same-site response to count. The two thresholds were [fixed before inspecting these forces](https://github.com/andreaenea0/offpath/blob/c216b730ae22a3808e15d254e3a3131f6e68bd88/docs/replication.md). This tests the direction of a local response across wavevectors, independently of the direction of the input displacement. Try `offpath data/examples/149.yaml.xz --short-range --audit-axes`.
-
-## Can you change the cell instead of adding atoms?
-
-In [Phonix v2026.03.28](https://huggingface.co/datasets/phonix-db/phonix-full), 8,912 of 17,364 checkable supercells identify **every periodic image with its opposite**. No displacement in those cells can distinguish the odd part of a same-site coupling. The count measures sampling geometry. A material may have no appreciable odd response.
-
-At indices four and eight, **4,459 of 4,721** such calculations admit a cell with the same atom count, at least one distinct pair of opposite wavevectors and no loss of minimum image distance. The trade can cost point symmetry and old measurements. [Methods, data and all 262 exceptions](docs/phonix.md)
-
-![Fixed-size alternatives in Phonix and the gain of a selected force response in the 35 index-four cells of CdGeO₃.](docs/figures/design.png)
-
-**a** The median increase in shortest image distance is 16.4%. **b** For CdGeO₃, maximising this distance alone leaves the specific path ambiguity untouched. The arrow shows how to measure it at unchanged separation. Symbol area counts designs. [Figure code](research/design_figure.py)
-
-```sh
-offpath data/examples/2951.yaml.xz --short-range --design-cell --include-q 2 2 1 4
-```
-
-The proposed 80-atom cell contains $(2,2,1)/4$ and retains two of the four original points. To retain all four and add that point in a single cell, the smallest choice has 160 atoms. Both matrices are returned in the [design report](docs/phonix.md#choose-a-cell-before-calculating-forces).
+[Figures, controls and experimental protocols](docs/results.md) · [Prior work on cell design](docs/prior-art.md) · [Interactive survey](https://offpath.ableoasis34.chatgpt.site/#screen)
 
 ## Audit your calculation
 

@@ -18,6 +18,9 @@ SILICON = ROOT / "data/examples/149.yaml.xz"
 STORE = ARCHIVE / "matched"
 # Source file, displaced site, q, supercell index, axes in calculation order.
 CASES = {
+    "path864": (SILICON, 0, (6, 5, 3), 12, (0, 1, 2)),
+    "mirror864": (SILICON, 0, (1, 2, 4), 6, (0, 1, 2)),
+    "mirror256": (SILICON, 0, (5, 4, 3), 8, (0, 1, 2)),
     "siw": (SILICON, 0, (1, 2, -1), 4, (2, 0)),
     "sia": (SILICON, 0, (0, 1, -1), 4, (2,)),
     "siw256": (SILICON, 0, (1, 2, -1), 4, (2,)),
@@ -132,8 +135,11 @@ def verify(record, expected, atoms):
     return parse(record, atoms=atoms)
 
 
-def readout(name, folder=STORE):
+def readout(name, folder=STORE, *, multiple=1):
+    """Read the measured column, optionally at another character of the cyclic cell."""
     src, site, m, n, axes = CASES[name]
+    if not isinstance(multiple, int) or (m is None and multiple != 1):
+        raise ValueError("use an integer multiple for a cyclic cell")
     ph = load_phonopy(src)
     forces = {}
     for key, axis, step in jobs(name):
@@ -144,7 +150,7 @@ def readout(name, folder=STORE):
         phase = np.exp(-2j * np.pi * (grid.points @ grid.representatives.T))
     else:
         _, reps = kernel(m, n)
-        phase = np.exp(-2j * np.pi * (reps @ m) / n)
+        phase = np.exp(-2j * np.pi * multiple * (reps @ m) / n)
     mass = np.array(ph.primitive.masses)
     scale = ph.unit_conversion_factor**2 / np.sqrt(mass * mass[site])
     derivatives = {}

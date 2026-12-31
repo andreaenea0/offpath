@@ -98,3 +98,25 @@ def test_matched_axes_and_profile_error():
     assert error == pytest.approx(0.199757464647, abs=1e-9)
     discrepancy = rows[1, 0] / (rows[0, 0] * 4 / (3 * np.sqrt(3))) - 1
     assert discrepancy == pytest.approx(0.068710322727, abs=1e-9)
+
+
+@pytest.mark.parametrize(
+    "name,j,expected_error,unexplained",
+    [
+        ("mirror864", 3, 0.0216540987, 0.998094101),
+        ("mirror256", 2, 0.0293356030, 0.989411763),
+        ("path864", 3, 0.0204621819, 0.970245052),
+    ],
+)
+def test_scalar_and_softest_branch_disagree(name, j, expected_error, unexplained):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research"))
+    try:
+        from mirrors import compare
+    finally:
+        sys.path.pop(0)
+    rows = compare(name)
+    _, _, error, scalar, remainder, predicted, measured = rows[0]
+    assert error == pytest.approx(expected_error, abs=1e-8)
+    assert rows[j - 1, 2] < 0.0002
+    assert remainder == pytest.approx(unexplained, abs=1e-8)
+    assert scalar < 0 < measured - predicted

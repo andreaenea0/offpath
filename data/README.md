@@ -104,7 +104,7 @@ The [quarter](cp2k/quarter) subdirectory adds ten 80-atom calculations at a seco
 
 ## Common electronic meshes and the diamond inverse
 
-The [matched](cp2k/matched) directory contains 32 silicon and 12 CdGeO₃ force evaluations performed for OffPath, CC BY 4.0 with attribution to OffPath and the source geometry. The Si structure is from [A. Togo, NIMS mp-149](https://mdr.nims.go.jp/concern/datasets/m039k924j), the CdGeO₃ structure from [NIMS mp-2951](https://mdr.nims.go.jp/concern/datasets/8336h5937). Both inputs are covered by the NIMS attribution above. Each file retains the raw force table in Hartree/bohr, CP2K version, SCF trace, energy, end marker, printed electronic mesh and the SHA-256 digest of its generated input deck.
+The [matched](cp2k/matched) directory contains 50 silicon and 12 CdGeO₃ force evaluations performed for OffPath, CC BY 4.0 with attribution to OffPath and the source geometry. The Si structure is from [A. Togo, NIMS mp-149](https://mdr.nims.go.jp/concern/datasets/m039k924j), the CdGeO₃ structure from [NIMS mp-2951](https://mdr.nims.go.jp/concern/datasets/8336h5937). Both inputs are covered by the NIMS attribution above. Each file retains the raw force table in Hartree/bohr, CP2K version, SCF trace, energy, end marker, printed electronic mesh and the SHA-256 digest of its generated input deck.
 
 | Folder | Atoms | Input | Primitive electronic points |
 | --- | ---: | --- | --- |
@@ -114,8 +114,14 @@ The [matched](cp2k/matched) directory contains 32 silicon and 12 CdGeO₃ force 
 | full | 64 | z column | 32 |
 | third | 72 | mixed direction | 108 |
 | checka, checkb | 6 | xyz for each sublattice | 108 |
+| mirror864, mirror256 | 12, 16 | xyz on W–L | 864, 256 |
+| path864 | 24 | xyz outside mirrors and the standard path | 864 |
 | cd3, cd4 | 60, 80 | xyz for oxygen site 8 | 12 |
 
 The two filename fields encode the axis (0, 1, 2), [111] (111) or the normalised (√2, 0, 1) direction (mix), followed by the signed length in thousandths of an Å. See [silicon](../docs/silicon.md#reproduce) and [CdGeO₃](../docs/matched.md#replay) for regeneration. Run `python research/diamond_figure.py`, `python research/matrix_figure.py` and `python research/diamond_note.py` with the research constraints and ReportLab 4.4.10 to regenerate the plate and technical note 04.
 
 The ready-to-use [32-point silicon model](cp2k/silicon/phonopy_params.yaml) and [108-point silicon model](cp2k/silicon/108/phonopy_params.yaml) are derived from the diamond864 and third pairs, respectively. They use different electronic sampling (864 and 108 points). Both are full-cell representations of the recovered grids. No direct force run on a 216-atom supercell is implied. Files were written with Phonopy 4.16.0 under the same CC BY 4.0 data terms. Run `python research/silicon.py --export out/si` in a fresh directory to regenerate and check. To preserve the uncorrected force constants when loading them, set `symmetrize_fc=False`.
+
+## Local stability proofs
+
+The [nine certificates](stability) are compressed JSON. Each holds an array of site coordinates in units of a/4, one positive denominator and the integer upper triangle of a symmetric quadratic form. The ordering is site-major, then Cartesian x, y, z. The names identify the [source models and boundary vertices](../docs/stability.md). Derived from the Si inputs above by OffPath, CC BY 4.0 with the same attribution. Run `python research/stability.py` for direct verification, `python research/onset.py` for the continuous enclosures and `python research/stability_figure.py` to regenerate the two README plates. The [probe protocol](../docs/mirror-forces.md) gives the force replay commands.

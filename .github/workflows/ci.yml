@@ -60,6 +60,12 @@ jobs:
           python research/matched.py
           python research/silicon.py --export out/si
           python research/electronic.py
+      - name: Verify local Gram identities and the first instability on the full torus
+        if: matrix.python == '3.12'
+        run: |
+          python research/stability.py
+          python research/onset.py
+          python research/mirrors.py
       - name: Replay Phonix metadata and original ALAMODE blocks
         if: matrix.python == '3.11'
         run: |
