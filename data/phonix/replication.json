@@ -1,0 +1,56 @@
+{
+  "2001": {
+    "joined": 154,
+    "tar_only": 63,
+    "all_self_inverse": 56,
+    "one_pair": 9,
+    "eligible": 89,
+    "hits": 45,
+    "eligible_ids": 73,
+    "hit_ids": 38,
+    "sensitivity": [
+      [
+        70,
+        62,
+        49
+      ],
+      [
+        51,
+        45,
+        37
+      ],
+      [
+        20,
+        18,
+        18
+      ]
+    ]
+  },
+  "1": {
+    "joined": 174,
+    "tar_only": 52,
+    "all_self_inverse": 54,
+    "one_pair": 8,
+    "eligible": 112,
+    "hits": 60,
+    "eligible_ids": 84,
+    "hit_ids": 46,
+    "sensitivity": [
+      [
+        96,
+        89,
+        72
+      ],
+      [
+        64,
+        60,
+        52
+      ],
+      [
+        20,
+        18,
+        18
+      ]
+    ]
+  }
+}

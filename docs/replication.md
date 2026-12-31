@@ -16,3 +16,46 @@ Among all records with at least two distinct opposite pairs, count records with 
 ## Checks
 
 All-self-inverse grids must have zero response. One distinct pair must have rank at most one. For each file check the cell metric up to rigid rotation, translation classes, reciprocity, the equality of the real- and reciprocal-space Gram matrices up to the Fourier normalisation and the atom count. Report missing records and failures separately. A common direction is a test of separability of these same-site blocks. A high residual does not measure frequency error.
+
+## Results
+
+[Plan before opening the second shard](https://github.com/andreaenea0/offpath/blob/c216b730ae22a3808e15d254e3a3131f6e68bd88/docs/replication.md) · [4,606 sites](../data/phonix/sites.csv) · [Counts](../data/phonix/replication.json) · [Analysis](../research/replication.py)
+
+The second shard meets the stated criterion. **60 of 112** eligible calculations have at least one site over both cutoffs. The two percentages are descriptive. A shared electronic-structure workflow may reproduce systematic errors across both sets.
+
+| Calculation records | 2001–3000, exploratory | 1–1000, held out |
+| --- | ---: | ---: |
+| Tar members without matching metadata | 63 | 52 |
+| Joined and checked | 154 | 174 |
+| All points self-inverse | 56 | 54 |
+| One opposite pair | 9 | 8 |
+| Eligible with two or more pairs | 89 | 112 |
+| Meet both cutoffs | 45 (50.6%) | 60 (53.6%) |
+| Base IDs with at least one hit / eligible IDs | 38 / 73 | 46 / 84 |
+
+All matched records passed. No metadata record in the two intervals lacked a corresponding XML file. The 115 extra members have no matching entry in the metadata cohort and do not enter either denominator. Nine and eight single-pair records respectively passed the rank-one control. The largest relative cell Gram error was below 2.17 × 10⁻⁷. The implementation uses a relative Frobenius tolerance of 10⁻⁶ after an initial entrywise comparison failed on round-off in mp-2072. It does not rescale any force constant.
+
+### Sensitivity
+
+Each entry gives the count in the first shard (out of 89), then the second (out of 112). A single site must meet both thresholds simultaneously.
+
+| Minimum skew fraction | Error ≥ 10% | Error ≥ 20% | Error ≥ 40% |
+| ---: | ---: | ---: | ---: |
+| 0.1% | 70 / 96 | 62 / 89 | 49 / 72 |
+| 1% | 51 / 64 | **45 / 60** | 37 / 52 |
+| 5% | 20 / 20 | 18 / 18 | 18 / 18 |
+
+Increasing the amplitude requirement to 5% drops the second count from 60 to 18. The distinction matters when comparing to a model for the entire force response. The residual is normalised by the skew component alone. Site counts are not independent samples.
+
+### Use the same test
+
+```sh
+offpath data/examples/149.yaml.xz --short-range --audit-axes
+python research/replication.py
+```
+
+The CLI reports each site's signal fraction, one- and two-axis residuals and the reciprocity defect before projecting opposite blocks onto transpose reciprocity. Residuals are null below the numerical floor. In the threshold counts such records contribute no positives. For XML inputs the script checks reciprocity directly and retains the original sums.
+
+For a real periodised sequence, opposite axial vectors have opposite signs. The discrete Fourier transform is purely imaginary, and dividing its Gram matrix by the number of translations gives exactly the real-space Gram matrix. This is Parseval applied to each pair of components. Thus both singular-value ratios are invariant under Fourier transformation, a change of orthonormal Cartesian axes and a permutation of the images. A two-fold grid that has already added opposite interactions together cannot undo that addition.
+
+To regenerate from the original release, download [IDs 1–1000](https://huggingface.co/datasets/phonix-db/phonix-full/resolve/a2a9dfc422a088003b05a9dfd45396d0b233a872/subset_tar/data_0000001-0001000.tar.gz) and [IDs 2001–3000](https://huggingface.co/datasets/phonix-db/phonix-full/resolve/a2a9dfc422a088003b05a9dfd45396d0b233a872/subset_tar/data_0002001-0003000.tar.gz) into one directory. Run `python research/replication.py --cache /path/to/archives` to verify the two SHA-256 digests, rebuild the projections and compare them to the distributed copies. Add `--write` to regenerate the data files. [Provenance](../data/README.md#phonix)

@@ -109,6 +109,7 @@ def classify(matrix):
 
 def audit(body):
     ids = defaultdict(set)
+    raw_ids = set()
     keys = set()
     counts = Counter()
     indices = Counter()
@@ -124,7 +125,12 @@ def audit(body):
         index, blind = classify(r["matrix_rows"])
         if index * int(r["atoms_primitive"]) != int(r["atoms_supercell"]):
             raise ValueError(f"atom count mismatch for {key}")
-        ids[r["mp_id"]].add(blind)
+        raw_ids.add(r["mp_id"])
+        # Nine raw mp_id strings include the calculation variant suffix.
+        base = r["mp_id"].split("-")[1]
+        if not base.isdigit() or base != key.split("-")[1]:
+            raise ValueError(f"inconsistent ID for {key}")
+        ids[base].add(blind)
         site_test = bool(int(r["nonhalf_site_pair"]))
         counts[blind, site_test] += 1
         if blind:
@@ -154,6 +160,7 @@ def audit(body):
             str(k): {label: redesign[k, label] for label in ("longer", "equal", "shorter")}
             for k in (4, 8)
         },
+        "unique_raw_mp_id_strings": len(raw_ids),
         "unique_mp_ids": len(ids),
         "mp_ids_only_self_inverse": sum(v == {True} for v in ids.values()),
         "mp_ids_with_both_statuses": sum(len(v) == 2 for v in ids.values()),

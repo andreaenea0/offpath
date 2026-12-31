@@ -1,5 +1,7 @@
 # Which supercells can see an odd force response?
 
+[Replication on raw force constants](replication.md#results)
+
 [Technical note 03](parity.pdf) · [Test on new forces](prediction.md#results) · [Source data](https://huggingface.co/datasets/phonix-db/phonix-full/tree/a2a9dfc422a088003b05a9dfd45396d0b233a872) · [17,364 cell records](../data/phonix/cells.csv.gz) · [4,721 alternative cells](../data/phonix/designs.csv.gz) · [Design code](../src/offpath/design.py) · [Provenance](../data/README.md#phonix)
 
 A larger displacement set cannot recover a difference between two forces if the periodic boundary conditions put both forces on the same atom. For **8,912 of 17,364** verifiable Phonix records, this happens for *every* pair of opposite images of a given basis atom. It affects an entire class of harmonic responses even at infinite force precision.
@@ -87,7 +89,7 @@ The data are the [Phonix v2026.03.28 archive](https://huggingface.co/datasets/ph
 
 The last three columns partition only the 4,721 affected rows allowing redesign at the same index. **4,459 of 4,721** have no loss in separation. The comparison uses the input binary64 values as exact numbers. At a tolerance of 0.0001 Å the corresponding counts are 3,333 longer, 1,126 tied and 262 shorter. The strict last-digit distinction has no physical significance.
 
-There are 13,583 distinct Materials Project IDs, including 6,815 with only all-self-inverse records. No ID has both statuses in this snapshot. Repeated inputs are retained as calculations, so the percentages describe this archive, with no sampling inference about materials at large. Of 17,368 input rows, `mp-12240-2`, `mp-12532-2`, `mp-12954-2` and `mp-13002` lack required metadata. Each remaining record passes the integer matrix and atom-count checks. For column transforms $P,M$ from conventional to primitive and supercell bases, respectively, we use $S=(P^{-1}M)^\mathsf{T}$.
+There are 13,583 distinct raw `mp_id` strings. Nine include the calculation suffix `-2`. Grouping by numeric Materials Project ID gives 13,574 IDs, including 6,812 with only all-self-inverse records. No ID has both statuses in this snapshot. Repeated inputs are retained as calculations, so the percentages describe this archive, with no sampling inference about materials at large. Of 17,368 input rows, `mp-12240-2`, `mp-12532-2`, `mp-12954-2` and `mp-13002` lack required metadata. Each remaining record passes the integer matrix and atom-count checks. For column transforms $P,M$ from conventional to primitive and supercell bases, respectively, we use $S=(P^{-1}M)^\mathsf{T}$.
 
 ### Search and certificate
 

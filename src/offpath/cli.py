@@ -52,6 +52,11 @@ def main():
         metavar=("H", "K", "L", "N"),
         help="require (H,K,L)/N in the design",
     )
+    parser.add_argument(
+        "--audit-axes",
+        action="store_true",
+        help="report same-site skew fractions and best fixed-axis errors on the source cell",
+    )
     parser.add_argument("--max-boxes", type=int, default=4096)
     parser.add_argument("--cell", type=Path, help="new output folder for a minimum-index mode")
     parser.add_argument("--max-index", type=int, default=10)
@@ -69,6 +74,8 @@ def main():
         parser.error("cell design requires a crystal")
     if args.prove_cell and not args.cell:
         parser.error("--prove-cell requires --cell")
+    if toy and args.audit_axes:
+        parser.error("the axis audit requires a crystal")
     if toy and args.audit_forces:
         parser.error("the force audit requires a crystal")
     if toy and args.prove_grid:
@@ -92,6 +99,10 @@ def main():
             ph = load_phonopy(source)
             model = from_phonopy(ph)
             grid = SourceGrid(source_matrix(ph))
+            if args.audit_axes:
+                from .axial import site_audit
+
+                info["sites"] = site_audit(ph)
             if args.design_cell:
                 from .design import design_cell, nested_cell
 

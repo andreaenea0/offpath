@@ -59,3 +59,4 @@ jobs:
         run: |
           python research/phonix.py
           python research/phonix_cell.py
+          python research/replication.py

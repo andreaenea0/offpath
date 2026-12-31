@@ -20,7 +20,8 @@
       "shorter": 5
     }
   },
-  "unique_mp_ids": 13583,
-  "mp_ids_only_self_inverse": 6815,
+  "unique_raw_mp_id_strings": 13583,
+  "unique_mp_ids": 13574,
+  "mp_ids_only_self_inverse": 6812,
   "mp_ids_with_both_statuses": 0
 }
