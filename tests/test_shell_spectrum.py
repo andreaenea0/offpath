@@ -93,3 +93,47 @@ def test_source_fingerprint(model, tmp_path):
     source.write_bytes(b"PDF")
     with pytest.raises(ValueError, match="pinned"):
         list(m.traces(source))
+
+
+def test_common_kernel_bound_and_tight_example(model):
+    # A symmetric doublet realizes the cubic kernel bound before the spin factor.
+    import joint_harmonics as j
+
+    for r in np.linspace(0.87, 1, 23):
+        angle = np.arccos(r)
+        phase = np.exp(1j * np.array([angle, -angle]))
+        exact = abs(np.mean(phase**3))
+        assert j.third_floor(r, [[1.0, 0.0]], multiple=1) == pytest.approx(r * exact)
+        assert j.third_floor(r, [[1.0, 0.0]], multiple=1) <= exact + 1e-14
+    # Fixed spectrum P1=P3=1, with alpha=3 and D=2, at r=1.
+    assert j.third_floor(1, [[1, 2]]) == 1
+    assert np.isinf(j.third_floor(0.9, [[0.8, 0.1]]))
+    assert j.minimum_loss(0.2, 0.1, [[1, 1]]) == 0
+
+
+def test_response_counterexample_reintegrated(model):
+    import joint_harmonics as j
+
+    _, m = model
+    rows = list(m.read())
+    first, third = j.observations(rows, 2)
+    assert j.gain_floor(first, 0.472, 1.665) > 0.104 > third
+    u, d = j.limits((-165.4, -129.4, 89, 102.1), 0.472)
+    assert u > first and j.third_floor(first, [(u, d)]) > 0.285
+    # Independent quadrature over all spin lines and the smooth kernel.
+    row = next(r for r in rows if r[:2] == [2, 0.5])
+    centres, weights = j.construct(row, 0.472)
+    points, mass = np.polynomial.hermite.hermgauss(24)
+    kernel = (centres[:, None] + 4 * np.sqrt(2) * points).ravel()
+    probs = (weights[:, None] * mass / np.sqrt(np.pi)).ravel()
+    for harmonic in (1, 3):
+        value = 0j
+        for k, gain in enumerate([1.7, 3, 5.1, 1]):
+            freq, area = np.array(m.lines(k)).T
+            shifted = freq[:, None] - m.carrier() + kernel
+            value += (
+                gain / 10.8 * (area @ np.exp(2j * np.pi * harmonic * shifted / m.A) @ probs)
+            )
+        np.testing.assert_allclose(
+            [value.real, value.imag], row[3 + harmonic : 5 + harmonic], atol=2e-12, rtol=0
+        )

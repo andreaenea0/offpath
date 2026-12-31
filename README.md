@@ -14,7 +14,9 @@ Imagine a diamond in which every carbon has two ¹²C and two ¹³C neighbours. 
 
 **b · Let the lines overlap.** In an ideal two-shell spectrum, three Fourier samples suffice to test the same equality. The three times give the same response for a compliant environment. Strict convexity prevents opposite defects from cancelling. Including spin mixing breaks this test. We give replacement filters and quantify the required calibration.
 
-**c · Try published data.** The points are Fourier magnitudes derived from Parker et al., [preprint Figs. 2(b) and 3](https://arxiv.org/pdf/1708.00561v1#page=6), at different microwave amplitudes. The shaded ranges bound a simple random-occupancy model even if all three-spin lines can be lost. At nominal 50% enrichment both traces exceed the bound. This warns against treating optical contrast as an unbiased count. The spectra do not establish isotope order.
+**c · Try published data.** The points are Fourier magnitudes derived from Parker et al., [preprint Figs. 2(b) and 3](https://arxiv.org/pdf/1708.00561v1#page=6), at different microwave amplitudes. The shading bounds a random-occupancy model at four central hyperfine tensors, allowing arbitrary losses from centres with three spinful neighbours. At nominal 50% enrichment both traces exceed the bound. This warns against treating optical contrast as an unbiased count. The spectra do not establish isotope order.
+
+**Could the isotopes still be random?** Yes. At 50%, changing the response per centre lets a random model reproduce two complex Fourier coefficients of each acquisition. For the first trace, the required ratio of largest to smallest response lies between **1.665 and 1.70** with tensor 1, equal spin populations and a common broadening kernel. This is a conditional bound on two statistics. [Construction and 324 tensor scenarios](docs/joint-harmonics.md)
 
 [Local proof and sampling limits](docs/nv-parity.md) · [Unresolved spectra](docs/shell-spectrum.md) · [Frozen test](https://github.com/andreaenea0/offpath/blob/a973f00174791e068da06d49a20a633310286248/docs/odmr-protocol.md) · [Results and controls](docs/odmr.md) · [Figure source](research/shell_figure.py)
 
@@ -25,6 +27,7 @@ python -m pip install -e .
 python research/nv_parity.py
 python research/shell_spectrum.py
 python research/odmr.py
+python research/joint_harmonics.py
 ```
 
 ## Same three measurements. Opposite isotope order.

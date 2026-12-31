@@ -58,7 +58,12 @@ def transitions(k, tensor=1, field_t=FIELD_T):
         raise ValueError("the first shell has zero to three spinful carbons")
     if tensor not in TENSORS or not np.isfinite(field_t):
         raise ValueError("expected a Table I tensor number and a finite axial field")
-    xx, yy, zz, xz = TENSORS[tensor]
+    return tensor_transitions(k, TENSORS[tensor], field_t)
+
+
+def tensor_transitions(k, components, field_t):
+    """Spin calculation at a specified (xx, yy, zz, xz) tensor in MHz."""
+    xx, yy, zz, xz = components
     a = np.array([[xx, 0, xz], [0, yy, 0], [xz, 0, zz]])
     dims = [3] + [2] * k
     electron = _embed(dims, 0)

@@ -78,6 +78,7 @@ jobs:
           python research/nv_parity.py
           python research/shell_spectrum.py
           python research/odmr.py
+          python research/joint_harmonics.py
       - run: python research/replay.py
         if: matrix.python == '3.12'
       - name: Verify threshold intervals

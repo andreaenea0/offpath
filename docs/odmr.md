@@ -79,6 +79,8 @@ The follow-up uses the **black ODMR traces** of [Fig. 3](https://arxiv.org/pdf/1
 
 **Limits of the inference.** The area inequalities assume a positive normalized transition measure, binomial occupancy at the nominal enrichment, equal total contrast per centre, the specified spin model, and a common additive kernel. Optical saturation, detection weights, spatially variable enrichment, correlations, imperfect alignment, other spins and baseline errors can all change the result. Negative residuals of the digitized trace were retained. Thus the loss bounds are conditional requirements on a proposed explanation, not measured missing areas. The extracted curves alone cannot reject random isotope occupancy or establish a failure of the original experiment. A discriminating replication would measure isotopic composition independently and collect wide, unsaturated scans at multiple powers with per-centre shell and polarity labels.
 
+**Sensitivity to the hyperfine parameters.** The table above uses four central tensors. [Varying their entries](joint-harmonics.md) shows that the first harmonic alone can be explained in some scenarios. The third harmonic further restricts the allowed response. The same analysis constructs an alternative explanation involving only altered contrast weights and a common kernel at fixed binomial occupancy.
+
 ## Extraction and reproduction
 
 The [CSV](../data/carbon/odmr.csv) stores two complex integrals and, only for the 100% trace, the four peak abscissae. Zeros in other peak columns mean unused. Extra digits support reproducibility. The tabulated ranges measure sensitivity to baseline choice only.

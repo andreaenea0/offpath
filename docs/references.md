@@ -52,6 +52,7 @@ The sections follow the calculations that use each source. Entries link to the p
 
 ## Nitrogen–vacancy spectroscopy in diamond
 
+- <a id="Heathcote1972"></a>`Heathcote1972` · Heathcote and Pitman (1972). [An inequality for characteristic functions](https://doi.org/10.1017/S0004972700044191). Bulletin of the Australian Mathematical Society **6**, 1–9. Equation (18) connects the first and third harmonics of a common broadening kernel.
 - <a id="Felton2009"></a>`Felton2009` · Felton et al. (2009). [Hyperfine interaction in the ground state of the negatively charged nitrogen vacancy center in diamond](https://doi.org/10.1103/PhysRevB.79.075203). Physical Review B **79**, 075203. Section V D (three first neighbours and six equivalent outer sites).
 - <a id="Mizuochi2009"></a>`Mizuochi2009` · Mizuochi et al. (2009). [Coherence of single spins coupled to a nuclear spin bath of varying density](https://doi.org/10.1103/PhysRevB.80.041201). Physical Review B **80**, 041201. Figures 1 and 3 (first-shell spectra and linewidths).
 - <a id="Michl2014"></a>`Michl2014` · Michl et al. (2014). [Perfect alignment and preferential orientation of nitrogen-vacancy centers during chemical vapor deposition diamond growth on (111) surfaces](https://doi.org/10.1063/1.4868128). Applied Physics Letters **104**, 102407. Figure 4 (directed NV orientation).
