@@ -60,3 +60,4 @@ jobs:
           python research/phonix.py
           python research/phonix_cell.py
           python research/replication.py
+          python research/diamond.py
