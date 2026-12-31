@@ -30,7 +30,7 @@ The weights are nonnegative. Expanding the square and summing over $k$ kills eve
 Every Rayleigh quotient of $D_*(q)$ is bounded below by the smallest eigenvalue on the grid. Conversely any compatible continuation must attain that grid value somewhere. Thus, over finite Hermitian Fourier series with real coefficients and fixed periodized blocks,
 
 $$
-\max_{\widetilde D:\ \widetilde D|_Q=D|_Q}\ 
+\max_{\widetilde D:\ \widetilde D|_Q=D|_Q}\quad
 \min_q\lambda_{\min}(\widetilde D(q))
 =\min_{k\in Q}\lambda_{\min}(D(k)).
 $$

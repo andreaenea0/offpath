@@ -346,7 +346,7 @@ function filter(resetPage = true) {
     ["Grid only", "Path only", "Both", "Neither"]
       .map((k) => k + " " + selection.filter((x) => x.label === k).length)
       .join("  ·  ");
-  const table = $("tbody");
+  const table = $("#screen tbody");
   table.replaceChildren();
   for (const { r, a, b, label } of selection.slice(
     page * size,

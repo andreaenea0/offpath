@@ -121,6 +121,25 @@
           <a href="https://github.com/andreaenea0/offpath/blob/main/docs/aliasing.md">Derivation and reproduction</a>
         </details>
       </section>
+      <section id="forces">
+        <div class="eyebrow">CsAuSe₃ &nbsp; / &nbsp; Opposite displacements</div>
+        <h2>What if the cell already fixes the mode?</h2>
+        <p class="intro">In CsAuSe₃, (1, 1, 0)/3 lies on the source grid. Test the forces before ordering a larger cell.</p>
+        <p>Six pairs of opposite displacements share an even force component. Subtracting the average pair center leaves every paired force difference intact. Each solver then gives a very different lowest frequency at the same wavevector.</p>
+        <div class="table">
+          <table>
+            <thead>
+              <tr><th>Solver</th><th>Original</th><th>Recentered</th><th>Omit one pair</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Traditional</td><td>−2.338</td><td>+0.371</td><td>−0.566 to +0.732</td></tr>
+              <tr><td>symfc</td><td>−1.570</td><td>+0.749</td><td>+0.731 to +0.750</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Values in THz with electrostatic corrections off. All fits use 18 snapshots. The last column omits each pair in turn from the offset estimate. Even anharmonic terms can also shift a pair center. Forces at the undisplaced geometry would help test the hypothesis of a common offset.</p>
+        <a href="https://github.com/andreaenea0/offpath/blob/main/docs/aliasing.md#when-a-pinned-mode-is-fragile">Check the calculation</a>
+      </section>
       <section id="screen">
         <div class="eyebrow">Exploratory screen &nbsp; / &nbsp; PhononDB</div>
         <h2>Where do the samples disagree?</h2>

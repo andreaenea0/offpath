@@ -413,3 +413,16 @@ select#kind {
   header nav { gap: 10px; }
   header nav a[href="#method"] { display: none; }
 }
+
+#forces {
+  border-top: 1px solid var(--rule);
+  padding-top: 32px;
+}
+#forces .table { max-width: 765px; }
+@media (max-width: 510px) {
+  #forces th, #forces td {
+    white-space: normal;
+    font-size: 12px;
+    padding: 8px 3px;
+  }
+}
