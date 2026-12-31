@@ -51,6 +51,9 @@ jobs:
           python research/planes.py
           python research/blind.py
           python research/transfer.py
+      - name: Replay the prospective CP2K comparison
+        if: matrix.python == '3.12'
+        run: python research/prediction.py
       - name: Replay Phonix metadata and original ALAMODE blocks
         if: matrix.python == '3.11'
         run: |

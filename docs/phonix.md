@@ -1,6 +1,6 @@
 # Which supercells can see an odd force response?
 
-[Source data](https://huggingface.co/datasets/phonix-db/phonix-full/tree/a2a9dfc422a088003b05a9dfd45396d0b233a872) · [17,364 cell records](../data/phonix/cells.csv.gz) · [4,721 alternative cells](../data/phonix/designs.csv.gz) · [Design code](../src/offpath/design.py) · [Provenance](../data/README.md#phonix)
+[Technical note 03](parity.pdf) · [Test on new forces](prediction.md#results) · [Source data](https://huggingface.co/datasets/phonix-db/phonix-full/tree/a2a9dfc422a088003b05a9dfd45396d0b233a872) · [17,364 cell records](../data/phonix/cells.csv.gz) · [4,721 alternative cells](../data/phonix/designs.csv.gz) · [Design code](../src/offpath/design.py) · [Provenance](../data/README.md#phonix)
 
 A larger displacement set cannot recover a difference between two forces if the periodic boundary conditions put both forces on the same atom. For **8,912 of 17,364** verifiable Phonix records, this happens for *every* pair of opposite images of a given basis atom. It affects an entire class of harmonic responses even at infinite force precision.
 

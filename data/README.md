@@ -88,7 +88,9 @@ Use `python research/tomography.py --write` and `python research/compact.py --wr
 
 ## Independent CP2K experiment
 
-The [cp2k](cp2k) folder contains 20 new calculations on the [archived geometry of CdGeO₃](https://mdr.nims.go.jp/concern/datasets/8336h5937). Each text file contains the input SHA-256, CP2K version, SCF iteration trace, final energy, end marker and the 60 raw force vectors in Hartree/bohr. The three filename fields are grid cutoff in Ry, zero-based Cartesian displacement axis and signed displacement in thousandths of an Å. No symmetry averaging or drift removal is applied. These force calculations were performed for OffPath. The data are available under CC BY 4.0 with attribution to the source geometry and OffPath. See the [experiment, convergence checks and replay commands](../docs/probe.md).
+The top level of [cp2k](cp2k) contains 20 three-cell calculations on the [archived geometry of CdGeO₃](https://mdr.nims.go.jp/concern/datasets/8336h5937). Each text file contains the input SHA-256, CP2K version, SCF iteration trace, final energy, end marker and the 60 raw force vectors in Hartree/bohr. The three filename fields are grid cutoff in Ry, zero-based Cartesian displacement axis and signed displacement in thousandths of an Å. No symmetry averaging or drift removal is applied. These force calculations were performed for OffPath. The data are available under CC BY 4.0 with attribution to the source geometry and OffPath. See the [experiment, convergence checks and replay commands](../docs/probe.md).
+
+The [quarter](cp2k/quarter) subdirectory adds ten 80-atom calculations at a second wavevector, including four prospective measurements and six controls. It uses the same transcript format with 80 raw forces, data licence and source geometry. [Protocol, results and replay](../docs/prediction.md) explain the selection of entries and the numerical checks. To rebuild [technical note 03](../docs/parity.pdf), run `python research/design_figure.py`, `python research/response_figure.py` and `python research/letter.py` with the research dependencies and ReportLab 4.4.10.
 
 ## Phonix
 

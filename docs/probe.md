@@ -10,6 +10,8 @@ At $q=(1,1,1)/3$ the independent calculation gives **0.32179 THz²** for $\mathr
 
 **a** Central differences at 0.010 Å. Both channels are zero in the archived model. **b** Norm of the sum of an unweighted force-derivative column divided by the Frobenius norm of the entire column over all 60 atoms, on a logarithmic scale. A perfectly translation-invariant Hessian gives zero. The low-cutoff calculations are poor for several components. Lines connect evaluated settings. [Plot code](../research/probe_figure.py)
 
+**Follow-up.** The 600 Ry responses above were used to [predict an entry at a second wavevector](prediction.md#results) before running the four-cell calculation. The other entries provide a check on extending this result to a whole site block.
+
 ## What was selected?
 
 The point maximizes the sensitivity to the analytic ambiguity left by the [source grid and ideal path](locality.md#how-large-a-change-matters). It is different from the quarter-layer point used to resolve [two-plane data](four.md). The source geometry is shared, but the forces are new. No archived force constant is used to calculate them.

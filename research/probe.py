@@ -17,10 +17,10 @@ Q = (1, 1, 1)
 VALENCE = {"O": 6, "Ge": 4, "Cd": 12}
 
 
-def deck(axis, step, cutoff):
-    """Move a single oxygen. Keep the three cosets in their original order."""
+def deck(axis, step, cutoff, m=Q, n=3):
+    """Move a single oxygen. Keep the cosets in their original order."""
     primitive = load_phonopy(SOURCE).primitive
-    h, reps = kernel(Q, 3)
+    h, reps = kernel(m, n)
     h = _shorten(h, primitive.cell)
     lattice = h @ primitive.cell
     coords = (reps[:, None, :] + primitive.scaled_positions).reshape(-1, 3)
@@ -31,7 +31,7 @@ def deck(axis, step, cutoff):
         return " ".join(f"{z:.14f}" for z in v)
 
     cell = "\n".join(f"      {label} {vector(v)}" for label, v in zip("ABC", lattice))
-    sites = "\n".join(f"      {s} {vector(v)}" for s, v in zip(primitive.symbols * 3, xyz))
+    sites = "\n".join(f"      {s} {vector(v)}" for s, v in zip(primitive.symbols * n, xyz))
     kinds = "\n".join(
         f"""    &KIND {s}
       BASIS_SET DZVP-MOLOPT-SR-GTH-q{n}
@@ -106,7 +106,7 @@ def cases():
                 yield key, axis, step * sign, cutoff
 
 
-def parse(record):
+def parse(record, atoms=60):
     """Reject partial, reordered or concatenated runs."""
     if (
         "SCF run NOT" in record
@@ -118,8 +118,8 @@ def parse(record):
         raise ValueError("need a single completed and converged force calculation")
     rows = [line.split() for line in record.splitlines() if line.startswith(" FORCES|")]
     data = [v for v in rows if len(v) > 1 and v[1].isdigit()]
-    if [int(v[1]) for v in data] != list(range(1, 61)) or any(len(v) != 6 for v in data):
-        raise ValueError("expected sixty forces in coset order")
+    if [int(v[1]) for v in data] != list(range(1, atoms + 1)) or any(len(v) != 6 for v in data):
+        raise ValueError(f"expected {atoms} forces in coset order")
     values = np.asarray([v[2:] for v in data], dtype=float)
     if not np.isfinite(values).all() or not np.allclose(
         np.linalg.norm(values[:, :3], axis=1), values[:, 3], rtol=1e-10, atol=1e-14
@@ -128,14 +128,14 @@ def parse(record):
     return values[:, :3]
 
 
-def channel(plus, minus, step):
+def channel(plus, minus, step, m=Q, n=3):
     """Return one Hessian column in eV/Å² and its local complex projection.
 
     Source at zero, target at R. The force derivative probes C(-R).
     """
     raw = -(plus - minus) * HA_BOHR / (2 * step)
-    _, reps = kernel(Q, 3)
-    phases = np.exp(-2j * np.pi * (reps @ Q) / 3)
+    _, reps = kernel(m, n)
+    phases = np.exp(-2j * np.pi * (reps @ m) / n)
     return raw, phases @ raw[SITE::20]
 
 
@@ -176,11 +176,11 @@ def replay(folder):
     return tables
 
 
-def extract(path, key, axis, step, cutoff):
+def extract(path, key, axis, step, cutoff, m=Q, n=3):
     """Save just the input digest, version, SCF trace, energy and raw force table."""
     folder = path / f"d{axis}_{10 if step > 0 else -10}"
     inp = (folder / f"{key}.inp").read_bytes()
-    if inp != deck(axis, step / 1000, cutoff).encode():
+    if inp != deck(axis, step / 1000, cutoff, m, n).encode():
         raise ValueError(f"{key}: different input")
     log = (folder / f"{key}.out").read_text()
     raw = (folder / f"{key}.dat").read_text()
@@ -206,7 +206,7 @@ def extract(path, key, axis, step, cutoff):
         + raw.strip("\n")
         + "\n"
     )
-    parse(text)
+    parse(text, atoms=20 * n)
     return text
 
 
