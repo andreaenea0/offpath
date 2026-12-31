@@ -29,6 +29,12 @@ The sections follow the calculations that use each source. Entries link to the p
 - <a id="Eftekhari2021"></a>`Eftekhari2021` · Eftekhari et al. (2021). [Sparse non-negative super-resolution — simplified and stabilised](https://doi.org/10.1016/j.acha.2019.08.004). Applied and Computational Harmonic Analysis **50**, 216–280. [Preprint, Theorem 13](https://arxiv.org/abs/1804.01490).
 - <a id="Karlsson2016"></a>`Karlsson2016` · Karlsson et al. (2016). [Confidence assessment for spectral estimation based on estimated covariances](https://doi.org/10.1109/ICASSP.2016.7472497). ICASSP 2016, pp. 4343–4347. Sections 4–5.
 
+## Two diffraction orders and attenuation mixtures
+
+- <a id="Tanemura1972"></a>`Tanemura1972` · Tanemura and Kato (1972). [Absolute measurement of structure factors of Si by using X-ray Pendellösung and interferometry fringes](https://doi.org/10.1107/s0567739472000154). Acta Crystallographica Section A **28**, 69–80.
+- <a id="Brown2024"></a>`Brown2024` · Brown and Grabovsky (2024). [On Feasibility of Extrapolation of Completely Monotone Functions](https://doi.org/10.1137/24m1652325). SIAM Journal on Mathematical Analysis **56**, 7713–7747.
+- <a id="Saumard2014"></a>`Saumard2014` · Saumard and Wellner (2014). [Log-concavity and strong log-concavity: A review](https://doi.org/10.1214/14-ss107). Statistics Surveys **8**, 45–114.
+
 ## Angular momentum, disorder and spectral moments
 
 - <a id="Zhang2014"></a>`Zhang2014` · Zhang and Niu (2014). [Angular Momentum of Phonons and the Einstein–de Haas Effect](https://doi.org/10.1103/PhysRevLett.112.085503). Physical Review Letters **112**, 085503.

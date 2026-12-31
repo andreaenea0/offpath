@@ -16,6 +16,14 @@ python research/dfpt.py --unpack out/carbon
 
 Every compressed JSON contains input decks, selected output lines and all original `.dyn` text files for that job. The excerpts include the calculation version, convergence messages, frequencies where printed and completion markers. They omit the full iterative output. Only inputs and pseudo files are needed to repeat a job. Leave the unpacked originals intact for comparison.
 
+## Comparing displacement laws
+
+[Two-order records](two-orders.csv) · [Assumptions and proof](../../docs/two-orders.md) · [Verifier](../../research/two_orders.py)
+
+Run `python research/two_orders.py` to reproduce eight cases and check the opposite-order construction. Add `--csv data/carbon/two-orders.csv` to regenerate the table. The two 432-site fields enter the [prospective comparison](https://github.com/andreaenea0/offpath/blob/4c121efde94dd5561222491347d91e1faaa53c29/docs/two-orders-protocol.md). The 1,024-site fields are reused from the earlier test below.
+
+`var_A` and `var_B` are conditional inverse-mass-weighted phase variances in rad². `re1`, `im1` and the higher orders are components of normalized ionic coefficients along [111]. `re4` is the harmonic reference at 444. The four pairs of endpoints are dimensionless light-fraction differences under a single order, two orders with Gaussian mixtures, and two or three orders with symmetric motion. The coefficient error budget here is `1e-5`.
+
 ## Thermal isotope-order test
 
 [Recoil data](recoil.csv) · [Derivation, protocol and limitations](../../docs/recoil.md) · [Forward calculation](../../research/recoil_carbon.py)

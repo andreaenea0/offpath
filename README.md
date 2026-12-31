@@ -4,13 +4,34 @@
 
 [Fourier limits](docs/recoil-local.md) · [Carbon data](docs/recoil.md#thermal-test-on-carbon) · [Phonon interference](docs/circular.md) · [Weyl phonons](docs/isotopes.md) · [Silicon stability](docs/stability.md) · [Phonopy tools](#audit-your-calculation) · [References](docs/references.md)
 
+## Same three measurements. Opposite isotope order.
+
+In a simulation of diamond, exchange a single ¹²C atom with a ¹³C atom across two initially balanced sublattices. Among 1,024 sites the difference in light-isotope fractions is now **+1/256**. Could the crystal with **−1/256** give exactly the same data?
+
+![At 1,200 K, two candidate displacement distributions with opposite isotope order agree on three complex Fourier coefficients. Their predictions separate at 444.](docs/figures/two-orders.png)
+
+**a** At 1,200 K two complex ionic Fourier coefficients, 111 and 333, determine the sign in the simulated harmonic sample. If the displacements are only assumed symmetric, adding 555 recovers a positive lower bound. **b** Allow asymmetric motion and the conclusion changes. A second distribution matches all three coefficients, the zero means and both projected variances, yet reverses the order. The curves show sublattice A. **c** The two explanations give different predictions at 444.
+
+**A measurement that could distinguish them.** For two carbon force fields, interval arithmetic puts the constructed alternative more than $7\times10^{-4}$ below the harmonic prediction in the real part of the normalized 444 coefficient. This separation survives independent perturbations of $10^{-5}$ in each measured component. Other displacement laws remain possible.
+
+The data are simulated. The alternative is a probability distribution whose realization by a material is unknown. A calibrated probe of the required inverse-mass-weighted ionic response remains an open experimental question.
+
+[Derivation and counterexample](docs/two-orders.md) · [Test fixed in advance](https://github.com/andreaenea0/offpath/blob/4c121efde94dd5561222491347d91e1faaa53c29/docs/two-orders-protocol.md) · [Eight cases](data/carbon/two-orders.csv) · [Interval verifier](research/two_orders.py) · [Probe assumptions](docs/recoil.md#from-interference-to-ionic-fourier-data)
+
+```sh
+git clone https://github.com/andreaenea0/offpath.git
+cd offpath
+python -m pip install -e ".[phonopy,proof]"
+python research/two_orders.py
+```
+
 ## When does an estimate deserve an error bar?
 
-Take a diamond lattice in which one sublattice has a slightly larger fraction of ¹²C. A single exchange between 1,024 sites makes the difference **1/256**. How much reciprocal space would we need to establish which sublattice is richer?
+Without a distributional model, how much reciprocal space is needed to estimate a geometric contrast and to decide whether its sign is reliable?
 
 ![Diamond basins and the 533 and 444 limits in reciprocal space. Two thermal calculations distinguish the order at 300 K and leave it unresolved at 1,200 K.](docs/figures/recoil.png)
 
-**a** The curve divides space into two regions associated with A and B. **b** Given complex Fourier coefficients of the inverse-mass-weighted ionic distribution, a sixth-order estimate of the contrast between regions needs the 533 family. Putting a guaranteed error bar on it from the same data requires reaching 444. **c** The two designs shown both recover the sign in simulated carbon at 300 K. At 1,200 K their centres still track the true value, yet every interval includes zero.
+**a** The curve divides space into two regions associated with A and B. **b** Given complex Fourier coefficients of the inverse-mass-weighted ionic distribution, a sixth-order estimate of the contrast between regions needs the 533 family. Putting a guaranteed error bar on it from the same data requires reaching 444. **c** The two designs shown both recover the sign in simulated carbon at 300 K. At 1,200 K their centres still track the true value, yet both designs give intervals containing zero.
 
 **The empty sites matter.** Two ways of measuring localisation agree to leading order around every atom. One also vanishes at eight unoccupied positions. That difference changes the smallest squared Fourier radius $R=h^2+k^2+l^2$ required for a uniform guarantee, even for nonlinear methods.
 
@@ -25,9 +46,6 @@ These are exact-data theorems for the specified sixth-order error criterion. The
 [Proof of 43 and 48](docs/recoil-limit.md) · [Why the limits change](docs/recoil-local.md) · [Physical observable and failure tests](docs/recoil.md) · [Protocol fixed before the thermal test](https://github.com/andreaenea0/offpath/blob/dba7ed8ae9eea53a3ce0af7c4bf29e2a6a02b4cb/docs/recoil-protocol.md) · [Prior work](docs/recoil.md#precedents-and-scope)
 
 ```sh
-git clone https://github.com/andreaenea0/offpath.git
-cd offpath
-python -m pip install -e ".[phonopy,proof]"
 python research/recoil_limit.py
 python research/recoil_local.py
 python research/recoil_carbon.py --full

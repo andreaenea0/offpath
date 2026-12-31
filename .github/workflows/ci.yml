@@ -69,6 +69,7 @@ jobs:
           python research/recoil_geometry.py
           python research/recoil_spectrum.py
           python research/recoil_carbon.py --full
+          python research/two_orders.py
       - run: python research/replay.py
         if: matrix.python == '3.12'
       - name: Verify threshold intervals

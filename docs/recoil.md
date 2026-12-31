@@ -1,6 +1,6 @@
 # How much reciprocal space does a reliable sign require?
 
-[OffPath](../README.md) · [Sharp constants](recoil-limit.md) · [Eight-site theorem](recoil-local.md) · [Thermal records](../data/carbon/recoil.csv) · [Python](../src/offpath/recoil.py) · [References](references.md)
+[OffPath](../README.md) · [Two orders with a shape assumption](two-orders.md) · [Sharp constants](recoil-limit.md) · [Eight-site theorem](recoil-local.md) · [Thermal records](../data/carbon/recoil.csv) · [Python](../src/offpath/recoil.py) · [References](references.md)
 
 Suppose two sublattices differ in their ¹²C fraction by just $1/256$. A calculation can return the right sign even when the data alone do not justify it. What additional information turns that estimate into a defensible decision?
 
