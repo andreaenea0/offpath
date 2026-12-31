@@ -2,6 +2,8 @@
 
 [Five-page technical note](locality.pdf) · [LaTeX source](../research/locality.tex) · [Sampling code](../src/offpath/sampling.py) · [Results](../data/tomography.json) · [Robustness certificates](../data/compact.json)
 
+**Follow-up** — [Technical note 02](four.md) imposes crystal symmetry and moment constraints. In that smaller class four matrices suffice, and the 3³ mesh ambiguity disappears.
+
 A sampling plan can be checked **before** calculating forces. Supply a primitive structure, an interaction cutoff in Å and reciprocal points. OffPath enumerates every allowed image of each atom pair and checks whether those images have linearly independent phase signatures.
 
 ## Reproduce the two cases

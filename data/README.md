@@ -81,3 +81,7 @@ Add `--write` to replace the corresponding JSON. Use a clean working directory w
 The study reuses the unmodified mp-6340 and mp-2951 inputs and their short-range archives. The six-point and 27-point designs both use full matrices. The mesh null-vector example is synthetic. The cutoff controls refit the same six observations after omitting the last shell. The 128 held-out observations per model are Phonopy evaluations on the same input. No external force measurements were added.
 
 Use `python research/tomography.py --write` and `python research/compact.py --write` only to regenerate records. To regenerate the vector figure, install ReportLab 4.4.10 and run `python research/resolution.py`. Then run `pdftocairo -png -singlefile -scale-to 2280 docs/figures/sampling.pdf docs/figures/sampling`. Build the note with two XeLaTeX passes on `locality.tex` from the research directory and place the result in `docs/locality.pdf`.
+
+## Symmetry and plane measurements
+
+[Four-point transcript](four.json) records the exact Gram tests and the terms in the lower bound. [Plane transcript](planes.json) counts complete square orbits and the surviving global moment rank. Run `python research/four.py` and `python research/planes.py` to compare against both transcripts. Add `--write` to refresh them. Rebuild the [second technical note](../docs/four.pdf) with `python research/plane_figure.py` followed by two XeLaTeX passes on `four.tex` from the research directory. The figure uses the analytic minimum gain, with no interpolation of computed force data.

@@ -1,0 +1,496 @@
+[
+  {
+    "mp_id": 6340,
+    "source_sha256": "4ecafe8339f37045ec8e0d115fa2fbdfd8a665e47d3ce96e7c0946585ae28d67",
+    "radius_angstrom": "7.087",
+    "probes": [
+      [
+        0,
+        1,
+        0,
+        3
+      ],
+      [
+        0,
+        1,
+        1,
+        3
+      ],
+      [
+        0,
+        1,
+        -1,
+        3
+      ],
+      [
+        2,
+        2,
+        1,
+        4
+      ]
+    ],
+    "strict_gram_bounds": [
+      "0.213",
+      "16.494"
+    ],
+    "expanded": {
+      "full_rank": true,
+      "deficient_pairs": [],
+      "ordered_blocks": 3192,
+      "largest_support": 11,
+      "bounds_proved": true
+    }
+  },
+  {
+    "mp_id": 2951,
+    "source_sha256": "ea158e26037ec69b6540a1d0024e604ff03226517451c34019783657be831b10",
+    "radius_angstrom": "8.193",
+    "probes": [
+      [
+        0,
+        1,
+        0,
+        3
+      ],
+      [
+        0,
+        1,
+        1,
+        3
+      ],
+      [
+        0,
+        1,
+        -1,
+        3
+      ],
+      [
+        2,
+        2,
+        1,
+        4
+      ]
+    ],
+    "strict_gram_bounds": [
+      "0.213",
+      "16.494"
+    ],
+    "expanded": {
+      "full_rank": true,
+      "deficient_pairs": [],
+      "ordered_blocks": 3512,
+      "largest_support": 11,
+      "bounds_proved": true
+    },
+    "any_three": {
+      "terms": [
+        {
+          "pair": [
+            0,
+            0
+          ],
+          "stabilizer": [],
+          "k": 0,
+          "scalar_orbits": 4,
+          "tensor_dim": 6,
+          "contribution": 6
+        },
+        {
+          "pair": [
+            0,
+            6
+          ],
+          "stabilizer": [],
+          "k": 0,
+          "scalar_orbits": 7,
+          "tensor_dim": 9,
+          "contribution": 9
+        },
+        {
+          "pair": [
+            0,
+            10
+          ],
+          "stabilizer": [],
+          "k": 0,
+          "scalar_orbits": 7,
+          "tensor_dim": 9,
+          "contribution": 9
+        },
+        {
+          "pair": [
+            0,
+            11
+          ],
+          "stabilizer": [],
+          "k": 0,
+          "scalar_orbits": 7,
+          "tensor_dim": 9,
+          "contribution": 9
+        },
+        {
+          "pair": [
+            0,
+            14
+          ],
+          "stabilizer": [],
+          "k": -1,
+          "scalar_orbits": 7,
+          "tensor_dim": 9,
+          "contribution": 9
+        },
+        {
+          "pair": [
+            0,
+            16
+          ],
+          "stabilizer": [],
+          "k": -1,
+          "scalar_orbits": 7,
+          "tensor_dim": 9,
+          "contribution": 9
+        },
+        {
+          "pair": [
+            4,
+            4
+          ],
+          "stabilizer": [],
+          "k": 0,
+          "scalar_orbits": 4,
+          "tensor_dim": 6,
+          "contribution": 6
+        },
+        {
+          "pair": [
+            4,
+            6
+          ],
+          "stabilizer": [
+            "I"
+          ],
+          "k": 0,
+          "scalar_orbits": 7,
+          "tensor_dim": 6,
+          "contribution": 6
+        },
+        {
+          "pair": [
+            4,
+            11
+          ],
+          "stabilizer": [],
+          "k": 0,
+          "scalar_orbits": 7,
+          "tensor_dim": 9,
+          "contribution": 9
+        },
+        {
+          "pair": [
+            4,
+            15
+          ],
+          "stabilizer": [],
+          "k": 0,
+          "scalar_orbits": 7,
+          "tensor_dim": 9,
+          "contribution": 9
+        },
+        {
+          "pair": [
+            4,
+            18
+          ],
+          "stabilizer": [],
+          "k": 1,
+          "scalar_orbits": 7,
+          "tensor_dim": 9,
+          "contribution": 9
+        },
+        {
+          "pair": [
+            8,
+            8
+          ],
+          "stabilizer": [],
+          "k": 0,
+          "scalar_orbits": 4,
+          "tensor_dim": 6,
+          "contribution": 6
+        },
+        {
+          "pair": [
+            8,
+            9
+          ],
+          "stabilizer": [
+            "C2"
+          ],
+          "k": 0,
+          "scalar_orbits": 7,
+          "tensor_dim": 6,
+          "contribution": 6
+        },
+        {
+          "pair": [
+            8,
+            13
+          ],
+          "stabilizer": [],
+          "k": 0,
+          "scalar_orbits": 7,
+          "tensor_dim": 9,
+          "contribution": 9
+        },
+        {
+          "pair": [
+            8,
+            14
+          ],
+          "stabilizer": [],
+          "k": 0,
+          "scalar_orbits": 8,
+          "tensor_dim": 9,
+          "contribution": 18
+        },
+        {
+          "pair": [
+            12,
+            12
+          ],
+          "stabilizer": [],
+          "k": 0,
+          "scalar_orbits": 4,
+          "tensor_dim": 6,
+          "contribution": 6
+        },
+        {
+          "pair": [
+            12,
+            13
+          ],
+          "stabilizer": [
+            "C2"
+          ],
+          "k": 0,
+          "scalar_orbits": 8,
+          "tensor_dim": 6,
+          "contribution": 12
+        },
+        {
+          "pair": [
+            12,
+            19
+          ],
+          "stabilizer": [],
+          "k": -1,
+          "scalar_orbits": 7,
+          "tensor_dim": 9,
+          "contribution": 9
+        },
+        {
+          "pair": [
+            16,
+            16
+          ],
+          "stabilizer": [
+            "C2"
+          ],
+          "k": 0,
+          "scalar_orbits": 4,
+          "tensor_dim": 4,
+          "contribution": 4
+        },
+        {
+          "pair": [
+            18,
+            18
+          ],
+          "stabilizer": [
+            "C2"
+          ],
+          "k": 0,
+          "scalar_orbits": 4,
+          "tensor_dim": 4,
+          "contribution": 4
+        }
+      ],
+      "before_moments": 164,
+      "local_constraints_at_most": 92,
+      "global_constraints_at_most": 20,
+      "nullity_at_least": 52
+    },
+    "mesh_before_rotations": [
+      [
+        4,
+        7,
+        1
+      ],
+      [
+        5,
+        6,
+        1
+      ],
+      [
+        6,
+        5,
+        1
+      ],
+      [
+        7,
+        4,
+        1
+      ]
+    ],
+    "optimality_window_angstrom": [
+      "8.09998",
+      "8.24272"
+    ],
+    "lower_endpoint": {
+      "terms": [
+        {
+          "pair": [
+            0,
+            6
+          ],
+          "stabilizer": [],
+          "k": 0,
+          "scalar_orbits": 7,
+          "tensor_dim": 9,
+          "contribution": 9
+        },
+        {
+          "pair": [
+            0,
+            10
+          ],
+          "stabilizer": [],
+          "k": 0,
+          "scalar_orbits": 7,
+          "tensor_dim": 9,
+          "contribution": 9
+        },
+        {
+          "pair": [
+            0,
+            14
+          ],
+          "stabilizer": [],
+          "k": -1,
+          "scalar_orbits": 7,
+          "tensor_dim": 9,
+          "contribution": 9
+        },
+        {
+          "pair": [
+            0,
+            16
+          ],
+          "stabilizer": [],
+          "k": -1,
+          "scalar_orbits": 7,
+          "tensor_dim": 9,
+          "contribution": 9
+        },
+        {
+          "pair": [
+            4,
+            6
+          ],
+          "stabilizer": [
+            "I"
+          ],
+          "k": 0,
+          "scalar_orbits": 7,
+          "tensor_dim": 6,
+          "contribution": 6
+        },
+        {
+          "pair": [
+            4,
+            11
+          ],
+          "stabilizer": [],
+          "k": 0,
+          "scalar_orbits": 7,
+          "tensor_dim": 9,
+          "contribution": 9
+        },
+        {
+          "pair": [
+            4,
+            15
+          ],
+          "stabilizer": [],
+          "k": 0,
+          "scalar_orbits": 7,
+          "tensor_dim": 9,
+          "contribution": 9
+        },
+        {
+          "pair": [
+            4,
+            18
+          ],
+          "stabilizer": [],
+          "k": 1,
+          "scalar_orbits": 7,
+          "tensor_dim": 9,
+          "contribution": 9
+        },
+        {
+          "pair": [
+            8,
+            9
+          ],
+          "stabilizer": [
+            "C2"
+          ],
+          "k": 0,
+          "scalar_orbits": 7,
+          "tensor_dim": 6,
+          "contribution": 6
+        },
+        {
+          "pair": [
+            8,
+            13
+          ],
+          "stabilizer": [],
+          "k": 0,
+          "scalar_orbits": 7,
+          "tensor_dim": 9,
+          "contribution": 9
+        },
+        {
+          "pair": [
+            8,
+            14
+          ],
+          "stabilizer": [],
+          "k": 0,
+          "scalar_orbits": 8,
+          "tensor_dim": 9,
+          "contribution": 18
+        },
+        {
+          "pair": [
+            12,
+            13
+          ],
+          "stabilizer": [
+            "C2"
+          ],
+          "k": 0,
+          "scalar_orbits": 8,
+          "tensor_dim": 6,
+          "contribution": 12
+        }
+      ],
+      "before_moments": 114,
+      "local_constraints_at_most": 92,
+      "global_constraints_at_most": 20,
+      "nullity_at_least": 2
+    }
+  }
+]

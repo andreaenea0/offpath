@@ -1,18 +1,30 @@
 # OffPath
 
-**Can six dynamical matrices distinguish interactions that a 27-point mesh cannot?**
+**What can a phonon calculation miss, even if you know every mode and eigenvector on two entire planes?**
 
-In a finite-range model on the CdGeO₃ lattice, **yes**. Two oxygen images produce identical phases at every point of the uniform 3 × 3 × 3 mesh. A set of six wavevectors separates them and determines every allowed force-constant block. Five wavevectors cannot do that in the same model class.
+On the CdGeO₃ lattice, **469 independent changes to the force constants** leave both planes exactly unchanged in a finite-range model. One well-chosen point detects every one of them with equal sensitivity.
 
-[Technical note · PDF](docs/locality.pdf) · [Reproduce the result](docs/locality.md) · [Audit a Phonopy file](#audit-your-calculation) · [Explore 149 structures](https://offpath.ableoasis34.chatgpt.site/#screen)
+[Read the proof · PDF](docs/four.pdf) · [Try your own three points](docs/four.md#replay-the-argument) · [Audit a Phonopy file](#audit-your-calculation) · [Explore 149 structures](https://offpath.ableoasis34.chatgpt.site/#screen)
 
-![CdGeO₃. An invisible difference between two oxygen images and the singular values of the observation map. The uniform grid has a zero singular value. The six-point design has none.](docs/figures/sampling.png)
+![Opposite changes to four image blocks cancel on two reciprocal planes. A single point at one half, one half, one quarter has the highest worst-case sensitivity.](docs/figures/planes.png)
 
-**a** The translations differ by three primitive steps. All 27 sampled phases agree for this pair of images. One point with $\ell=1/4$ separates them. **b** Ten possible images contribute to this oxygen pair. The smallest singular value reveals whether all ten contributions can be distinguished. [Figure code](research/resolution.py)
+**a** Change the interaction of a pair of atoms with four images in neighbouring cells. **b** The alternating signs cancel on $h=0$ and $k=0$. Sampling those planes more densely cannot reveal the change. **c** At $(1/2,1/2,1/4)$ the two possible layers enter the real and imaginary parts separately. Every invisible perturbation has exactly twice its coefficient norm in the measured matrix. [Figure code](research/plane_figure.py)
 
-The count refers to **full complex dynamical matrices** in a fixed basis. It assumes a hard interaction cutoff of 8.193 Å on the input geometry and allows all real pair tensors with transpose reciprocity. Frequencies alone provide less information. The same six points work for LiAlSi₂O₆ at 7.087 Å. These calculations reuse published force data. No timing advantage or physical cutoff is inferred.
+## How many matrices do you actually need?
 
-**Where the result breaks.** Drop the outermost shell of the CdGeO₃ model. The relative matrix error at 128 held-out points is only 0.283%, yet the lowest signed frequency at $(1,1,-2)/8$ moves from −0.545 to −0.403 THz. A threshold of −0.5 THz now gives the opposite verdict there.
+**Four, even if you start without the planes.** In the primitive coordinates of [mp-2951](https://mdr.nims.go.jp/concern/datasets/8336h5937), measure
+
+$$
+(0,1,0)/3,\qquad(0,1,1)/3,\qquad(0,1,-1)/3,\qquad(2,2,1)/4.
+$$
+
+These four full complex matrices determine all 3,512 allowed ordered image blocks. Any three points leave at least 52 real degrees of freedom. [Construct a model difference invisible at your three points](research/blind.py) or [use the reconstruction API](docs/four.md#use-four-matrices).
+
+The proof assumes a hard 8.193 Å cutoff, transpose reciprocity, ideal C2/c covariance, local translation and rotation sum rules and a fixed global second moment. The four-point minimum holds from 8.09998 to 8.24272 Å. The cutoff is a hypothesis. A full matrix may require many electronic calculations.
+
+**What changes with the assumptions?** With only transpose reciprocity, [six points are necessary and sufficient](docs/locality.md) and a 3 × 3 × 3 grid misses an oxygen interaction. The glide and rotation constraints remove that ambiguity. The uniform grid then works too. [Derivation](docs/four.pdf)
+
+**When the model is wrong.** Drop the outermost shell in the six-point CdGeO₃ fit. The relative matrix error at 128 held-out points is only 0.283%, yet the lowest signed frequency at $(1,1,-2)/8$ moves from −0.545 to −0.403 THz. A threshold of −0.5 THz now gives the opposite verdict there.
 
 ## What can a symmetry path miss?
 

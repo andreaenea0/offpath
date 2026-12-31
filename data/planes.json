@@ -1,0 +1,21 @@
+{
+  "ordered_pairs_by_layer_count": {
+    "0": 126,
+    "1": 144,
+    "2": 130
+  },
+  "ordered_squares": 404,
+  "orbits": {
+    "twofold_transpose": 5,
+    "inversion_transpose": 7,
+    "free": 44,
+    "twofold": 1
+  },
+  "before_global_moment": 473,
+  "moment_rank": 4,
+  "plane_kernel_dimension": 469,
+  "extremizing_pair": [
+    0,
+    6
+  ]
+}

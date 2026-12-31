@@ -1,0 +1,154 @@
+% Compile twice with XeLaTeX from research/. The diagram is from plane_figure.py.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,fontspec,xcolor,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\definecolor{ink}{HTML}{142840}
+\definecolor{accent}{HTML}{096858}
+\definecolor{rust}{HTML}{A4371F}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=ink,
+pdftitle={Four dynamical matrices on a monoclinic lattice},pdfauthor={OffPath}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\bfseries\color{ink}OffPath\quad\textnormal{\sffamily Technical note 02}}
+\rhead{\small\sffamily\color{ink}Lattice dynamics\quad / \quad December 2026}
+\lfoot{\small\sffamily\color{ink}\href{https://github.com/andreaenea0/offpath}{github.com/andreaenea0/offpath}}
+\rfoot{\small\sffamily\color{ink}Research software\quad / \quad \thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.6pt}\linespread{1.105}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\newcommand{\titleline}[2]{{\sffamily\bfseries\color{rust}#1}\quad{\LARGE\color{ink}#2}\par\medskip}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}\ }
+\newcommand{\Li}{LiAlSi$_2$O$_6$}
+\newcommand{\Cd}{CdGeO$_3$}
+\newcommand{\Op}{\operatorname}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{#1}}}
+\newcommand{\git}[2]{\href{https://github.com/andreaenea0/offpath/blob/main/#1}{#2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\raggedbottom
+\begin{document}
+{\fontsize{26}{31}\selectfont\color{ink}Four dynamical matrices suffice on a\\ monoclinic lattice\par}
+\vspace{2mm}
+{\large\itshape An exact sampling limit and an isometry for a plane-restricted inverse problem\par}
+\vspace{3mm}
+\key{Abstract.} How much information is lost by restricting phonon calculations to reciprocal planes? We study all real harmonic force constants on a fixed 20-site \Cd{} geometry within 8.193\,\AA{}, with transpose reciprocity, $C2/c$ covariance and specified moment constraints. Exact complex dynamical matrices on the entire planes $h=0$ and $k=0$ leave a 469-dimensional kernel. At one additional point the Frobenius norm of every invisible perturbation is multiplied by exactly two. This point also completes a design of four full matrices that identifies every allowed coefficient without any plane data. Any three points, even irrational ones, leave at least 52 real degrees of freedom.
+
+\medskip
+\includegraphics[width=\linewidth]{../docs/figures/planes.pdf}
+{\small\key{Figure 1.} \textbf{a} Four signed changes in a block coupling one pair of basis sites in different cells. The upper layer may carry a second independent block. \textbf{b} A primitive reciprocal chart, $0\le h,k\le1$ and $0\le\ell\le1/2$. Symmetry relates the two blue-green faces. \textbf{c} Minimum signal per unit coefficient norm after conditioning on both faces. White contours mark gains of 0.25, 0.5, 1 and 1.5. The red point attains 2.\par}
+
+\key{The design.} In the primitive basis of the archived structure the four vectors are
+\[
+ q_1=(0,1,0)/3,\quad q_2=(0,1,1)/3,\quad
+ q_3=(0,1,-1)/3,\quad q_4=(2,2,1)/4.
+\]
+Only the last is off the two planes. The four-matrix minimum holds throughout the closed radius interval $[8.09998,8.24272]$\,\AA{}. The count of 469 is for 8.193\,\AA{}.
+
+\key{Scope.} A measurement gives all entries of a complex Hermitian $60\times60$ matrix in a known gauge. No prior $\Gamma$ matrix is supplied. The radius is a mathematical hypothesis on the unknown interactions. A full measurement can require many electronic calculations. These are information bounds, with no speedup or material stability implied.
+
+\newpage
+\titleline{01}{The two-plane kernel}
+\key{Model.} Write $r=(R+s_j-s_i)A$ for a Cartesian separation, with primitive lattice vectors in the rows of $A$ and integer cell label $R$. Unweighted force constants $\Phi_{ij}(R)$ are real $3\times3$ matrices with $\Phi_{ji}(-R)=\Phi_{ij}(R)^\mathsf{T}$. Keep precisely the images at $\|r\|\le8.193$\,\AA{}. In the periodic gauge, up to a common unit conversion,
+\[
+ C_{ij}(R)=\Phi_{ij}(R)/\sqrt{m_i m_j},\qquad
+ D_{ij}(q)=\sum_R C_{ij}(R)\,e^{2\pi i q\cdot R}.
+\]
+We work with differences between two models and suppress $\Delta$. Impose inversion and the glide $(x,y,z)\mapsto(y,x,z+1/2)$ in fractional coordinates. Its Cartesian action is $F=\mathrm{diag}(1,-1,1)$. Write $S$ for interchange of the first two fractions. Integer site offsets are essential. The archived sites match this action within $10^{-14}$ in fractional coordinates. The model uses the ideal action and the verified invariant finite sets of image labels.
+
+\key{Fixed moments.} We hold the local translations, local response to an infinitesimal rotation and global quadratic moment fixed. Thus for every site $i$ and Cartesian row $\alpha$,
+\[
+ \sum_{jR}\Phi_{ij}(R)=0,\quad
+ \sum_{jR}r\times \Phi_{ij,\alpha:}(R)=0,\quad
+ T=\sum_{ijR}\Phi_{ij}(R)\otimes rr^\mathsf{T}=0 .
+\]
+The last constraint is deliberately stronger than imposing the Huang equilibrium symmetries alone [1]. The separation includes the basis offset. The coefficient norm below is $\|C\|^2=\sum_{ijR}\|C_{ij}(R)\|_F^2$, including both orientations.
+
+\key{From planes to finite differences.} Vanishing identically on $h=0$ forces every sum over $R_1$ at fixed $(R_2,R_3)$ to vanish, by uniqueness of a finite Fourier series. The other plane gives sums over $R_2$. A unit square with signs $(+,-,-,+)$ solves both and has zero first moment. Its generating polynomial, up to a monomial, is
+\[
+ P(h,k)=(1-e^{2\pi i h})(1-e^{2\pi i k}).
+\]
+For each pair we enumerate all such squares. Their translates are independent since multiplication by $P$ is injective on Laurent polynomials. Exact integer ranks of the two sets of sums certify completeness separately for all 400 ordered site pairs.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Squares per ordered pair & 0 & 1 & 2\\
+\midrule
+Ordered pairs &126&144&130\\
+Independent scalar coefficients before symmetry &0&144&260\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every two-square set consists of consecutive layers along $\mathbf a_3$, with identical in-plane anchors. This discrete fact will give a sharp uniform norm bound.
+
+\newpage
+\titleline{02}{Counting and measuring all 469 directions}
+\key{Orbit count.} The 404 oriented squares carry nine real entries apiece before covariance. Apply the four point operations and transpose reciprocity to their doubled centers. The corner signs survive every operation. Exactly 44 orbits have trivial stabilizer. Seven have inversion with transposition, five have twofold rotation with transposition, and one has the twofold rotation alone. The fixed block dimensions are respectively 9, 6, 6 and 5. For example $B=JB^\mathsf{T}J$ makes $JB$ symmetric, where $J=-F$. Thus there are
+\[
+                  44\cdot9+(7+5)\cdot6+5=473
+\]
+independent real amplitudes. Both local moment equations already hold for each square.
+
+\key{Four more constraints.} A signed square with unweighted block $B$ contributes $B\otimes(\mathbf a_1\mathbf a_2^\mathsf{T}+\mathbf a_2\mathbf a_1^\mathsf{T})$ to $T$, independently of origin. The spatial factor is invariant. The sum of the $B$ blocks is symmetric and commutes with $F$, leaving four components. One free orbit spans all four by varying its block. An independent signed-entry elimination in \git{research/planes.py}{\texttt{planes.py}} gives dimension 473 and integer rank 4. The constrained kernel has dimension $473-4=469$.
+
+\key{Sharp gain.} For a fixed pair the two real mass-weighted blocks $B_0,B_1$ in consecutive layers contribute $4(\|B_0\|_F^2+\|B_1\|_F^2)$ to the squared coefficient norm. After removing a unit phase their observation is $P(B_0+e^{2\pi i\ell}B_1)$. Put $B_1=0$ if the second layer is absent. The real two-column Gram matrix after removing $P$ has diagonal 1 and off-diagonal $\cos(2\pi\ell)$. Summing over pairs gives
+\[
+ \min_{C\ne0\ \mathrm{in\ kernel}}\frac{\|D(q)\|_F}{\|C\|}
+ =2|\sin(\pi h)\sin(\pi k)|\sqrt{1-|\cos(2\pi\ell)|}.
+\]
+For equality take sites $(0,6)$, zero-based. Their unordered pair has trivial point stabilizer and two layers. Put any nonzero skew matrix on the first, and the same matrix or its negative on the second, choosing the smaller Gram eigenvalue. Extend by symmetry and transpose. Skewness cancels $T$ between transpose partners, and reversing layers preserves the ratio.
+
+\key{Consequence.} A single point resolves the entire plane kernel exactly when $h,k$ are nonintegral and $2\ell$ is nonintegral. At $q_4$ the two layers are in quadrature and $|P|=4$. Hence $\|D(q_4)\|_F=2\|C\|$ for \emph{every} invisible perturbation. No other point can give a larger minimum gain. With exact plane data and additive matrix error at $q_4$, least squares on the residual subspace amplifies the error by at most $1/2$ in these norms.
+
+\newpage
+\titleline{03}{Why four suffice and three cannot}
+\key{Upper bound.} If the glide sends site $i$ to $p_i$ plus $t_i\in\mathbb Z^3$, the image translation is $SR+t_j-t_i$. Thus
+\[
+ D_{p_i p_j}(Sq)=e^{2\pi i(Sq)\cdot(t_j-t_i)}F D_{ij}(q)F^\mathsf{T}.
+\]
+Stack real and imaginary parts of the Fourier rows on each pair support into $V$, using the four inputs and their four images. The repeated $q_4$ counts twice. Every entry of $2V^\mathsf{T}V$ is an integer sum of twice-cosines at orders 3 and 4. Exact leading principal minors give $0.213 I<V^\mathsf{T}V<16.494 I$ on all pairs. Thus all coefficients are determined even without the moment equations. The same test works on \Li{} at 7.087\,\AA{}. We make no minimality claim there.
+
+\key{Universal lower bound.} Fix any three vectors in the reciprocal torus. Choose one representative of an unordered site-pair orbit. Among its allowed translations keep whole orbits of the affine reflection $R\mapsto SR+(k,-k,0)$ for an integer $k$. Give both members equal scalar weight. Their Fourier sum at $Sq$ equals that at $q$ up to a known phase. Inversion gives conjugation. Thus three inputs on this whole point orbit impose at most six real equations on the scalar weights. With $n$ retained scalar orbits, each independent allowed tensor direction supplies at least $n-6$ null directions when $n>6$.
+
+For a self pair also impose evenness under $R\mapsto-R$. There are four scalar orbits under swap and inversion. Each Fourier value is real, leaving at least one free coefficient for every allowed symmetric tensor. Distinct unordered pair orbits give independent directions because their supports are disjoint.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Representatives used & Number & Free scalars per tensor & Contribution\\
+\midrule
+General self sites &4&1&$4\cdot6=24$\\
+Twofold self sites &2&1&$2\cdot4=8$\\
+Free distinct pairs, $n=7$ &10&1&$10\cdot9=90$\\
+Free distinct pairs, $n=8$ &1&2&$2\cdot9=18$\\
+Exchanged distinct pairs, $n=7,8$ &3&$1,1,2$&$4\cdot6=24$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For exchanged pairs, inversion plus transpose fixes the translation and requires a symmetric block. Twofold plus transpose acts by precisely the retained affine reflection and requires $JB$ symmetric. The transcript checks the shifts for each representative. Additional pair orbits are discarded, so the resulting lower bound of 164 need not be tight.
+
+\newpage
+\titleline{04}{Moment constraints, controls and reproducibility}
+\key{Finishing the bound.} On four general site orbits the local translation and rotation equations cost at most $4(9+9)$ components. At each of the two special sites both responses are invariant under a proper twofold rotation, leaving at most $5+5$. The global tensor $T$ is symmetric in each index pair. In each symmetric index pair four components are even under $F$, two odd. Thus $T$ costs at most $4^2+2^2=20$ constraints. At least
+\[
+                     164-72-20-20=52
+\]
+directions remain. The argument applies to arbitrary triples. At 8.09998\,\AA{} the same count leaves at least two directions. At 8.24272\,\AA{} the four-point rank test still succeeds. Embedding the smaller null models by zeros and restricting the larger injective map proves minimality throughout the stated interval.
+
+\key{Why the uniform mesh also works.} Without physical constraints a uniform $3^3$ mesh cannot distinguish oxygen translations $-e_3$ and $2e_3$ on pairs $(4,7)$ and $(5,6)$ [2]. The exact scalar ranks show these are the only collisions up to transpose. The two changes on each pair must be $B,-B$. Local rotation at the first site forces each row of $B$ parallel to $\mathbf a_3$, and rotation at the second forces the same for its columns. Thus $B$ is proportional to $\mathbf a_3\mathbf a_3^\mathsf T$. The glide exchanges the sites and takes one image to the transpose of the other, so $FBF^\mathsf{T}=-B^\mathsf{T}$. Since $F\mathbf a_3=\mathbf a_3$, this gives $B=0$. The six-point result of [2] concerns a larger class.
+
+\key{Reproduction.} \git{research/four.py}{\texttt{four.py}} checks supports by integer arithmetic on the stored binary64 inputs, tests symmetry closure, and writes the orbit counts. The small rounding errors in site coordinates are treated as representational. The combinatorial proof uses exact site permutations. \git{research/blind.py}{\texttt{blind.py}} constructs numerical counterexamples at user-supplied triples. On 128 other points the four-matrix fit agrees with the archived \Cd{} interpolation to $10^{-11}$\,THz$^2$ per entry. This round trip tests the software. An independent test of the range assumption would require new full matrices with compatible electrostatics and controlled errors.
+
+\key{Relation to prior work.} Symmetry-adapted derivatives [3], nonuniform integration [4] and symmetry projectors [5] are established methods. We count full matrix observations for fixed finite supports and specify the remaining ambiguity. We have not established priority.
+{\small
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item C. Lin, S. Poncé \& N. Marzari, \emph{npj Comput. Mater.} \textbf{8} (2022). \doi{10.1038/s41524-022-00920-6}.
+\item \git{docs/locality.pdf}{OffPath, Technical note 01}. Input geometry from A. Togo, \doi{10.48505/nims.4197}.
+\item L. Fu et al., \emph{Phys. Rev. B} \textbf{100}, 014303 (2019). \doi{10.1103/PhysRevB.100.014303}.
+\item S. Chen et al., \emph{Phys. Rev. B} \textbf{106}, 155102 (2022). \doi{10.1103/PhysRevB.106.155102}.
+\item A. Seko \& A. Togo, \emph{Phys. Rev. B} \textbf{110}, 214302 (2024). \doi{10.1103/PhysRevB.110.214302}.
+\end{enumerate}}
+\end{document}
