@@ -4,6 +4,31 @@
 
 The sections follow the calculations that use each source. Entries link to the publisher or repository. Preprints are marked explicitly. The short labels correspond to the BibTeX keys. Metadata checked against Crossref and DataCite on 31 December 2026.
 
+## Coherent scattering, recoil and isotope contrast
+
+- <a id="Placzek1952"></a>`Placzek1952` · Placzek (1952). [The Scattering of Neutrons by Systems of Heavy Nuclei](https://doi.org/10.1103/PhysRev.86.377). Physical Review **86**, 377–388.
+- <a id="Johnson1974"></a>`Johnson1974` · Johnson (1974). [Local field effects and the dielectric response matrix of insulators: A model](https://doi.org/10.1103/PhysRevB.9.4475). Physical Review B **9**, 4475–4484.
+- <a id="Schulke1983"></a>`Schulke1983` · Schülke (1983). [A sum rule for the off-diagonal elements of the inverse dielectric matrix](https://doi.org/10.1088/0022-3719/16/29/016). Journal of Physics C: Solid State Physics **16**, 5629–5632.
+- <a id="Spalt1988Erratum"></a>`Spalt1988Erratum` · Spalt et al. (1988). [Coherent X-Ray Scattering by Phonons: Determination of Phonon Eigenvectors](https://doi.org/10.1103/PhysRevLett.61.2819). Physical Review Letters **61**, 2819. Erratum to [Spalt et al. (1988)](#Spalt1988).
+- <a id="Huang1989"></a>`Huang1989` · Huang et al. (1989). [X-ray standing-wave analysis with high reflection order and near-normal incidence](https://doi.org/10.1103/PhysRevB.40.4216). Physical Review B **40**, 4216–4219.
+- <a id="Gan2013"></a>`Gan2013` · Gan et al. (2013). [Crystallographic refinement of collective excitations using standing wave inelastic X-ray scattering](https://doi.org/10.1016/j.chemphys.2012.06.018). Chemical Physics **414**, 160–167.
+- <a id="Kohn2012"></a>`Kohn2012` · Kohn and Kazimirov (2012). [High-resolution study of (002, 113, 11−1) four-beam diffraction in Si](https://doi.org/10.1107/S0108767312012305). Acta Crystallographica Section A Foundations of Crystallography **68**, 331–336.
+- <a id="Bindzus2014"></a>`Bindzus2014` · Bindzus et al. (2014). [Experimental determination of core electron deformation in diamond](https://doi.org/10.1107/S2053273313026600). Acta Crystallographica Section A Foundations and Advances **70**, 39–48.
+- <a id="Baron2016"></a>`Baron2016` · Baron (2016). [High-Resolution Inelastic X-Ray Scattering II: Scattering Theory, Harmonic Phonons, and Calculations](https://doi.org/10.1007/978-3-319-14394-1_52). In *Synchrotron Light Sources and Free-Electron Lasers*, pp. 1721–1757. [Revised review, §2.6, equation (9)](https://arxiv.org/abs/1504.01098).
+- <a id="Zegenhagen2019"></a>`Zegenhagen2019` · Zegenhagen (2019). [X-ray standing waves technique: Fourier imaging active sites](https://doi.org/10.7567/1347-4065/ab4dec). Japanese Journal of Applied Physics **58**, 110502.
+- <a id="Senga2022"></a>`Senga2022` · Senga et al. (2022). [Imaging of isotope diffusion using atomic-scale vibrational spectroscopy](https://doi.org/10.1038/s41586-022-04405-w). Nature **603**, 68–72.
+
+## X-ray instrumentation, moment inequalities and nodal surfaces
+
+- <a id="Fukui2008"></a>`Fukui2008` · Fukui et al. (2008). [Precise determination of elastic constants by high-resolution inelastic X-ray scattering](https://doi.org/10.1107/S0909049508023248). Journal of Synchrotron Radiation **15**, 618–623.
+- <a id="Bertsimas2005"></a>`Bertsimas2005` · Bertsimas and Popescu (2005). [Optimal Inequalities in Probability Theory: A Convex Optimization Approach](https://doi.org/10.1137/S1052623401399903). SIAM Journal on Optimization **15**, 780–804. Theorem 2.1 (weak duality).
+- <a id="Temme1997"></a>`Temme1997` · Temme (1997). [Asymptotics and Numerics of Zeros of Polynomials That Are Related to Daubechies Wavelets](https://doi.org/10.1006/acha.1997.0218). Applied and Computational Harmonic Analysis **4**, 414–428. Section 1.2 (incomplete beta representation).
+- <a id="vonSchnering1991"></a>`vonSchnering1991` · von Schnering and Nesper (1991). [Nodal surfaces of Fourier series: Fundamental invariants of structured matter](https://doi.org/10.1007/BF01313411). Zeitschrift für Physik B Condensed Matter **83**, 407–412.
+- <a id="Gandy2001"></a>`Gandy2001` · Gandy et al. (2001). [Nodal surface approximations to the P, G, D and I-WP triply periodic minimal surfaces](https://doi.org/10.1016/S0009-2614(00)01418-4). Chemical Physics Letters **336**, 187–195. Equation (3b) (leading D nodal approximation).
+- <a id="Sukharev1986"></a>`Sukharev1986` · Sukharev (1986). [On the existence of optimal affine methods for approximating linear functionals](https://doi.org/10.1016/0885-064X(86)90009-9). Journal of Complexity **2**, 317–322.
+- <a id="Eftekhari2021"></a>`Eftekhari2021` · Eftekhari et al. (2021). [Sparse non-negative super-resolution — simplified and stabilised](https://doi.org/10.1016/j.acha.2019.08.004). Applied and Computational Harmonic Analysis **50**, 216–280. [Preprint, Theorem 13](https://arxiv.org/abs/1804.01490).
+- <a id="Karlsson2016"></a>`Karlsson2016` · Karlsson et al. (2016). [Confidence assessment for spectral estimation based on estimated covariances](https://doi.org/10.1109/ICASSP.2016.7472497). ICASSP 2016, pp. 4343–4347. Sections 4–5.
+
 ## Angular momentum, disorder and spectral moments
 
 - <a id="Zhang2014"></a>`Zhang2014` · Zhang and Niu (2014). [Angular Momentum of Phonons and the Einstein–de Haas Effect](https://doi.org/10.1103/PhysRevLett.112.085503). Physical Review Letters **112**, 085503.
@@ -85,4 +110,4 @@ The sections follow the calculations that use each source. Entries link to the p
 - [NIST isotopic compositions of carbon](https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=6) supplies the central masses. No mass uncertainty is propagated.
 - [Phonix v2026.03.28, pinned dataset](https://huggingface.co/datasets/phonix-db/phonix-full/tree/a2a9dfc422a088003b05a9dfd45396d0b233a872) supplies the archived harmonic blocks. The newer release changes some identifiers and non-analytic corrections. See the [replication records](replication.md) for the frozen selection.
 - [Carbon inputs, pseudopotential hashes and versions](../data/carbon/README.md) and [Phonopy data records](../data/sources.csv) identify individual numerical inputs. See also the [CP2K documentation on grid cutoffs](https://manual.cp2k.org/cp2k-2025_1-branch/methods/dft/cutoff.html).
-- [Scope of the isotope literature comparison](isotopes.md#scope-of-the-literature-check) · [Order and correlations](isotope-order.md#relation-to-earlier-work) · [Circular spectra](circular.md) · [Self-calibration](self-calibration.md) · [Supercell design](prior-art.md).
+- [Scope of the isotope literature comparison](isotopes.md#scope-of-the-literature-check) · [Order and correlations](isotope-order.md#relation-to-earlier-work) · [Ionic recoil and scope](recoil.md#precedents-and-scope) · [Circular spectra](circular.md) · [Self-calibration](self-calibration.md) · [Supercell design](prior-art.md).

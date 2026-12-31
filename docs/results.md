@@ -1,6 +1,6 @@
 # Sampling, reconstruction and force tests
 
-[OffPath](../README.md) · [Circular spectra](circular.md) · [Two versus three phases](two-phases.md) · [Order and correlations](isotope-order.md) · [Weyl phonons](isotopes.md) · [Path screen](replication.md#where-the-instability-search-came-up-empty) · [Stability and invisible interactions](stability.md)
+[OffPath](../README.md) · [Fourier limits](recoil-local.md) · [Thermal test](recoil.md) · [Circular spectra](circular.md) · [Two versus three phases](two-phases.md) · [Order and correlations](isotope-order.md) · [Weyl phonons](isotopes.md) · [Path screen](replication.md#where-the-instability-search-came-up-empty) · [Stability and invisible interactions](stability.md)
 
 **How much of a phonon calculation can you recover from one displaced atom?**
 

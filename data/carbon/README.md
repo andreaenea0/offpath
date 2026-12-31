@@ -16,6 +16,22 @@ python research/dfpt.py --unpack out/carbon
 
 Every compressed JSON contains input decks, selected output lines and all original `.dyn` text files for that job. The excerpts include the calculation version, convergence messages, frequencies where printed and completion markers. They omit the full iterative output. Only inputs and pseudo files are needed to repeat a job. Leave the unpacked originals intact for comparison.
 
+## Thermal isotope-order test
+
+[Recoil data](recoil.csv) · [Derivation, protocol and limitations](../../docs/recoil.md) · [Forward calculation](../../research/recoil_carbon.py)
+
+The 16 rows come from **static** quantum harmonic covariances of the 1,024-site exchange pattern with `gp8` and Phonix `mp-66`. The signed spectral test in a separate anharmonic dimer does not enter these rows. Rules 2 and 3 were specified [before the calculation](https://github.com/andreaenea0/offpath/blob/dba7ed8ae9eea53a3ce0af7c4bf29e2a6a02b4cb/docs/recoil-protocol.md). The labels `compact` and `local` denote subsequent 93-pair and 56-pair constructions.
+
+`U_A2` is the mean trace of the site covariance divided by three, in Å². `center`, `lower` and `upper` are light-fraction differences, dimensionless. `witness` and `tail` are the intrinsic radius and the excursion allowance in inverse-mass contrast units. `cost` multiplies the absolute complex error per nonconstant coefficient. Add `witness + tail + cost * 1e-6`, then divide by the 50:50 isotope gain to obtain the interval half-width.
+
+```sh
+python research/recoil_carbon.py --full
+python research/recoil_carbon.py --full --csv data/carbon/recoil.csv
+python research/recoil_figure.py
+```
+
+The first command checks the stored rows. The second regenerates them. Running without `--full` uses a smaller repeat for a quick check.
+
 ## Original Weyl and polarization calculations
 
 All new results are [Quantum ESPRESSO](https://doi.org/10.1088/0953-8984/21/39/395502) 6.7MaX calculations for OffPath. A single carbon species with a nominal mass of 12 is used in `pw.x` and `ph.x`. The force-constant matrices precede mass weighting. We apply the [NIST masses](https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=6) offline. There is no chemical substitution, relaxation of individual sites, non-analytic polar term or fitted interaction. Exploratory carbon CP2K jobs did not produce a validated pair of opposite displacements, so no CP2K force enters this analysis.

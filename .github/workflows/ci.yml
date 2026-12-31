@@ -58,6 +58,17 @@ jobs:
           python research/self_calibration.py
           python research/two_phases.py
           python research/diamond_lift.py
+      - name: Verify global and local Fourier radii and replay the thermal recoil test
+        if: matrix.python == '3.12'
+        run: |
+          python research/recoil_aperture.py
+          python research/recoil_limit.py
+          python research/recoil_sharp.py
+          python research/recoil_local.py
+          python research/recoil_physical.py
+          python research/recoil_geometry.py
+          python research/recoil_spectrum.py
+          python research/recoil_carbon.py --full
       - run: python research/replay.py
         if: matrix.python == '3.12'
       - name: Verify threshold intervals

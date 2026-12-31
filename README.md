@@ -1,10 +1,41 @@
 # OffPath
 
-**How much of a crystal can you reconstruct from its phonons?** OffPath gives constructive answers for isotope order, topological crossings and lattice stability, with the proofs, force constants and numerical checks alongside each result.
+**What can a finite measurement tell us about a crystal?** OffPath studies isotope order, phonon topology and lattice stability through reconstruction formulas, counterexamples and reproducible calculations.
 
-[Inverse problem](docs/circular.md) · [Diamond lattices](docs/diamond-lift.md) · [Weyl phonons](docs/isotopes.md) · [Silicon stability](docs/stability.md) · [Phonopy tools](#audit-your-calculation) · [Bibliography](docs/references.md)
+[Fourier limits](docs/recoil-local.md) · [Carbon data](docs/recoil.md#thermal-test-on-carbon) · [Phonon interference](docs/circular.md) · [Weyl phonons](docs/isotopes.md) · [Silicon stability](docs/stability.md) · [Phonopy tools](#audit-your-calculation) · [References](docs/references.md)
 
-## Which sublattice carries the lighter isotope?
+## When does an estimate deserve an error bar?
+
+Take a diamond lattice in which one sublattice has a slightly larger fraction of ¹²C. A single exchange between 1,024 sites makes the difference **1/256**. How much reciprocal space would we need to establish which sublattice is richer?
+
+![Diamond basins and the 533 and 444 limits in reciprocal space. Two thermal calculations distinguish the order at 300 K and leave it unresolved at 1,200 K.](docs/figures/recoil.png)
+
+**a** The curve divides space into two regions associated with A and B. **b** Given complex Fourier coefficients of the inverse-mass-weighted ionic distribution, a sixth-order estimate of the contrast between regions needs the 533 family. Putting a guaranteed error bar on it from the same data requires reaching 444. **c** The two designs shown both recover the sign in simulated carbon at 300 K. At 1,200 K their centres still track the true value, yet every interval includes zero.
+
+**The empty sites matter.** Two ways of measuring localisation agree to leading order around every atom. One also vanishes at eight unoccupied positions. That difference changes the smallest squared Fourier radius $R=h^2+k^2+l^2$ required for a uniform guarantee, even for nonlinear methods.
+
+| Information available | Estimate | Interval or reliable sign |
+| --- | ---: | ---: |
+| General position distribution, sixteen zeros of the cost | 43 | 48 |
+| Motion confined near the eight physical sites, all Fourier indices | 20 | 24 |
+| Same confinement, only ideal diamond reflections | 27 | 27 |
+
+These are exact-data theorems for the specified sixth-order error criterion. The 56-pair construction at 27 amplifies input errors about **14 times** as much as the 93-pair construction at 48. The carbon calculation uses simulated coefficients from two harmonic force fields. The proposed ionic interference measurement still needs experimental validation.
+
+[Proof of 43 and 48](docs/recoil-limit.md) · [Why the limits change](docs/recoil-local.md) · [Physical observable and failure tests](docs/recoil.md) · [Protocol fixed before the thermal test](https://github.com/andreaenea0/offpath/blob/dba7ed8ae9eea53a3ce0af7c4bf29e2a6a02b4cb/docs/recoil-protocol.md) · [Prior work](docs/recoil.md#precedents-and-scope)
+
+```sh
+git clone https://github.com/andreaenea0/offpath.git
+cd offpath
+python -m pip install -e ".[phonopy,proof]"
+python research/recoil_limit.py
+python research/recoil_local.py
+python research/recoil_carbon.py --full
+```
+
+[Run all exact checks and reproduce the figure](docs/recoil.md#reproduction)
+
+## What can separate phonon spectra reveal?
 
 Take a diamond lattice with more ¹²C on sublattice A than on B. Invert the isotope pattern about the midpoint of a bond. Now B is richer in ¹²C. Every phonon frequency stays fixed, as does every real linear intensity of the equal-weight coherent displacement. When the circular response is nonzero, its sign tells the twins apart.
 
@@ -24,9 +55,6 @@ Looking in different Brillouin zones changes the relative phase of the two sites
 The counterexample uses deliberately constructed interactions. The carbon calculations test the inverse with first-principles inputs. Relating the required absolute displacement weights to an experimental cross section remains open.
 
 ```sh
-git clone https://github.com/andreaenea0/offpath.git
-cd offpath
-python -m pip install -e ".[phonopy,proof]"
 python research/two_phases.py
 python research/diamond_lift.py
 python research/self_calibration.py
