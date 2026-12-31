@@ -78,6 +78,20 @@ class SourceGrid:
     def points(self):
         return self.numerators / self.index
 
+    def parity(self):
+        """Count self-inverse q points and the other q,-q pairs exactly.
+
+        For real force constants every odd imaginary same-site signal
+        vanishes at a self-inverse q. A nonzero pair count is necessary
+        but not sufficient for a particular signal to be observable.
+        """
+        fixed = sum(all((2 * v) % self.index == 0 for v in q) for q in self.numerators.tolist())
+        return {
+            "self_inverse_points": fixed,
+            "opposite_pairs": (self.index - fixed) // 2,
+            "odd_channel_blind": fixed == self.index,
+        }
+
     def contains(self, m, n):
         """Check S m = 0 modulo n using integer arithmetic, even near a boundary."""
         if (
@@ -125,6 +139,7 @@ class SourceGrid:
         info = {
             "matrix": self.matrix.tolist(),
             "index": self.index,
+            "parity": self.parity(),
             "threshold_thz": float(tol),
             "grid_min_thz": float(signed_frequency(values[j])),
             "grid_numerator": [x // common for x in row],

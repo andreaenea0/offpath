@@ -1,0 +1,26 @@
+{
+  "records": 17364,
+  "all_self_inverse": 8912,
+  "all_self_inverse_by_index": {
+    "1": 1130,
+    "2": 3061,
+    "4": 3738,
+    "8": 983
+  },
+  "all_self_inverse_with_nonhalf_site_difference": 8904,
+  "same_index_designs": {
+    "4": {
+      "longer": 2480,
+      "equal": 1001,
+      "shorter": 257
+    },
+    "8": {
+      "longer": 859,
+      "equal": 119,
+      "shorter": 5
+    }
+  },
+  "unique_mp_ids": 13583,
+  "mp_ids_only_self_inverse": 6815,
+  "mp_ids_with_both_statuses": 0
+}

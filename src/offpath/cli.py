@@ -40,6 +40,18 @@ def main():
         action="store_true",
         help="test a common force offset estimated from opposite displacements at the cell (or scan) wavevector",
     )
+    parser.add_argument(
+        "--design-cell",
+        action="store_true",
+        help="maximise image distance at fixed index with an opposite q pair (index 3–8)",
+    )
+    parser.add_argument(
+        "--include-q",
+        nargs=4,
+        type=int,
+        metavar=("H", "K", "L", "N"),
+        help="require (H,K,L)/N in the design",
+    )
     parser.add_argument("--max-boxes", type=int, default=4096)
     parser.add_argument("--cell", type=Path, help="new output folder for a minimum-index mode")
     parser.add_argument("--max-index", type=int, default=10)
@@ -51,6 +63,10 @@ def main():
     )
     args = parser.parse_args()
     toy = args.input in ("square", "control")
+    if args.include_q and not args.design_cell:
+        parser.error("--include-q requires --design-cell")
+    if toy and args.design_cell:
+        parser.error("cell design requires a crystal")
     if args.prove_cell and not args.cell:
         parser.error("--prove-cell requires --cell")
     if toy and args.audit_forces:
@@ -76,6 +92,20 @@ def main():
             ph = load_phonopy(source)
             model = from_phonopy(ph)
             grid = SourceGrid(source_matrix(ph))
+            if args.design_cell:
+                from .design import design_cell, nested_cell
+
+                q = args.include_q
+                info["design"] = design_cell(
+                    ph.primitive.cell, grid, require=(q[:3], q[3]) if q else None
+                )
+                if q:
+                    info["design"]["required_q"] = q
+                    nested = SourceGrid(nested_cell(grid, q[:3], q[3]))
+                    info["design"]["retain_all"] = {
+                        "index": nested.index,
+                        "matrix": nested.matrix.tolist(),
+                    }
         path = symmetry_path(model)
         info["path"] = asdict(path_scan(model, tol, points=args.points, path=path))
         scan = search(model, tol, budget=args.budget)

@@ -51,3 +51,8 @@ jobs:
           python research/planes.py
           python research/blind.py
           python research/transfer.py
+      - name: Replay Phonix metadata and original ALAMODE blocks
+        if: matrix.python == '3.11'
+        run: |
+          python research/phonix.py
+          python research/phonix_cell.py

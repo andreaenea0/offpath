@@ -21,6 +21,11 @@
         ]
       ],
       "index": 4,
+      "parity": {
+        "self_inverse_points": 4,
+        "opposite_pairs": 0,
+        "odd_channel_blind": true
+      },
       "threshold_thz": 0.5,
       "grid_min_thz": -0.00012416279031721153,
       "grid_numerator": [
@@ -119,6 +124,11 @@
         ]
       ],
       "index": 4,
+      "parity": {
+        "self_inverse_points": 4,
+        "opposite_pairs": 0,
+        "odd_channel_blind": true
+      },
       "threshold_thz": 0.5,
       "grid_min_thz": -0.0002962548410294613,
       "grid_numerator": [
@@ -218,6 +228,11 @@
         ]
       ],
       "index": 12,
+      "parity": {
+        "self_inverse_points": 4,
+        "opposite_pairs": 4,
+        "odd_channel_blind": false
+      },
       "threshold_thz": 0.5,
       "grid_min_thz": -1.4241097286019193e-05,
       "grid_numerator": [

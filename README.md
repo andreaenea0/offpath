@@ -4,7 +4,7 @@
 
 On the CdGeO₃ lattice, **469 independent changes to the force constants** leave both planes exactly unchanged in a finite-range model. One well-chosen point detects every one of them with equal sensitivity.
 
-[Read the proof · PDF](docs/four.pdf) · [Independent DFT test](docs/probe.md) · [Try your own three points](docs/four.md#replay-the-argument) · [Audit a Phonopy file](#audit-your-calculation) · [Explore 149 structures](https://offpath.ableoasis34.chatgpt.site/#screen)
+[Read the proof · PDF](docs/four.pdf) · [Independent DFT test](docs/probe.md) · [17,364 supercells](docs/phonix.md) · [Audit a Phonopy file](#audit-your-calculation) · [Explore 149 structures](https://offpath.ableoasis34.chatgpt.site/#screen)
 
 ![Opposite changes to four image blocks cancel on two reciprocal planes. A single point at one half, one half, one quarter has the highest worst-case sensitivity.](docs/figures/planes.png)
 
@@ -44,6 +44,22 @@ The next figure asks a different question. Allow longer-range interactions while
 
 The original supercell contains only four primitive cells. It fixes four reciprocal-space matrices. Neither marked point is among them. By allowing longer-range interactions we can change the answer while preserving the original periodized blocks, point symmetry and long-wavelength expansion through second order. The alternative is a controlled counterexample. A larger calculation would be needed to decide which description is closer to the material.
 
+## Can you change the cell instead of adding atoms?
+
+In [Phonix v2026.03.28](https://huggingface.co/datasets/phonix-db/phonix-full), 8,912 of 17,364 checkable supercells identify **every periodic image with its opposite**. No displacement in those cells can distinguish the odd part of a same-site coupling. The count measures sampling geometry. A material may have no appreciable odd response.
+
+At indices four and eight, **4,459 of 4,721** such calculations admit a cell with the same atom count, at least one distinct pair of opposite wavevectors and no loss of minimum image distance. The trade can cost point symmetry and old measurements. [Methods, data and all 262 exceptions](docs/phonix.md)
+
+![Fixed-size alternatives in Phonix and the gain of a selected force response in the 35 index-four cells of CdGeO₃.](docs/figures/design.png)
+
+**a** The median increase in shortest image distance is 16.4%. **b** For CdGeO₃, maximising this distance alone leaves the specific path ambiguity untouched. The arrow shows how to measure it at unchanged separation. Symbol area counts designs. [Figure code](research/design_figure.py)
+
+```sh
+offpath data/examples/2951.yaml.xz --short-range --design-cell --include-q 2 2 1 4
+```
+
+The proposed 80-atom cell contains $(2,2,1)/4$ and retains two of the four original points. To retain all four and add that point in a single cell, the smallest choice has 160 atoms. Both matrices are returned in the [design report](docs/phonix.md#choose-a-cell-before-calculating-forces).
+
 ## Audit your calculation
 
 OffPath reads a self-contained VASP Phonopy YAML and returns a rational wavevector, a minimum-index supercell and opposite frozen displacements. It checks where interpolation enters and whether a shared force offset could change the result.
@@ -66,6 +82,7 @@ Read `out/li/mode.json` alongside `POSCAR.reference`, `POSCAR.plus` and `POSCAR.
 | --- | --- | --- |
 | `cell` | How many atoms would a follow-up need? | 140 atoms in 7 primitive cells |
 | `source.point.pinned` | Does this exact wavevector fold into the input supercell? | `false` |
+| `source.parity.odd_channel_blind` | Does the cell merge every pair of opposite images? | `true` |
 | `source.grid_status` | Do all compatible finite models have a hit? | `clear_extension` &nbsp; One model clears the threshold everywhere |
 | `forces` | What if the mean center of opposite force pairs were subtracted? | −0.953 → −0.923 THz |
 
