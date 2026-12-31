@@ -12,3 +12,11 @@ A symmetry-reduced round trip on the reference file tests the algebra only. The 
 ## A direct check at missing points
 
 Added while the 32-atom jobs were running, before the 64-atom jobs. In the full conventional 2 × 2 × 2 supercell, displace site A along **z** by ±0.010 Å with the same 32 primitive electronic points (supercell Γ). Compare the measured six-component column to the prediction of the [111] pair. Split the norm error between the 16 points present in the smaller cell and the 16 absent points. Also compare the latter with the result of setting the imaginary same-site blocks to zero. Do not feed any forces from the larger cell into the reconstruction.
+
+## A test of the factor of three
+
+This additional test follows inspection of the 64-atom holdout. It fixes a new point and both instruments before either force calculation for the new grid. In silicon use a conventional 3 × 3 × 3 target (216 atoms, 108 primitive q points). Use the same 108 points for primitive electronic quadrature. Employ the previous PBE settings and ±0.010 Å displacements.
+
+1. Reconstruct from one displaced atom in 72 atoms, using the direction $(\sqrt{2},0,1)/\sqrt{3}$. Its commensurate points satisfy $x=y$ modulo three for conventional reciprocal coordinates $(x,y,z)/3$.
+2. Hold out $q=(1,2,1)/3$ in primitive coordinates. This has conventional label $(2,0,2)$, outside the reduced cell, with the smallest fraction of its star directly covered. Measure the **entire 6 × 6 matrix** in a separate six-atom cell. Displace both sublattices separately along all three axes and keep the raw columns.
+3. Compare the relative Frobenius error for the full matrix and the two imaginary same-site blocks together. Report the raw Hermiticity defect, force-sum defects and eigenfrequencies after Hermitian projection. The new forces must not be used to adjust the reconstruction. No external reference or real-space range assumption enters this comparison.
