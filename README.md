@@ -22,6 +22,8 @@ These four full complex matrices determine all 3,512 allowed ordered image block
 
 The proof assumes a hard 8.193 Å cutoff, transpose reciprocity, ideal C2/c covariance, local translation and rotation sum rules and a fixed global second moment. The four-point minimum holds from 8.09998 to 8.24272 Å. The cutoff is a hypothesis. A full matrix may require many electronic calculations.
 
+**Across seven geometries.** Once both planes are fixed, one sequence of additional measurements reaches the exact minimum on all seven archived structures. Under a common 8 Å cutoff and transpose reciprocity alone, LiAlSi₂O₆ needs two points while Si needs eleven. [Rank table and code](docs/transfer.md)
+
 **What changes with the assumptions?** With only transpose reciprocity, [six points are necessary and sufficient](docs/locality.md) and a 3 × 3 × 3 grid misses an oxygen interaction. The glide and rotation constraints remove that ambiguity. The uniform grid then works too. [Derivation](docs/four.pdf)
 
 **When the model is wrong.** Drop the outermost shell in the six-point CdGeO₃ fit. The relative matrix error at 128 held-out points is only 0.283%, yet the lowest signed frequency at $(1,1,-2)/8$ moves from −0.545 to −0.403 THz. A threshold of −0.5 THz now gives the opposite verdict there.

@@ -50,3 +50,4 @@ jobs:
           python research/four.py
           python research/planes.py
           python research/blind.py
+          python research/transfer.py

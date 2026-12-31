@@ -58,3 +58,31 @@ def test_full_support_projection_is_an_isometry_and_idempotent():
     again, err = plan.fit(m.matrices(plan.point))
     assert err < 1e-12
     np.testing.assert_allclose(again.c, m.c, atol=1e-14)
+
+
+def test_exact_plane_rank_has_separate_even_and_odd_channels():
+    pytest.importorskip("flint")
+    from offpath.sampling import SamplingPlan
+
+    # A 3 x 3 square of images, one layer. Four cycles split into two
+    # even and two odd functions, carrying six and three amplitudes each.
+    s = Crystal(np.diag([1.0, 1.0, 4.0]), np.zeros((1, 3)), np.ones(1), ("X",))
+    p = SamplingPlan(s, 1.42, [(1, 1, 0, 2)])
+    assert p.after_planes() == {
+        "planes": {"dimension": 18, "additional_points_at_least": 2},
+        "planes_and_probes": {"dimension": 12, "additional_points_at_least": 2},
+    }
+    # Repeating this point adds no constraint.
+    assert SamplingPlan(s, 1.42, p.probes * 2).after_planes() == p.after_planes()
+
+
+def test_exact_rank_for_a_reciprocal_pair():
+    pytest.importorskip("flint")
+    from offpath.sampling import SamplingPlan
+
+    s = Crystal(np.eye(3), np.array([[0, 0, 0], [0.5, 0.5, 0.5]]), np.ones(2), ("A", "B"))
+    p = SamplingPlan(s, 0.9, [(2, 2, 1, 4)])
+    assert p.after_planes() == {
+        "planes": {"dimension": 18, "additional_points_at_least": 1},
+        "planes_and_probes": {"dimension": 0, "additional_points_at_least": 0},
+    }

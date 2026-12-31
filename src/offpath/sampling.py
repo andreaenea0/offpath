@@ -183,3 +183,55 @@ class SamplingPlan:
         rev = [ix[tuple(-z for z in t)] for t in r]
         model = Model(r, (c + c[rev].transpose(0, 2, 1)) / 2, self.crystal)
         return model, float(np.max(abs(model.matrices(self.points) - y)))
+
+    def after_planes(self):
+        """Exact remaining real dimension when both entire planes are known.
+
+        Condition on all full matrices at h=0 and k=0, then on these probes.
+        Impose only real coefficients and transpose reciprocity. Each returned
+        lower bound counts additional full matrices needed in that class.
+        A point supplies at most two real scalar rows, or one per self parity.
+        Requires the proof extra.
+        """
+        from flint import fmpz_mat
+
+        def rank(mat):
+            return fmpz_mat(mat.tolist()).rank()
+
+        def contribution(g, rows, same):
+            m = len(g) - rank(g)
+            if not same:
+                return 9 * m, (m + 1) // 2
+            # Reversal commutes with the real Gram matrix. Even scalar
+            # amplitudes carry symmetric tensors, odd ones skew tensors.
+            rev = [rows.index(tuple(-x for x in t)) for t in rows]
+            eye = np.eye(len(rows), dtype=int)
+            even = len(g) - rank(g + eye - eye[rev])
+            odd = m - even
+            return 6 * even + 3 * odd, max(even, odd)
+
+        cache = {}
+        result = {
+            name: {"dimension": 0, "additional_points_at_least": 0}
+            for name in ("planes", "planes_and_probes")
+        }
+        for (i, j), rows in self.support.items():
+            if i > j or not rows:
+                continue
+            key = (i == j, rows)
+            if key not in cache:
+                r = np.array(rows)
+                # The two incidence Grams count equal projections.
+                g = sum(
+                    np.all(v[:, None] == v[None, :], axis=-1)
+                    for v in (r[:, [1, 2]], r[:, [0, 2]])
+                )
+                cache[key] = [
+                    contribution(mat, rows, i == j) for mat in (g, g + self._gram2(rows))
+                ]
+            for record, (dim, need) in zip(result.values(), cache[key]):
+                record["dimension"] += dim
+                record["additional_points_at_least"] = max(
+                    record["additional_points_at_least"], need
+                )
+        return result
