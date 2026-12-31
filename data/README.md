@@ -84,7 +84,7 @@ Use `python research/tomography.py --write` and `python research/compact.py --wr
 
 ## Symmetry and plane measurements
 
-[Four-point transcript](four.json) records the exact Gram tests and the terms in the lower bound. [Plane transcript](planes.json) counts complete square orbits and the surviving global moment rank. Run `python research/four.py` and `python research/planes.py` to compare against both transcripts. Add `--write` to refresh them. Rebuild the [second technical note](../docs/four.pdf) with `python research/plane_figure.py` followed by two XeLaTeX passes on `four.tex` from the research directory. The figure uses the analytic minimum gain, with no interpolation of computed force data.
+[Four-point transcript](four.json) records the exact Gram tests and the terms in the lower bound. [Plane transcript](planes.json) counts complete square orbits and the surviving global moment rank. Run `python research/four.py` and `python research/planes.py` to compare against both transcripts. Add `--write` to refresh them. Rebuild the [second technical note](../docs/four.pdf) with `python research/plane_figure.py` and `python research/probe_figure.py` followed by two XeLaTeX passes on `four.tex` from the research directory. The first figure uses the analytic minimum gain. The second uses the force records below.
 
 ## Independent CP2K experiment
 

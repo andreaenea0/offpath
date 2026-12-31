@@ -91,6 +91,7 @@ The precise claims are about a finite linear space. A polar long-range contribut
 
 | Prior work | Established contribution | Question addressed here |
 | --- | --- | --- |
+| [Hajdu and Tijdeman (2001)](https://doi.org/10.1515/crll.2001.037) | Zero line sums and switching components in discrete tomography | Which tensor-valued changes survive the space group and moments, and how should one measure them? |
 | [Fu et al. (2019)](https://doi.org/10.1103/PhysRevB.100.014303) and [Bandi et al. (2023)](https://doi.org/10.1103/PhysRevB.107.174302) | Irreducible derivatives, symmetry and displacement efficiency | How many full matrices are necessary for a specified real-space support? |
 | [Chen, Salzbrenner and Monserrat (2022)](https://doi.org/10.1103/PhysRevB.106.155102) | Nonuniform sampling for integration and interpolation | Can one point resolve every ambiguity after continuous plane data? |
 | [Seko and Togo (2024)](https://doi.org/10.1103/PhysRevB.110.214302) and [Zhou et al.](https://arxiv.org/abs/1805.08904) | Symmetry projectors and sparse force fitting | What is identifiable without sparsity selection inside the cutoff? |
