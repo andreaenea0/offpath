@@ -17,9 +17,11 @@ OffPath turns a self-contained Phonopy calculation into a wavevector, a displace
 
 ## Run a calculation
 
-From a checkout with Python 3.11 or newer, run the included example offline after installation.
+Use Python 3.11 or newer. After installation, the examples and proofs run offline.
 
 ```sh
+git clone https://github.com/andreaenea0/offpath.git
+cd offpath
 python -m pip install -e ".[phonopy,proof]"
 offpath data/examples/6340.yaml.xz --short-range --threshold 0.5 --cell out/li
 ```
@@ -53,6 +55,20 @@ The verifier covers nine continuous segments in **805 interval boxes** including
 | [BiSbO₄](data/proofs/23018.json) | ≈ 0 | −0.614 | 7 | Present |
 
 Values in THz with NAC off. Run `python research/replay.py` for all three cases. To verify a new input, add `--prove-path --prove-cell` to the calculation above. The proof can take substantially longer than the scan.
+
+## Does the choice of threshold decide the result?
+
+For LiAlSi₂O₆, **seven cells remain necessary and sufficient from 0.48 to 0.95 THz**. The same wavevector crosses every threshold in this interval and every point on the path clears it. We chose the intervals after inspecting the models. The endpoints are conservative.
+
+![Seven translational phases in a lattice section and verified threshold intervals. LiAlSi₂O₆ has index 7 from 0.48 to 0.95 THz, CdGeO₃ has index 8 from 0.48 to 0.54 THz, and BiSbO₄ has index 7 from 0.36 to 0.56 THz.](docs/figures/order.png)
+
+**a** For $q=(1,1,-2)/7$, each integer labels a phase in sevenths of a turn. The outlined cell repeats the phase at its four corners. **b** The interval bars give a sufficient range for each minimum index $N$. The dashed line marks the screen's original threshold. [TikZ source](research/order.tex)
+
+```sh
+python research/replay.py --case 6340 --window 0.48 0.95
+```
+
+The proof checks the lower endpoint for path clearance and smaller cells, then checks the upper endpoint for the negative mode. [Why the endpoints suffice](docs/method.md#threshold-intervals)
 
 ## A controlled counterexample
 

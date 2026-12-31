@@ -83,6 +83,25 @@ $$
 
 The largest component of $v$ sets the phase. A degenerate eigenspace can yield different valid real patterns. The largest atomic displacement sets the scale. The exported structures are initial conditions for an independent energy calculation.
 
+## Threshold intervals
+
+Let $0<a\le b$. Suppose the verifier proves that $D(q)+a^2I$ is positive definite on the path and at every rational point of order below $N$. For any $\tau\in[a,b]$ the difference $(\tau^2-a^2)I$ is positive semidefinite. The same exclusions therefore hold at $\tau$.
+
+Now suppose a verified trial vector has $v^\dagger (D(m/N)+b^2I)v<0$. Subtracting $(b^2-\tau^2)\lVert v\rVert^2$ preserves strict negativity. Together, the two checks prove that the *same* order-$N$ witness works and remains minimal throughout the closed interval. No uniform mesh in the threshold variable is required.
+
+`verify_window` in [proof.py](../src/offpath/proof.py) moves the binary64 endpoints outwards by one representable step before the checks. The archived replay additionally checks the order-eight grid point at the upper endpoint. Arbitrary models can call the function directly, without a prescribed grid point.
+
+```python
+from offpath import from_phonopy, load_phonopy, symmetry_path
+from offpath.proof import verify_window
+
+model = from_phonopy(load_phonopy("data/examples/6340.yaml.xz"))
+result = verify_window(model, symmetry_path(model), (1, 1, -2), 7, 0.48, 0.95)
+print(result["status"])
+```
+
+Widening the interval can require a different witness or reveal a smaller index. Failure to establish the family of inequalities is inconclusive. The interval quantifies sensitivity to the decision threshold only. The force constants stay fixed.
+
 ## Where the proof ends
 
 The calculation starts at stored coefficients, after fitting and symmetrization. It does not bound DFT errors, force-constant truncation, uncertainty in atomic positions or the correctness of the crystallographic path convention. It says nothing about anharmonic or thermal stabilization. Before a materials claim, check Born charges and the dielectric tensor, increase the force-constant supercell, converge the electronic calculation, and evaluate energies along both signs of the mode. No such first-principles validation is included.

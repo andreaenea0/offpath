@@ -168,3 +168,34 @@ def verify_minimum(model, m, n, tol):
                     if not _positive(series.value([arb(x) / d for x in r]), threshold):
                         return {"status": "unresolved", "points": count}
     return {"status": "certified" if ok else "unresolved", "points": count}
+
+
+def verify_window(model, path, m, n, lower, upper, *, max_boxes=4096):
+    """Prove a path exclusion and common minimum index over [lower, upper].
+
+    Round outwards by one binary64 step to include decimal user inputs.
+    The path and every smaller order must clear the smallest threshold.
+    The same order-n witness must still cross the largest threshold.
+    """
+    if path is None or not 0 < lower <= upper < np.inf:
+        raise ValueError("provide a path and finite positive thresholds in ascending order")
+    lo = float(np.nextafter(float(lower), -np.inf))
+    hi = float(np.nextafter(float(upper), np.inf))
+    if not np.isfinite(hi):
+        raise ValueError("upper endpoint out of range")
+    witness = verify_witness(model, m, hi, denominator=n)
+    result = {
+        "status": "unresolved",
+        "window_thz": [float(lower), float(upper)],
+        "upper_bound_thz": hi,
+        "upper_witness": witness,
+    }
+    if not witness:
+        return result
+    result["minimum"] = verify_minimum(model, m, n, lo)
+    if result["minimum"]["status"] != "certified":
+        return result
+    result["path"] = certify(model, lo, path=path, max_boxes=max_boxes)
+    if result["path"]["status"] == "certified":
+        result["status"] = "certified"
+    return result

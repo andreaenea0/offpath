@@ -49,3 +49,15 @@ python research/screen.py --cache out/cache --output out/screen.csv
 ```
 
 Compare numeric columns with [screen.csv](screen.csv). Use `--output data/screen.csv` before regenerating the atlas if intentionally replacing that table. The calculation uses the traditional force-constant solver with symmetrization enabled. Changes in Phonopy, BLAS and symmetry detection can change coefficients or branch choices slightly. Preserve the frozen archives to check the original statements.
+
+## Threshold sensitivity
+
+The endpoint tests below use the same frozen matrices and path definitions as the original replay. They also verify that the grid witness persists at the upper endpoint. The intervals were selected after numerical exploration and leave margins on both sides.
+
+```sh
+python research/replay.py --case 6340 --window 0.48 0.95
+python research/replay.py --case 2951 --window 0.48 0.54
+python research/replay.py --case 23018 --window 0.36 0.56
+```
+
+To rebuild the interval plate, run the two commands at the top of [order.tex](../research/order.tex) from the research directory with XeLaTeX, DejaVu Sans and Poppler. Move the resulting PNG to `docs/figures/order.png`. The schematic lattice in panel a is a fractional-coordinate section. Its aspect ratio has no metric significance.

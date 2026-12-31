@@ -5,8 +5,9 @@ title: "OffPath"
 authors:
   - family-names: Galesso
     given-names: Andrea
-version: 0.1.0
+version: 0.1.1
 url: "https://offpath.ableoasis34.chatgpt.site"
+repository-code: "https://github.com/andreaenea0/offpath"
 license: MIT
 keywords:
   - phonons

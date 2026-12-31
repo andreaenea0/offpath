@@ -10,7 +10,7 @@ import numpy as np
 from offpath import Model, from_phonopy, load_phonopy, symmetry_path
 from offpath.cell import smallest_cell
 from offpath.phonons import compare
-from offpath.proof import certify, verify_minimum, verify_witness
+from offpath.proof import certify, verify_minimum, verify_window, verify_witness
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 CASES = [6340, 2951, 23018]
@@ -47,7 +47,8 @@ def build(i):
     }
 
 
-def replay(record):
+def replay(record, *, window=None):
+    """Check a fixed threshold or an entire closed interval of thresholds."""
     i = record["mp_id"]
     archive = DATA / "proofs" / f"{i}.npz"
     if record["model_sha256"] != sha(archive) or record["input_sha256"] != sha(
@@ -61,6 +62,13 @@ def replay(record):
     s = np.array(record["cell_matrix"], dtype=int)
     if round(np.linalg.det(s)) != n or np.any(s @ r % n):
         raise ValueError("inconsistent supercell")
+    if window is not None:
+        result = verify_window(m, record["path"], r, n, *window)
+        if result["status"] != "certified" or not verify_witness(
+            m, [1, 1, -2], result["upper_bound_thz"], 8
+        ):
+            raise RuntimeError(f"inconclusive threshold window for mp-{i}")
+        return {**result, "grid_witness": True}
     path = certify(m, TOL, path=record["path"])
     minimum = verify_minimum(m, r, n, TOL)
     grid = verify_witness(m, [1, 1, -2], TOL, 8)
@@ -74,15 +82,24 @@ if __name__ == "__main__":
     parser.add_argument(
         "--rebuild", action="store_true", help="replace frozen coefficients from Phonopy"
     )
+    parser.add_argument(
+        "--window",
+        nargs=2,
+        type=float,
+        metavar=("LO", "HI"),
+        help="verify the same path exclusion, minimum order and witnesses for all LO ≤ τ ≤ HI (THz)",
+    )
     parser.add_argument("--case", type=int, choices=CASES)
     args = parser.parse_args()
+    if args.rebuild and args.window:
+        parser.error("rebuild the standard archives separately before checking a window")
     for i in [args.case] if args.case else CASES:
         file = DATA / "proofs" / f"{i}.json"
         record = build(i) if args.rebuild else json.loads(file.read_text())
-        result = replay(record)
+        result = replay(record, window=args.window)
         if args.rebuild:
             record["verification"] = result
             file.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n")
-        elif result != record["verification"]:
+        elif args.window is None and result != record["verification"]:
             raise ValueError("replay does not agree with recorded proof")
         print(f"mp-{i}", result, flush=True)
