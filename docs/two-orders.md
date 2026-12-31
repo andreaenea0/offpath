@@ -2,7 +2,7 @@
 
 [OffPath](../README.md) · [Ionic observable](recoil.md) · [Fixed test](https://github.com/andreaenea0/offpath/blob/4c121efde94dd5561222491347d91e1faaa53c29/docs/two-orders-protocol.md) · [Data](../data/carbon/two-orders.csv) · [Inference](../src/offpath/orders.py) · [Verifier](../research/two_orders.py)
 
-For the simulated 1,024-site diamond samples at 1,200 K, two complex coefficients suffice if each site's projected motion is Gaussian. With only reflection symmetry of the displacement law we can still determine the sign by adding a third order. If we drop reflection symmetry, **the same three complex numbers and the same two projected variances permit the opposite isotope order**. A fourth measurement separates the particular alternatives constructed below.
+For the simulated 1,024-site diamond samples at 1,200 K, two complex coefficients suffice if each site's projected motion is Gaussian. With only reflection symmetry of the displacement law we can still determine the sign by adding a third order. If we drop reflection symmetry, **the same three complex numbers and the same two projected variances permit the opposite isotope order**. A fourth measurement rules out one explanation. [Other alternatives survive all four orders](#is-444-sufficient).
 
 ![Intervals at 1,200 K under Gaussian and symmetry assumptions, the projected displacement densities for opposite orders, and the difference in their real 444 coefficients.](figures/two-orders.png)
 
@@ -110,7 +110,37 @@ to this complex row. These twelve real equations form a square system. The centr
 
 At 192-bit precision the [Arb check](../research/two_orders.py) encloses the inverse matrix and propagates independent radii $10^{-5}$ for each real and imaginary component and $10^{-9}$ rad² for each conditional variance. Every weight stays above $1.3\times10^{-4}$ in both boxes. A second calculation verifies that the positive-order Gaussian laws specified by the computed binary variances and nominal isotope masses lie inside the respective boxes. The intervals certify the inverse construction conditional on those inputs. The underlying electronic structure and eigensolver are outside the interval proof.
 
-**A discriminating prediction.** At 444 the B phase returns to one. The harmonic values of $\operatorname{Re}F_{444}$ are 0.756462 and 0.747628 respectively, rounded. Multiplying the fourth-order row by the enclosed inverse **before** propagating the box proves that its real part in each constructed alternative falls more than $7\times10^{-4}$ below the corresponding reference. This separates these particular alternatives. Other asymmetric laws might also reproduce 444.
+**A discriminating prediction.** At 444 the B phase returns to one. The harmonic values of $\operatorname{Re}F_{444}$ are 0.756462 and 0.747628 respectively, rounded. Multiplying the fourth-order row by the enclosed inverse **before** propagating the box proves that its real part in each constructed alternative falls more than $7\times10^{-4}$ below the corresponding reference. This separates these particular alternatives. The next test searches for alternatives that also reproduce 444.
+
+## Is 444 sufficient?
+
+**No.** The previous calculation distinguishes a specified pair of hypotheses. A change of support produces alternatives that survive the fourth measurement as well. This second search was performed after seeing the separation above.
+
+Keep the same 1,200 K references, conditional means and both conditional variances. Use eight components on A and six on B, with standard deviation $1/50$ rad. Add the real and imaginary parts of 444 to the system. The [six lists of centres](../research/two_orders.py) are frozen in `FOUR_NODES`. Numerical linear programming supplied candidate locations. Only positivity of the weights at these fixed locations enters the proof. In both force fields the fourteen-equation solve gives the following results.
+
+| Reference $\eta$ | Alternative $\eta$ | Agreement at 111, 333, 444 and 555 | Smallest joint weight, rounded down across both fields |
+| ---: | ---: | --- | ---: |
+| $+1/256$ | $0$ | Exact | 0.000044 |
+| $+1/256$ | $-1/4096$ | Exact | 0.000026 |
+| $+1/256$ | $-1/256$ | One common observation with error below $10^{-5}$ per complex coefficient | 0.000033 |
+
+For the first two rows the right-hand side is the enclosed **forward Gaussian sum**, without rounding it to a printed decimal. In the last row the alternative differs from that sum by
+
+$$
+\Delta F=10^{-6}(9-11i,\ 14+4i,\ -11+9i,\ -14i)
+$$
+
+in increasing order. The midpoint between the reference and alternative is a possible observation of either, since $\max_n|\Delta F_n|/2=\sqrt{212}\,10^{-6}/2<7.3\times10^{-6}$. The last row is a worst-case ambiguity under bounded errors. It does not assert that the alternative fits an observation centred exactly on the harmonic prediction to $10^{-5}$.
+
+The balanced and full-reversal alternatives respect the integer isotope counts possible in the 1,024-site sample. The smaller opposite contrast is a result for continuous weights or a larger population, for example 16,384 sites. A single exchange in 1,024 sites cannot produce $-1/4096$. The constructions match the conditional variance in the measured direction on each sublattice. They do not match every site covariance or impose a shared interaction potential.
+
+## Why this obstruction can persist at arbitrarily small contrast
+
+A local argument explains the role of the distribution class. Start with balanced, smooth displacement densities on A and B, positive on some open sets. Fix finitely many nonzero Fourier vectors and any finite collection of conditional polynomial moments. There is a nonzero range of **continuous** mass changes that leaves all these data invariant. This is a finite moment argument. The explicit calculations above determine much more about the size of the ambiguity in the chosen examples.
+
+For each sublattice take a nonnegative smooth bump $w$ supported where its density is bounded away from zero. In the weighted inner product with weight $w$, project 1 onto the span of the measured cosines and sines and the polynomials $p_j-\langle p_j\rangle$ centred under that sublattice's conditional law. The residual $r$ cannot vanish. An identity on the open set would hold everywhere by analyticity. Boundedness would force the polynomial combination to be constant, hence zero by centring. Distinct nonconstant Fourier modes cannot then sum to 1.
+
+The signed density $h=wr/\int wr$ integrates to one, since $\int wr=\int wr^2>0$. It changes none of the measured nonconstant modes, and its $p_j$ moments equal the original conditional values. Add $\delta h_A$ on A and subtract $\delta h_B$ on B. Both signs of sufficiently small $\delta$ preserve positivity. The total stays one, conditional moments stay fixed, and the imbalance changes by $2\delta$. This explains why sign guarantees require a margin or further assumptions. It gives no lower bound on the ambiguity for a particular finite sample.
 
 The adversaries are smooth probability densities in the projected coordinate. We have not shown that any specific anharmonic diamond Hamiltonian realizes them. They identify a missing assumption in the inference. The [general Fourier result](recoil-limit.md) addresses a wider class of distributions with a different target and different guarantees.
 
@@ -124,4 +154,4 @@ python research/two_orders_figure.py
 python -m pytest -q tests/test_orders.py
 ```
 
-The replay regenerates the data from the four archived fields, checks the table and proves positivity and 444 separation for both adversaries. Use `--csv data/carbon/two-orders.csv` on the first command to rewrite the table.
+The replay regenerates the data from the four archived fields, checks the table and checks the initial 444 separation and verifies all six four-order constructions. Use `--csv data/carbon/two-orders.csv` on the first command to rewrite the table.

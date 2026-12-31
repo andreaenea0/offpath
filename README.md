@@ -12,11 +12,11 @@ In a simulation of diamond, exchange a single ¹²C atom with a ¹³C atom acros
 
 **a** At 1,200 K two complex ionic Fourier coefficients, 111 and 333, determine the sign in the simulated harmonic sample. If the displacements are only assumed symmetric, adding 555 recovers a positive lower bound. **b** Allow asymmetric motion and the conclusion changes. A second distribution matches all three coefficients, the zero means and both projected variances, yet reverses the order. The curves show sublattice A. **c** The two explanations give different predictions at 444.
 
-**A measurement that could distinguish them.** For two carbon force fields, interval arithmetic puts the constructed alternative more than $7\times10^{-4}$ below the harmonic prediction in the real part of the normalized 444 coefficient. This separation survives independent perturbations of $10^{-5}$ in each measured component. Other displacement laws remain possible.
+**Does 444 settle the question?** It rules out the first alternative in both carbon models. A second search found smooth distributions with **zero isotope imbalance** that match all four complex coefficients and the two variances exactly. At an absolute error of $10^{-5}$ per coefficient, even orders of $+1/256$ and $-1/256$ admit a common observation. [Interval proof and explicit constructions](docs/two-orders.md#is-444-sufficient)
 
-The data are simulated. The alternative is a probability distribution whose realization by a material is unknown. A calibrated probe of the required inverse-mass-weighted ionic response remains an open experimental question.
+The data are simulated. Whether a material realizes these alternative displacement laws is unknown. A calibrated probe of the required inverse-mass-weighted ionic response remains an open experimental question.
 
-[Derivation and counterexample](docs/two-orders.md) · [Test fixed in advance](https://github.com/andreaenea0/offpath/blob/4c121efde94dd5561222491347d91e1faaa53c29/docs/two-orders-protocol.md) · [Eight cases](data/carbon/two-orders.csv) · [Interval verifier](research/two_orders.py) · [Probe assumptions](docs/recoil.md#from-interference-to-ionic-fourier-data)
+[Derivation and counterexample](docs/two-orders.md) · [Two-order test fixed in advance](https://github.com/andreaenea0/offpath/blob/4c121efde94dd5561222491347d91e1faaa53c29/docs/two-orders-protocol.md) · [Eight cases](data/carbon/two-orders.csv) · [Interval verifier](research/two_orders.py) · [Probe assumptions](docs/recoil.md#from-interference-to-ionic-fourier-data)
 
 ```sh
 git clone https://github.com/andreaenea0/offpath.git
