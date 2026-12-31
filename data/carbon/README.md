@@ -16,7 +16,7 @@ python research/dfpt.py --unpack out/carbon
 
 Every compressed JSON contains input decks, selected output lines and all original `.dyn` text files for that job. The excerpts include the calculation version, convergence messages, frequencies where printed and completion markers. They omit the full iterative output. Only inputs and pseudo files are needed to repeat a job. Leave the unpacked originals intact for comparison.
 
-## What was calculated
+## Original Weyl and polarization calculations
 
 All new results are [Quantum ESPRESSO](https://doi.org/10.1088/0953-8984/21/39/395502) 6.7MaX calculations for OffPath. A single carbon species with a nominal mass of 12 is used in `pw.x` and `ph.x`. The force-constant matrices precede mass weighting. We apply the [NIST masses](https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=6) offline. There is no chemical substitution, relaxation of individual sites, non-analytic polar term or fitted interaction. Exploratory carbon CP2K jobs did not produce a validated pair of opposite displacements, so no CP2K force enters this analysis.
 
@@ -32,7 +32,7 @@ All new results are [Quantum ESPRESSO](https://doi.org/10.1088/0953-8984/21/39/3
 
 Electronic meshes are unshifted. All electronic and response thresholds are $10^{-12}$ in the corresponding QE input conventions. The two lattice constants were chosen from hydrostatic stress calculations at the finer electronic settings. Residual pressures at coarser settings are shown explicitly. The stretched LDA case uses the Phonix lattice constant and serves only as a stress test.
 
-The 47 direct requests include pilot points, five centres, 30 octahedron vertices and the two prospective checks. The adaptive centres are exploratory. We followed small gaps in the $x=0$ plane with local estimates from the Phonix and QE interpolants and differences to pilot matrices, then tested the surroundings by direct DFPT. Only `tp` and `tl` were held out for the separately specified fourth-mode prediction. Different direct requests can be symmetry related. The vertices are not independent statistical observations.
+The original 47 direct requests include pilot points, five centres, 30 octahedron vertices and the two prospective checks. The adaptive centres are exploratory. We followed small gaps in the $x=0$ plane with local estimates from the Phonix and QE interpolants and differences to pilot matrices, then tested the surroundings by direct DFPT. Only `tp` and `tl` were held out for the separately specified fourth-mode prediction. Different direct requests can be symmetry related. The vertices are not independent statistical observations.
 
 ## Matrix conventions
 
@@ -43,14 +43,40 @@ The primitive vectors are $(0,1,1),(1,0,1),(1,1,0)$ in units of $a/2$. Sites A a
 * Check the exact grid replay to $10^{-9}$ THz² before rounding the real coefficients to $10^{-8}$ THz². The interval proof takes the resulting mass-weighted floating-point coefficients as exact. The onsite control subtracts one third of the trace of the equal-mass translational residual from every onsite diagonal entry.
 * The fifth field starts from [Phonix mp-66](../phonix/mp-66.xml.gz), a 64-atom calculation at 3.55668874 Å. We use the original ALAMODE atom map and all harmonic blocks, reconstruct the 32-point target and apply Phonopy's shortest-vector convention. [Phonix Group, v2026.03.28](https://huggingface.co/datasets/phonix-db/phonix-full/tree/a2a9dfc422a088003b05a9dfd45396d0b233a872) · [Ohnishi et al.](https://doi.org/10.1038/s41524-026-02033-w) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The isotope ordering and derived predictions are ours.
 
+## Folded isotope spectra
+
+The [eight-atom prediction](https://github.com/andreaenea0/offpath/blob/5f523899bd577e31a9f00dde4453633bdfa43de3/docs/texture-prediction.md) uses four points in this order, in conventional fractions of $2\pi/a$.
+
+| Wavevector | Coordinates | NC | PAW | PAW repeat |
+| --- | --- | --- | --- | --- |
+| $q_\ast$ | (0, 0.5, 0.9375) | `tp` | `pai` | `pci` |
+| $q_\ast-Y$ | (0, −0.5, 0.9375) | `ncj` | `paj` | `pcj` |
+| $q_\ast-Z$ | (0, 0.5, −0.0625) | `nck` | `pak` | `pck` |
+| $q_\ast-Y-Z$ | (0, −0.5, −0.0625) | `ncl` | `pal` | `pcl` |
+
+All three calculations use PBE at 3.576324 Å. NC reuses `tp` with three new responses at the same settings. The PAW series uses `C.pbe-n-kjpaw_psl.0.1.UPF` from the same Debian package, 55/440 Ry, unshifted $6^3$ electronic sampling and residual pressure −21.52 kbar. The PAW comparison thus changes more than one variable. It is not a one-parameter convergence study. The original ground-state solver reported five intermediate Davidson eigenvalue warnings during iteration 34 and achieved convergence at iteration 43. The archives retain the warnings. For the repeat we changed the electronic diagonalisation to `cg`, with convergence in 33 iterations. Every response reported convergence. See [Blöchl](https://doi.org/10.1103/PhysRevB.50.17953) and [Dal Corso](https://doi.org/10.1016/j.commatsci.2014.07.043) for PAW and the pseudopotential library.
+
+The four-sector character table is the unnormalised real Hadamard matrix of the two order-two modulations. The observed sector comes first. The replay performs a unitary Fourier change of basis to the four chemical cells, applies the real-space isotope masses, diagonalises the 24-dimensional matrix and projects back onto the observed sector. The [full derivation](../../docs/isotope-order.md) gives separate checks on the spectral integrals.
+
+```sh
+python research/carbon_check.py
+python research/isotope_order.py --random
+python research/contrast_bound.py
+python research/one_pair.py
+python research/order_figure.py
+```
+
+The [independent reader check](../../research/carbon_check.py) covers all 58 direct requests, including pilots. It compares printed QE eigenvectors to the original and conjugated matrices and solves the generalised eigenproblem in physical displacements. The largest relative printed-vector residual is below $8\times10^{-7}$. Conjugating the input raises even the smallest residual above 0.28. The two mass-weighting routes agree within $3\times10^{-12}$ THz².
+
 ## Recompute a direct point
 
-Use a fresh directory per SCF. The binaries came from Debian `quantum-espresso` 6.7-3+b1. The norm-conserving pseudopotentials are in [quantum-espresso-data 6.7-3](https://deb.debian.org/debian/pool/main/e/espresso/quantum-espresso-data_6.7-3_all.deb) under `usr/share/espresso/pseudo`. They are not redistributed here.
+Use a fresh directory per SCF. The binaries came from Debian `quantum-espresso` 6.7-3+b1. The norm-conserving and PAW pseudopotentials are in [quantum-espresso-data 6.7-3](https://deb.debian.org/debian/pool/main/e/espresso/quantum-espresso-data_6.7-3_all.deb) under `usr/share/espresso/pseudo`. They are not redistributed here.
 
 | File | SHA-256 |
 | --- | --- |
 | `quantum-espresso-data_6.7-3_all.deb` | `f6b6ca4c800730e10698a0234fae0cb4dee11807f173bb0f943464e9cffe77c1` |
 | `C.pbe-mt_gipaw.UPF` | `a30eca0fbeec806e3015e87dd58d945146f7e10b3337380053d9bf4089e71504` |
+| `C.pbe-n-kjpaw_psl.0.1.UPF` (PAW) | `edee02c289adea864d21a70d9fa3d40db3d477348030456f5e86ff1ef7aa2aef` |
 | `C.UPF` (Perdew–Zunger LDA) | `9c06aa642d22981491b32a18ec129086fe8366164984930389e4fc071c978639` |
 
 After unpacking, set `PSEUDO` to the directory containing the verified UPF files. With `pw.x` and `ph.x` on the path, the following repeats the PBE target.

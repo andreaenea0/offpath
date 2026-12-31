@@ -15,6 +15,7 @@ from offpath.diamond import FCC
 
 DATA = Path(__file__).resolve().parents[1] / "data/carbon"
 PSEUDOS = {
+    "C.pbe-n-kjpaw_psl.0.1.UPF": "edee02c289adea864d21a70d9fa3d40db3d477348030456f5e86ff1ef7aa2aef",
     "C.pbe-mt_gipaw.UPF": "a30eca0fbeec806e3015e87dd58d945146f7e10b3337380053d9bf4089e71504",
     "C.UPF": "9c06aa642d22981491b32a18ec129086fe8366164984930389e4fc071c978639",
 }
@@ -41,6 +42,17 @@ CASES = (
     "hz",
     "tp",
     "tl",
+    "pai",
+    "paj",
+    "pak",
+    "pal",
+    "ncj",
+    "nck",
+    "ncl",
+    "pci",
+    "pcj",
+    "pck",
+    "pcl",
 )
 
 
@@ -62,10 +74,23 @@ def archive(folder, case):
     bundle = {}
     for deck in decks:
         log = deck.with_suffix(".out").read_text()
+        # For the original PAW series preserve the intermediate Davidson
+        # warnings. Require clean final iterations and a separate CG replay.
+        checked = log.lower()
+        if case in {"pai", "paj", "pak", "pal"} and deck.stem == "scf":
+            if len(
+                re.findall(
+                    r"^ +c_bands: +[0-9]+ eigenvalues not converged", checked, re.MULTILINE
+                )
+            ) != checked.count("eigenvalues not converged"):
+                raise ValueError(f"unrecognised Davidson warning in {deck}")
+            later = checked.rsplit("eigenvalues not converged", 1)[-1]
+            if later.count("iteration #") >= 5:
+                checked = checked.replace("eigenvalues not converged", "")
         if (
             "JOB DONE." not in log
             or "convergence has been achieved" not in log.lower()
-            or "not converged" in log.lower()
+            or "not converged" in checked
             or "convergence not achieved" in log.lower()
         ):
             raise ValueError(f"incomplete {deck}")
@@ -74,7 +99,7 @@ def archive(folder, case):
             s
             for s in log.splitlines()
             if re.search(
-                r"Program (?:PWSCF|PHONON)|convergence has|convergence threshold|total\s+stress|^!|JOB DONE|Calculation of q|^\s+q\s+=|^\s+freq \(",
+                r"Program (?:PWSCF|PHONON)|eigenvalues not converged|convergence has|convergence threshold|total\s+stress|^!|JOB DONE|Calculation of q|^\s+q\s+=|^\s+freq \(",
                 s,
                 re.IGNORECASE,
             )

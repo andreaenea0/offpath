@@ -1,16 +1,18 @@
 cff-version: 1.2.0
-message: "Please cite the software version and the original phonon datasets used."
+message: "Please cite the software version and the original phonon datasets used. See references.bib for the sources behind each calculation."
 type: software
 title: "OffPath"
 authors:
   - family-names: Galesso
     given-names: Andrea
-version: 0.2.0
+version: "0.3.0.dev0"
 url: "https://offpath.ableoasis34.chatgpt.site"
 repository-code: "https://github.com/andreaenea0/offpath"
 license: MIT
 keywords:
   - phonons
   - lattice dynamics
+  - isotope disorder
+  - Weyl phonons
   - interval arithmetic
   - computational materials science

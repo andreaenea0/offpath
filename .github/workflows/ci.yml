@@ -33,6 +33,13 @@ jobs:
       - name: Certify the carbon crossings and check direct DFPT predictions
         if: matrix.python == '3.12'
         run: python research/carbon.py --stars
+      - name: Check isotope textures and correlation bounds
+        if: matrix.python == '3.12'
+        run: |
+          python research/carbon_check.py
+          python research/isotope_order.py --random
+          python research/contrast_bound.py
+          python research/one_pair.py
       - run: python research/replay.py
         if: matrix.python == '3.12'
       - name: Verify threshold intervals

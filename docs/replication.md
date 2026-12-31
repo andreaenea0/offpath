@@ -62,7 +62,7 @@ To regenerate from the original release, download [IDs 1–1000](https://hugging
 
 ## Where the instability search came up empty
 
-We returned to the 328 matched calculations above for a separate, exploratory comparison. For each archived calculation we compared the minimum over the stored ALAMODE path with the minimum over **every mode of every point** in the harmonic eigenvector file. The number of points times the number of branches equals three times the supercell atom count in every record. The archived path minimum agreed with the tabulated minimum in all 328 cases.
+We returned to the 328 matched calculations above for a separate, exploratory comparison. For each archived calculation we compared the minimum over the stored ALAMODE path with the minimum over **every mode of every point** in the harmonic eigenvector file. The number of points times the number of branches equals three times the supercell atom count in every record. In a separate metadata comparison the archived path minimum agreed with the tabulated minimum in all 328 cases.
 
 | Cutoff (cm⁻¹) | Neither below | Path only | Eigenvector list only | Both below |
 | ---: | ---: | ---: | ---: | ---: |

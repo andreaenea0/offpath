@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "offpath-phonons"
 version = "0.3.0.dev0"
-description = "Audit imaginary phonons against force data, supercell aliasing and symmetry paths"
+description = "Phonon stability, Weyl crossings and isotope order from finite force constants"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"

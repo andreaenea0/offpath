@@ -1,8 +1,29 @@
 # OffPath
 
-**What can a phonon spectrum hide?** OffPath tests which conclusions about a crystal survive when you leave the standard path, change the supercell or look at atomic motion instead of frequencies.
+**What can a phonon spectrum hide?** OffPath connects atomic force constants to questions about isotope order, topological crossings and lattice stability. Each result comes with the input data, a derivation and a calculation you can repeat offline.
 
-[Ordered diamond](docs/isotopes.md) · [Silicon stability](docs/stability.md) · [Audit a Phonopy file](#audit-your-calculation) · [Design a smaller cell](docs/diamond.md) · [All results](docs/results.md)
+[Isotope order](docs/isotope-order.md) · [Weyl phonons](docs/isotopes.md) · [Silicon stability](docs/stability.md) · [Audit a Phonopy file](#audit-your-calculation) · [Results](docs/results.md) · [References](docs/references.md)
+
+## When a polarization estimate gives the wrong sign
+
+In diamond, alternate ¹²C and ¹³C along one direction on sublattice A and a different direction on B. Both sites have **exactly the same isotope fractions**. Yet a calculation from first principles predicts two strong, oppositely polarized features. Exchanging the directions reverses them.
+
+![Isotope rows on two sublattices, the signed spectrum for three arrangements, and a sign error after exchanging one pair.](docs/figures/isotope-order.png)
+
+**a** Circles and squares mark the two sublattices. **b** Two sets of direct density-functional perturbation theory calculations passed a [quantitative test fixed in advance](https://github.com/andreaenea0/offpath/blob/5f523899bd577e31a9f00dde4453633bdfa43de3/docs/texture-prediction.md). **c** Exchange one heavy A with one light B. In a repeat of 1,024 atoms, the true difference in light-isotope fractions is **+0.003906**. An estimate from the mass-weighted angular spectrum gives **−0.001129**.
+
+The difference comes from spatial correlations. A spectral sum combining displacement and momentum recovers the imbalance exactly in the harmonic mass-only model. We checked the identities by diagonalising all 65,536 arrangements on 16 sites. The isotope patterns are theoretical. Experimental access to the required vector correlations is an open question.
+
+[Derivation and counterexample](docs/isotope-order.md) · [Raw calculations](data/carbon/README.md) · [Code](src/offpath/isotope.py) · [BibTeX](references.bib)
+
+```sh
+git clone https://github.com/andreaenea0/offpath.git
+cd offpath
+python -m pip install -e ".[phonopy,proof]"
+python research/isotope_order.py
+python research/one_pair.py
+python research/carbon.py --stars
+```
 
 ## Same frequencies everywhere. Opposite motion.
 
@@ -15,13 +36,6 @@ Consider diamond with ¹²C on one sublattice and ¹³C on the other. Exchange t
 **A prediction made before the calculation.** At $(0,8,15)/16$ in units of $2\pi/a$, we specified a frequency window, a minimum gap and two angular momentum bounds. Two direct density-functional perturbation theory calculations passed all four tests. The ideal isotope order remains hypothetical. The charge signs survive changes of model, while the cone types do not.
 
 [Read the result and its limits](docs/isotopes.md) · [Original prediction](https://github.com/andreaenea0/offpath/blob/4a39a8b046eabfa76c3fe8ce0395dab5b52cfa65/docs/carbon-prediction.md) · [Rebuild the force fields](data/carbon/README.md) · [Check the interval proof](src/offpath/weyl_proof.py)
-
-```sh
-git clone https://github.com/andreaenea0/offpath.git
-cd offpath
-python -m pip install -e ".[phonopy,proof]"
-python research/carbon.py --stars
-```
 
 ## Can identical path spectra hide an instability?
 
@@ -133,7 +147,7 @@ A scan can return `unresolved`. A floating-point bound has its own status, `boun
 
 ## Reproducibility and credit
 
-[Rebuild the data and figures](data/README.md) · [Contributing](CONTRIBUTING.md) · [Software citation](CITATION.cff) · [MIT license](LICENSE)
+[Bibliography](docs/references.md) · [BibTeX](references.bib) · [Rebuild the data and figures](data/README.md) · [Contributing](CONTRIBUTING.md) · [Software citation](CITATION.cff) · [MIT license](LICENSE)
 
 The original Phonopy inputs are by Atsushi Togo, [MDR phonon calculation database](https://doi.org/10.48505/nims.4197), NIMS, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). OffPath derives new spectra, sections, displacement fields and proof inputs. Cite the source records, [Phonopy](https://phonopy.github.io/phonopy/citation.html), [SeeK-path](https://doi.org/10.1016/j.commatsci.2016.10.015) and [spglib](https://doi.org/10.1080/27660400.2024.2384822) when using these results.
 

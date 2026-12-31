@@ -1,6 +1,6 @@
 # Which carbon site is heavier?
 
-[OffPath](../README.md) · [Prediction before the check](https://github.com/andreaenea0/offpath/blob/4a39a8b046eabfa76c3fe8ce0395dab5b52cfa65/docs/carbon-prediction.md) · [DFPT data and inputs](../data/carbon/README.md) · [Replay](../research/carbon.py) · [Proof code](../src/offpath/weyl_proof.py)
+[OffPath](../README.md) · [Disorder and correlations](isotope-order.md) · [Bibliography](references.md) · [Prediction before the check](https://github.com/andreaenea0/offpath/blob/4a39a8b046eabfa76c3fe8ce0395dab5b52cfa65/docs/carbon-prediction.md) · [DFPT data and inputs](../data/carbon/README.md) · [Replay](../research/carbon.py) · [Proof code](../src/offpath/weyl_proof.py)
 
 Imagine two perfectly ordered crystals. In one, every A site in diamond is ¹²C and every B site is ¹³C. In the other, exchange the two isotopes. Fix the same oriented axes in both. **Every phonon frequency is identical at every wavevector. The handed motion of an isolated mode reverses.** We find two families of Weyl crossings away from the standard path, with opposite charges in the two assignments at the same wavevector.
 
@@ -97,13 +97,15 @@ A second calculation can miss a node simply because its position moves. We there
 | 3–4, PBE | (0.657000, 0.783000) | 0.014 | 0.02256 | 0.26363 | +1 | 0.157 | 1.399 |
 | 3–4, PBE, rotated | (0.659227, 0.780923) | 0.005 | 0.01358 | 0.03587 | +1 | 0.618 | 0.979 |
 
-For an outward triangle multiply the determinants of the three cyclic frame overlaps and take the **negative** principal phase. The link column gives the minimum singular value of any overlap between the lowest $j$ eigenvectors at adjacent vertices. Small values warn of poor sampling. The fourth row prompted a smaller octahedron rotated 45° about $x$. Every flux reverses with the isotope assignment and is zero for equal masses. Separate interpolant checks use 128 and 512 faces at radii 0.006 and 0.018 around each representative.
+Following the gauge-invariant links of [Fukui, Hatsugai and Suzuki](https://doi.org/10.1143/JPSJ.74.1674), for an outward triangle multiply the determinants of the three cyclic frame overlaps and take the **negative** principal phase. The link column gives the minimum singular value of any overlap between the lowest $j$ eigenvectors at adjacent vertices. Small values warn of poor sampling. The fourth row prompted a smaller octahedron rotated 45° about $x$. Every flux reverses with the isotope assignment and is zero for equal masses. Separate interpolant checks use 128 and 512 faces at radii 0.006 and 0.018 around each representative.
 
 A closed discrete mesh can return an integer even if it undersamples the curvature. These direct calculations support the interpretation but cannot certify a zero gap between samples. The next discriminating numerical test is a dense direct surface at larger electronic cutoffs and a different pseudopotential family. Partial isotope order and anharmonic linewidths would require separate calculations.
 
 ## How the local proof works
 
 [Locator and flux](../src/offpath/weyl.py) · [Interval verifier](../src/offpath/weyl_proof.py) · [Analytic tests](../tests/test_weyl.py)
+
+The fixed-point test follows [Krawczyk](https://doi.org/10.1007/BF02234767) and uses [Arb ball arithmetic](https://doi.org/10.1109/TC.2017.2690633).
 
 1. Use a floating-point doublet to choose two coordinates. For $D=H(t)-\lambda I$ let $C$ be the complementary principal block. Put the selected coordinates first. Stack $I_2$ above $-C^{-1}D_{21}$ to form $Z$. The Schur complement $Z^\dagger D Z$ vanishes exactly at a double eigenvalue in this chart. The inertia of $C$ fixes the band index. Successive leading minors determine the pivot signs. A two-dimensional pivot of negative determinant contributes one negative eigenvalue.
 2. Take the four real components of the Schur complement in the order $\sigma_x,\sigma_y,\sigma_z,I$ to form $F$. Its derivative is the same projection of $Z^\dagger(\partial D)Z$ since the lower rows of $DZ$ vanish. All values and derivatives are enclosed with Arb at 112 bits using the stored binary64 coefficients as exact inputs.
@@ -125,8 +127,8 @@ The search covered combinations of *mechanical diamond*, *isotope ordered diamon
 | Prior work | What it already establishes |
 | --- | --- |
 | [Weyl points of mechanical diamond, PRB 99, 024102](https://doi.org/10.1103/PhysRevB.99.024102) · [open text](https://arxiv.org/abs/1801.06784) | A spring model with further-neighbour couplings and sublattice mass modulation gives Weyl points. Its 24-fold multiplication and charge balance are established symmetry results. |
-| [Weyl phonons in CdTe](https://doi.org/10.1103/PhysRevLett.123.065501) · [Carbon allotropes](https://www.sciencedirect.com/science/article/abs/pii/S254252932200092X) | First-principles topological phonons and related tetrahedral or carbon systems have precedents. |
-| [Quartz twins](https://doi.org/10.1021/acsmaterialslett.3c00846) · [Ferroelectric switching](https://arxiv.org/abs/2507.04826) | Reversal of Weyl charges across related structures has precedents. Quartz twins and polar switching are physically different mechanisms. |
+| [Weyl phonons in CdTe](https://doi.org/10.1103/PhysRevLett.123.065501) · [Carbon allotropes](https://doi.org/10.1016/j.mtphys.2022.100694) | First-principles topological phonons and related tetrahedral or carbon systems have precedents. |
+| [Quartz twins](https://doi.org/10.1021/acsmaterialslett.3c00846) · [Ferroelectric switching](https://doi.org/10.1103/mrls-4v3d) | Reversal of Weyl charges across related structures has precedents. Quartz twins and polar switching are physically different mechanisms. |
 | [Isotopic diamond multilayers](https://doi.org/10.1557/PROC-1203-J13-04) · [Phonon propagation in diamond superlattices](https://doi.org/10.1103/PhysRevB.104.054112) | Isotope-engineered diamond layers exist. These experiments do not establish perfect occupation of the two interpenetrating fcc sublattices. |
 | [Angular momentum and chirality](https://doi.org/10.1038/s41567-025-03001-9) · [Polarization-sensitive x-ray work in quartz](https://doi.org/10.1038/s41586-023-06016-5) | Angular momentum, structural chirality and topological charge are different quantities. A successful probe in quartz does not validate a technique for diamond. |
 
