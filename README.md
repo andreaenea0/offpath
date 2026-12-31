@@ -1,28 +1,61 @@
 # OffPath
 
-**What can a finite measurement tell us about a crystal?** OffPath studies isotope order, phonon topology and lattice stability through reconstruction formulas, counterexamples and reproducible calculations.
+**What can a finite measurement tell us about a crystal?** OffPath studies isotope order, phonon topology and lattice stability. Each calculation starts with a measurement and asks which different crystals could have produced it.
 
-[Fourier limits](docs/recoil-local.md) · [Carbon data](docs/recoil.md#thermal-test-on-carbon) · [Phonon interference](docs/circular.md) · [Weyl phonons](docs/isotopes.md) · [Silicon stability](docs/stability.md) · [Phonopy tools](#audit-your-calculation) · [References](docs/references.md)
+[Local order](docs/nv-parity.md) · [Measured spectra](docs/odmr.md) · [Thermal motion](docs/displacement.md) · [Fourier limits](docs/recoil-local.md) · [Weyl phonons](docs/isotopes.md) · [Silicon stability](docs/stability.md) · [Phonopy tools](#audit-your-calculation) · [References](docs/references.md)
 
-## Same three measurements. Opposite isotope order.
+## Can a defect reveal the order it destroys?
 
-In a simulation of diamond, exchange a single ¹²C atom with a ¹³C atom across two initially balanced sublattices. Among 1,024 sites the difference in light-isotope fractions is now **+1/256**. Could the crystal with **−1/256** give exactly the same data?
+Imagine a diamond in which every carbon has two ¹²C and two ¹³C neighbours. To place a nitrogen–vacancy probe, replace one carbon by nitrogen and remove its neighbour. One vertex of the very tetrahedron we want to measure has disappeared. **Can the remaining atoms tell us whether the original rule held?**
 
-![At 1,200 K, two candidate displacement distributions with opposite isotope order agree on three complex Fourier coefficients. Their predictions separate at 444.](docs/figures/two-orders.png)
+![Projection along the NV axis, three equal values of a two-shell spin response and the upper limits of an intensity model compared with two published acquisitions.](docs/figures/shells.png)
 
-**a** At 1,200 K two complex ionic Fourier coefficients, 111 and 333, determine the sign in the simulated harmonic sample. If the displacements are only assumed symmetric, adding 555 recovers a positive lower bound. **b** Allow asymmetric motion and the conclusion changes. A second distribution matches all three coefficients, the zero means and both projected variances, yet reverses the order. The curves show sublattice A. **c** The two explanations give different predictions at 444.
+**a · Count the neighbours.** Count ¹³C on the inner triangle ($K$) and outer hexagon ($L$). For one fixed directed probe orientation on a periodic, half-filled sublattice, the two-and-two rule holds everywhere **if and only if $L=2K$ at every placement**. A single exchange between sublattices leaves a signature at nine of 512 placements per polarity. Ideal joint counts need 169 independent centres for a 95% chance of seeing a distinguishing event, compared with 1,533 using the inner shell alone.
 
-**Does 444 settle the question?** It rules out the first alternative in both carbon models. A second search found smooth distributions with **zero isotope imbalance** that match all four complex coefficients and the two variances exactly. At an absolute error of $10^{-5}$ per coefficient, even orders of $+1/256$ and $-1/256$ admit a common observation. [Interval proof and explicit constructions](docs/two-orders.md#is-444-sufficient)
+**b · Let the lines overlap.** In an ideal two-shell spectrum, three Fourier samples suffice to test the same equality. The three times give the same response for a compliant environment. Strict convexity prevents opposite defects from cancelling. Including spin mixing breaks this test. We give replacement filters and quantify the required calibration.
 
-The data are simulated. Whether a material realizes these alternative displacement laws is unknown. A calibrated probe of the required inverse-mass-weighted ionic response remains an open experimental question.
+**c · Try published data.** The points are Fourier magnitudes derived from Parker et al., [preprint Figs. 2(b) and 3](https://arxiv.org/pdf/1708.00561v1#page=6), at different microwave amplitudes. The shaded ranges bound a simple random-occupancy model even if all three-spin lines can be lost. At nominal 50% enrichment both traces exceed the bound. This warns against treating optical contrast as an unbiased count. The spectra do not establish isotope order.
 
-[Derivation and counterexample](docs/two-orders.md) · [Two-order test fixed in advance](https://github.com/andreaenea0/offpath/blob/4c121efde94dd5561222491347d91e1faaa53c29/docs/two-orders-protocol.md) · [Eight cases](data/carbon/two-orders.csv) · [Interval verifier](research/two_orders.py) · [Probe assumptions](docs/recoil.md#from-interference-to-ionic-fourier-data)
+[Local proof and sampling limits](docs/nv-parity.md) · [Unresolved spectra](docs/shell-spectrum.md) · [Frozen test](https://github.com/andreaenea0/offpath/blob/a973f00174791e068da06d49a20a633310286248/docs/odmr-protocol.md) · [Results and controls](docs/odmr.md) · [Figure source](research/shell_figure.py)
 
 ```sh
 git clone https://github.com/andreaenea0/offpath.git
 cd offpath
+python -m pip install -e .
+python research/nv_parity.py
+python research/shell_spectrum.py
+python research/odmr.py
+```
+
+## Same three measurements. Opposite isotope order.
+
+In a simulation of diamond, exchange a single ¹²C atom with a ¹³C atom across two initially balanced sublattices. Among 1,024 sites the difference in light-isotope fractions is now **+1/256**. Could a crystal with **−1/256** give exactly the same data?
+
+![At 1,200 K, two candidate displacement distributions with opposite isotope order agree on three complex Fourier coefficients. Their predictions separate at 444.](docs/figures/two-orders.png)
+
+**a** In a harmonic simulation at 1,200 K the complex ionic Fourier coefficients 111 and 333 determine the sign. With only symmetric projected motion assumed, adding 555 recovers a positive lower bound. **b** Allow asymmetric motion and a second distribution matches all three coefficients, the zero means and both projected variances, yet reverses the order. The curves show sublattice A. **c** The two explanations give different predictions at 444.
+
+**What changes in three dimensions?** Require tetrahedral symmetry of each sublattice distribution and keep the two projected variances fixed. Both simulations have 257 light atoms on A. The fourth coefficient makes the two force fields behave differently.
+
+| Exact coefficients | Possible light counts on A, `gp8` | Possible light counts on A, `mp-66` |
+| --- | ---: | ---: |
+| 111, 333, 555 | Include 255 and 257 | Include 255 and 257 |
+| Add 444 | **257 only** | **256, 257, 258** |
+
+For `gp8` the distance to the nearest signal with a different count is in $(2.60, 2.62]\times10^{-7}$, measured by the largest complex coefficient change. For `mp-66` it is zero. [Interval proof and explicit three-dimensional alternatives](docs/tetrahedral.md)
+
+**Can more measurements give a guarantee?** With an independent tenth-moment bound, 24 complex coefficients along four directions suffice to recover the counts for every 50:50 arrangement in the 1,024-site cell at errors up to $1.83\times10^{-5}$ per coefficient. This allows skew motion. The [derivation](docs/thermal-bound.md) gives sufficient conditions on a common quantum potential. The required phase-sensitive ionic coefficients remain an experimental proposal.
+
+**A check against diffraction.** At 973 K, all five force fields underestimate the mean square displacement inferred by Beyer et al. The discrepancies for `gp8` and `mp-66` are 8.1% and 3.3%. These data test the displacement scale alone. [Eleven observations and integration checks](docs/displacement.md)
+
+[Projected distributions](docs/two-orders.md) · [Original protocol](https://github.com/andreaenea0/offpath/blob/4c121efde94dd5561222491347d91e1faaa53c29/docs/two-orders-protocol.md) · [Probe assumptions](docs/recoil.md#from-interference-to-ionic-fourier-data)
+
+```sh
 python -m pip install -e ".[phonopy,proof]"
 python research/two_orders.py
+python research/tetrahedral.py
+python research/thermal_bound.py --carbon
+python research/displacement.py --full
 ```
 
 ## When does an estimate deserve an error bar?

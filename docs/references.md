@@ -35,6 +35,33 @@ The sections follow the calculations that use each source. Entries link to the p
 - <a id="Brown2024"></a>`Brown2024` · Brown and Grabovsky (2024). [On Feasibility of Extrapolation of Completely Monotone Functions](https://doi.org/10.1137/24m1652325). SIAM Journal on Mathematical Analysis **56**, 7713–7747.
 - <a id="Saumard2014"></a>`Saumard2014` · Saumard and Wellner (2014). [Log-concavity and strong log-concavity: A review](https://doi.org/10.1214/14-ss107). Statistics Surveys **8**, 45–114.
 
+## Thermal displacements and tetrahedral projections
+
+- <a id="Beyer2023"></a>`Beyer2023` · Beyer et al. (2023). [Electron density and thermal motion of diamond at elevated temperatures](https://doi.org/10.1107/S2053273322010154). Acta Crystallographica Section A Foundations and Advances **79**, 41–50. Figure 3 (Wilson plots at 100 and 1,000 K).
+- <a id="Brascamp2002"></a>`Brascamp2002` · Brascamp and Lieb (2002). [Some inequalities for Gaussian measures and the long-range order of the one-dimensional plasma](https://doi.org/10.1007/978-3-642-55925-9_34). In *Inequalities*, pp. 403–416. Gaussian comparison for functional integrals.
+- <a id="Harge2004"></a>`Harge2004` · Hargé (2004). [A convex/log-concave correlation inequality for Gaussian measure and an application to abstract Wiener spaces](https://doi.org/10.1007/s00440-004-0365-8). Probability Theory and Related Fields **130**, 415–440. Theorem 1.1 (convex comparison in the [thermal bound](thermal-bound.md)).
+- <a id="Wang2011"></a>`Wang2011` · Wang and Wang (2011). [The complete mixability and convex minimization problems with monotone marginal densities](https://doi.org/10.1016/j.jmva.2011.05.002). Journal of Multivariate Analysis **102**, 1344–1360. Complete mixability in the [quartet construction](tetrahedral.md).
+- <a id="Deville1998"></a>`Deville1998` · Deville and Tillé (1998). [Unequal probability sampling without replacement through a splitting method](https://doi.org/10.1093/biomet/85.1.89). Biometrika **85**, 89–101. Splitting with fixed sample size.
+
+## Local order and isotope environments
+
+- <a id="PhamPhu2009"></a>`PhamPhu2009` · Pham Phu et al. (2009). [Crossover from first- to second-order transition in frustrated Ising antiferromagnetic films](https://doi.org/10.1103/PhysRevE.79.061106). Physical Review E **79**, 061106. Section II (tetrahedral constraints in the FCC antiferromagnet).
+- <a id="Grimm2008"></a>`Grimm2008` · Grimm and Baake (2008). [Homometric point sets and inverse problems](https://doi.org/10.1524/zkri.2008.1043). Zeitschrift für Kristallographie **223**, 777–781. The [two-shell test](nv-parity.md) uses equality of autocorrelations.
+- <a id="Degen2004"></a>`Degen2004` · Degen et al. (2004). [NMR investigation of atomic ordering in AlₓGa₁₋ₓAs thin films](https://doi.org/10.1103/PhysRevB.69.193303). Physical Review B **69**, 193303. Local order from arsenic coordination.
+- <a id="Knijn2016"></a>`Knijn2016` · Knijn et al. (2016). [A multi-nuclear magnetic resonance and density functional theory investigation of epitaxially grown InGaP₂](https://doi.org/10.1039/C5CP04593B). Physical Chemistry Chemical Physics **18**, 21296–21304. Five phosphorus coordination environments.
+
+## Nitrogen–vacancy spectroscopy in diamond
+
+- <a id="Felton2009"></a>`Felton2009` · Felton et al. (2009). [Hyperfine interaction in the ground state of the negatively charged nitrogen vacancy center in diamond](https://doi.org/10.1103/PhysRevB.79.075203). Physical Review B **79**, 075203. Section V D (three first neighbours and six equivalent outer sites).
+- <a id="Mizuochi2009"></a>`Mizuochi2009` · Mizuochi et al. (2009). [Coherence of single spins coupled to a nuclear spin bath of varying density](https://doi.org/10.1103/PhysRevB.80.041201). Physical Review B **80**, 041201. Figures 1 and 3 (first-shell spectra and linewidths).
+- <a id="Michl2014"></a>`Michl2014` · Michl et al. (2014). [Perfect alignment and preferential orientation of nitrogen-vacancy centers during chemical vapor deposition diamond growth on (111) surfaces](https://doi.org/10.1063/1.4868128). Applied Physics Letters **104**, 102407. Figure 4 (directed NV orientation).
+- <a id="Rao2016"></a>`Rao2016` · Rao and Suter (2016). [Characterization of hyperfine interaction between an NV electron spin and a first-shell ¹³C nuclear spin in diamond](https://doi.org/10.1103/PhysRevB.94.060101). Physical Review B **94**, 060101. Table I (four hyperfine tensor assignments).
+- <a id="Jarmola2016"></a>`Jarmola2016` · Jarmola et al. (2016). [Optically detected magnetic resonances of nitrogen-vacancy ensembles in ¹³C-enriched diamond](https://doi.org/10.1103/PhysRevB.94.094108). Physical Review B **94**, 094108. Figure 2 (several shells in an ensemble spectrum).
+- <a id="Parker2019"></a>`Parker2019` · Parker et al. (2019). [Optically pumped dynamic nuclear hyperpolarization in ¹³C-enriched diamond](https://doi.org/10.1103/PhysRevB.100.041203). Physical Review B **100**, 041203. The [spectral test](odmr.md) uses traces from Figures 2(b) and 3 of the [2017 preprint, arXiv:1708.00561v1](https://arxiv.org/pdf/1708.00561v1). The two figures use different microwave amplitudes.
+- <a id="Mindarava2020"></a>`Mindarava2020` · Mindarava et al. (2020). [Synthesis and coherent properties of ¹³C-enriched sub-micron diamond particles with nitrogen vacancy color centers](https://doi.org/10.1016/j.carbon.2020.04.071). Carbon **165**, 395–403. Section 2.4 (isotope enrichment from hyperfine satellites).
+- <a id="Aslam2013"></a>`Aslam2013` · Aslam et al. (2013). [Photo-induced ionization dynamics of the nitrogen vacancy defect in diamond investigated by single-shot charge state detection](https://doi.org/10.1088/1367-2630/15/1/013064). New Journal of Physics **15**, 013064. Light-induced charge conversion.
+- <a id="Wang2013"></a>`Wang2013` · Wang et al. (2013). [Sensitive magnetic control of ensemble nuclear spin hyperpolarization in diamond](https://doi.org/10.1038/ncomms2930). Nature Communications **4**, 1940. First-shell nuclear polarization near the ground-state level anticrossing.
+
 ## Angular momentum, disorder and spectral moments
 
 - <a id="Zhang2014"></a>`Zhang2014` · Zhang and Niu (2014). [Angular Momentum of Phonons and the Einstein–de Haas Effect](https://doi.org/10.1103/PhysRevLett.112.085503). Physical Review Letters **112**, 085503.

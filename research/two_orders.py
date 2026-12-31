@@ -68,7 +68,7 @@ def positive_fit(centres, scale, contrast, variances, orders, real, imag):
     return alternative
 
 
-def verify_ambiguity(name, f, variance, phase_variance, masses):
+def verify_ambiguity(name, f, variance, phase_variance, masses, re4):
     """Verify exact and finite-error alternatives on the two hot samples."""
     with ctx.workprec(192):
         heavy = arb("13.00335483507")
@@ -94,6 +94,7 @@ def verify_ambiguity(name, f, variance, phase_variance, masses):
             assert abs(real[-1] - float(value.real)) < arb("1e-12")
             assert abs(imag[-1] - float(value.imag)) < arb("1e-12")
         reference = sum(u * (-8 * x).exp() for u, x in zip(w, v, strict=True))
+        assert abs(reference - re4) < arb("1e-12")
         alternative = positive_fit(
             NODES,
             arb(1) / 20,
@@ -186,7 +187,7 @@ def evaluate(name, n, a, temp, masses, cov):
         assert bounds["one"][0] < 0 < bounds["one"][1]
         assert lo > 0.006 and hi - lo < 0.003
     if n == 8 and temp == 1200:
-        verify_ambiguity(name, f, var, phase_variance, masses)
+        verify_ambiguity(name, f, var, phase_variance, masses, row["re4"])
     return row
 
 
@@ -207,7 +208,14 @@ def run(output=None):
             for saved, row in zip(csv.DictReader(stream), rows, strict=True):
                 assert row.keys() == saved.keys() and row["model"] == saved["model"]
                 for key in row.keys() - {"model"}:
-                    np.testing.assert_allclose(row[key], float(saved[key]), atol=1e-10, rtol=0)
+                    # These inputs feed the ±1e-11 interval boxes in tetrahedral.py.
+                    is_target = row["sites"] == 1024 and row["temperature_K"] == 1200
+                    tolerance = (
+                        8e-12 if is_target and key.startswith(("var_", "re", "im")) else 1e-10
+                    )
+                    np.testing.assert_allclose(
+                        row[key], float(saved[key]), atol=tolerance, rtol=0
+                    )
 
 
 if __name__ == "__main__":
