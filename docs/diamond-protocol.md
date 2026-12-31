@@ -8,3 +8,7 @@ This follow-up was designed after examining the NIMS file and the two small-cell
 * Compare to all NIMS matrices in relative Frobenius norm. Separately report the error in the imaginary same-site blocks, which carry little of the total norm. Compare the reconstructed two scalar amplitudes with the separate eight-atom probes. Check the W doublet and the force sum. These estimates have different numerical errors and share the same electronic approximation.
 
 A symmetry-reduced round trip on the reference file tests the algebra only. The force runs test whether the design is usable under finite displacements and electronic discretisation. None of the reference values are experimental.
+
+## A direct check at missing points
+
+Added while the 32-atom jobs were running, before the 64-atom jobs. In the full conventional 2 × 2 × 2 supercell, displace site A along **z** by ±0.010 Å with the same 32 primitive electronic points (supercell Γ). Compare the measured six-component column to the prediction of the [111] pair. Split the norm error between the 16 points present in the smaller cell and the 16 absent points. Also compare the latter with the result of setting the imaginary same-site blocks to zero. Do not feed any forces from the larger cell into the reconstruction.
