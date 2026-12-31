@@ -136,7 +136,7 @@ $$
 L(\mu_u)=u^3/2,\qquad b(\nu_\pm)=\pm h,\qquad h=u^2/(13\pi).
 $$
 
-Any always-valid interval for the common data has length at least $2h$. Dividing by $L(\mu_u)$ gives $4/(13\pi u)$, which diverges. The comparison uses the concentration of the **most localised compatible distribution**, not the concentration of either adversary. This is exactly where the extra information is needed.
+Any always-valid interval for the common data has length at least $2h$. Dividing by $L(\mu_u)$ gives $4/(13\pi u)$, which diverges. The width requirement applies even to the **low-cost compatible distribution** $\mu_u$, while the two adversaries force the endpoints apart. This is exactly where the extra information is needed.
 
 For the sign decision, mix every law with a common point mass of fraction $h/2$ at the origin. The modified $\mu_u$ now has positive contrast $h/2$ with diverging contrast-to-cost ratio. The modified $\nu_-$ has negative contrast. No always-sound sign decision can resolve these common data at any fixed margin multiple. In contrast, a point estimate with a guarantee involving the **unknown** $L$ need not indicate when it can be trusted.
 

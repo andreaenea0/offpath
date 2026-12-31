@@ -2,7 +2,7 @@
 
 [OffPath](../README.md) · [Ionic observable](recoil.md) · [Fixed test](https://github.com/andreaenea0/offpath/blob/4c121efde94dd5561222491347d91e1faaa53c29/docs/two-orders-protocol.md) · [Data](../data/carbon/two-orders.csv) · [Inference](../src/offpath/orders.py) · [Verifier](../research/two_orders.py)
 
-For the simulated 1,024-site diamond samples at 1,200 K, two complex coefficients suffice if each site's projected motion is Gaussian. With only reflection symmetry of the displacement law we can still determine the sign by adding a third order. If we drop reflection symmetry, **the same three complex numbers and the same two projected variances permit the opposite isotope order**. A fourth measurement rules out one explanation. [Other alternatives survive all four orders](#is-444-sufficient).
+For the simulated 1,024-site diamond samples at 1,200 K, two complex coefficients suffice if each site's projected motion is a centred Gaussian. With only reflection symmetry of the displacement law we can still determine the sign by adding a third order. If we drop reflection symmetry, **the same three complex numbers and the same two projected variances permit the opposite isotope order**. A fourth measurement rules out one explanation. [Other alternatives survive all four orders](#is-444-sufficient).
 
 ![Intervals at 1,200 K under Gaussian and symmetry assumptions, the projected displacement densities for opposite orders, and the difference in their real 444 coefficients.](figures/two-orders.png)
 
@@ -92,7 +92,7 @@ Only the Gaussian and single-order tests and their controls were specified in ad
 
 ## A counterexample with the same means and variances
 
-At 1,200 K the three-order even bound gives $\eta\ge0.001301$ for `gp8` and $\eta\ge0.001054$ for `mp-66`, rounded. Yet opposite order $\eta=-1/256$ is compatible with the **same three complex coefficients**, if each displacement law may be asymmetric. The counterexample preserves zero conditional means and both inverse-mass-weighted conditional phase variances.
+At 1,200 K the three-order even bound gives $\eta>0.001300$ for `gp8` and $\eta>0.001054$ for `mp-66`, rounding down both endpoints. Yet opposite order $\eta=-1/256$ is compatible with the **same three complex coefficients**, if each displacement law may be asymmetric. The counterexample preserves zero conditional means and both inverse-mass-weighted conditional phase variances.
 
 Use six Gaussian components of standard deviation $1/20$ rad on each sublattice. Their centres in hundredths of a radian are
 
