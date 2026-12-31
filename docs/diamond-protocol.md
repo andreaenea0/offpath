@@ -1,5 +1,7 @@
 # Can one displacement pair recover all 32 silicon matrices?
 
+[Inverse and minimum proof](diamond.md) · [Measured values](silicon.md)
+
 This follow-up was designed after examining the NIMS file and the two small-cell CP2K probes. It fixes a test before generating forces in the new 32-atom cell.
 
 * Use primitive reciprocal coordinates with denominator four. The reference points have even numerator sum. Keep only the 16 with **even second numerator**. Displace a single site on sublattice A along Cartesian [111], normalised to 0.010 Å, in both signs. Use the same silicon structure and PBE settings as in the [small-cell test](silicon-protocol.md).

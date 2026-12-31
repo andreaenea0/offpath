@@ -101,3 +101,21 @@ The [quarter](cp2k/quarter) subdirectory adds ten 80-atom calculations at a seco
 * [mp-2951.xml.gz](phonix/mp-2951.xml.gz) contains the original unmodified ALAMODE XML, compressed here. In [the source shard](https://huggingface.co/datasets/phonix-db/phonix-full/blob/a2a9dfc422a088003b05a9dfd45396d0b233a872/subset_tar/data_0002001-0003000.tar.gz) (SHA-256 `b7c3f4a31ec0483d9a9dc17664510be530356fe6ebfd3c636bb852f53d6760ac`), open `data_2001-3000/mp-2951.tar.gz` and read `mp-2951/force_constants/FC2.xml`. [The replay](../research/phonix_cell.py) verifies the uncompressed digest and compares the lattice and translations with the metadata. This is a separate calculation from the NIMS file with the same Materials Project ID.
 * [First projection](phonix/images-2001.json.gz) and [second projection](phonix/images-1.json.gz) retain unrounded Cartesian same-site harmonic blocks by translation, symbols, relative metric error and original XML digest. The [site table](phonix/sites.csv) reports rounded diagnostics. The [replication record](phonix/replication.json) uses the unrounded values. [Release, selection and rebuild](../docs/replication.md). Adapted from Phonix by OffPath under CC BY 4.0.
 * [Carbon](phonix/mp-66.xml.gz) and two [silicon](phonix/mp-149.xml.gz) [variants](phonix/mp-149-2.xml.gz) are original ALAMODE XML files from the second shard, gzip-compressed without changing the contents. Their uncompressed digests are recorded in the second projection. Each is the member `<input_dir>/force_constants/FC2.xml` of the corresponding inner archive.
+
+## Common electronic meshes and the diamond inverse
+
+The [matched](cp2k/matched) directory contains 32 silicon and 12 CdGeO₃ force evaluations performed for OffPath, CC BY 4.0 with attribution to OffPath and the source geometry. The Si structure is from [A. Togo, NIMS mp-149](https://mdr.nims.go.jp/concern/datasets/m039k924j), the CdGeO₃ structure from [NIMS mp-2951](https://mdr.nims.go.jp/concern/datasets/8336h5937). Both inputs are covered by the NIMS attribution above. Each file retains the raw force table in Hartree/bohr, CP2K version, SCF trace, energy, end marker, printed electronic mesh and the SHA-256 digest of its generated input deck.
+
+| Folder | Atoms | Input | Primitive electronic points |
+| --- | ---: | --- | --- |
+| siw, sia | 8 | W, qₐ probes | 32 |
+| siw256, sia256 | 8 | W, qₐ probes | 256 |
+| diamond, diamond256, diamond864 | 32 | [111] direction | 32, 256, 864 |
+| full | 64 | z column | 32 |
+| third | 72 | mixed direction | 108 |
+| checka, checkb | 6 | xyz for each sublattice | 108 |
+| cd3, cd4 | 60, 80 | xyz for oxygen site 8 | 12 |
+
+The two filename fields encode the axis (0, 1, 2), [111] (111) or the normalised (√2, 0, 1) direction (mix), followed by the signed length in thousandths of an Å. See [silicon](../docs/silicon.md#reproduce) and [CdGeO₃](../docs/matched.md#replay) for regeneration. Run `python research/diamond_figure.py`, `python research/matrix_figure.py` and `python research/diamond_note.py` with the research constraints and ReportLab 4.4.10 to regenerate the plate and technical note 04.
+
+The ready-to-use [32-point silicon model](cp2k/silicon/phonopy_params.yaml) and [108-point silicon model](cp2k/silicon/108/phonopy_params.yaml) are derived from the diamond864 and third pairs, respectively. They use different electronic sampling (864 and 108 points). Both are full-cell representations of the recovered grids. No direct force run on a 216-atom supercell is implied. Files were written with Phonopy 4.16.0 under the same CC BY 4.0 data terms. Run `python research/silicon.py --export out/si` in a fresh directory to regenerate and check. To preserve the uncorrected force constants when loading them, set `symmetrize_fc=False`.

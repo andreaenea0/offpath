@@ -1,5 +1,7 @@
 # A two-force test in silicon
 
+[Measured values and reconstruction](silicon.md)
+
 This record fixes the comparison before calculating new Si forces. The reference values below were obtained from the [NIMS mp-149 file](../data/examples/149.yaml.xz) with OffPath's traditional short-range Phonopy fit. The choice of material and points follows inspection of that file. These are cross-code reference values, with no error bars assigned.
 
 ## Quantities to compare

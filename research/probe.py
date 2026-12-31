@@ -3,13 +3,16 @@
 import argparse
 import hashlib
 import subprocess
+from functools import cache
 from pathlib import Path
 
 import numpy as np
 
-from offpath import from_phonopy, load_phonopy
+from offpath import from_phonopy
+from offpath import load_phonopy as _load_phonopy
 from offpath.cell import _shorten, kernel
 
+load_phonopy = cache(_load_phonopy)
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "data/examples/2951.yaml.xz"
 SITE = 8
@@ -17,15 +20,21 @@ Q = (1, 1, 1)
 VALENCE = {"O": 6, "Ge": 4, "Cd": 12}
 
 
-def deck(axis, step, cutoff, m=Q, n=3):
-    """Move a single oxygen. Keep the cosets in their original order."""
-    primitive = load_phonopy(SOURCE).primitive
-    h, reps = kernel(m, n)
-    h = _shorten(h, primitive.cell)
+def deck(axis, step, cutoff, m=Q, n=3, *, source=SOURCE, site=SITE, valence=VALENCE, grid=None):
+    """Move one atom. Keep the cosets in their original order."""
+    primitive = load_phonopy(source).primitive
+    if grid is None:
+        h, reps = kernel(m, n)
+        h = _shorten(h, primitive.cell)
+    else:
+        h, reps, n = grid.matrix, grid.representatives, grid.index
     lattice = h @ primitive.cell
     coords = (reps[:, None, :] + primitive.scaled_positions).reshape(-1, 3)
     xyz = ((coords @ np.linalg.inv(h)) % 1) @ lattice
-    xyz[SITE, axis] += step
+    if np.ndim(axis):
+        xyz[site] += np.asarray(axis) * (step / np.linalg.norm(axis))
+    else:
+        xyz[site, axis] += step
 
     def vector(v):
         return " ".join(f"{z:.14f}" for z in v)
@@ -37,7 +46,7 @@ def deck(axis, step, cutoff, m=Q, n=3):
       BASIS_SET DZVP-MOLOPT-SR-GTH-q{n}
       POTENTIAL GTH-PBE-q{n}
     &END KIND"""
-        for s, n in VALENCE.items()
+        for s, n in valence.items()
     )
     return f"""&GLOBAL
   PROJECT probe

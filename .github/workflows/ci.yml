@@ -54,6 +54,12 @@ jobs:
       - name: Replay the prospective CP2K comparison
         if: matrix.python == '3.12'
         run: python research/prediction.py
+      - name: Check complex matrices against direct CP2K measurements
+        if: matrix.python == '3.12'
+        run: |
+          python research/matched.py
+          python research/silicon.py --export out/si
+          python research/electronic.py
       - name: Replay Phonix metadata and original ALAMODE blocks
         if: matrix.python == '3.11'
         run: |

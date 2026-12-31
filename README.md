@@ -1,6 +1,37 @@
 # OffPath
 
-**What can a phonon calculation miss, even with every mode and eigenvector on two entire planes?**
+**How much of a phonon calculation can you recover from one displaced atom?**
+
+In silicon, move one atom along $[111]$ in a **32-atom** supercell and calculate the forces for both signs. Those two force tables determine all **32 complex dynamical matrices** of the conventional **64-atom** calculation in the harmonic limit. Half the wavevectors are absent from the smaller cell.
+
+[Read the proof · PDF](docs/diamond.pdf) · [Use your own forces](docs/diamond.md#run-it-with-your-own-forces) · [Inspect the CP2K measurements](docs/silicon.md) · [Audit a Phonopy file](#audit-your-calculation) · [Prior work](docs/prior-art.md)
+
+![A 32-atom silicon prism, the sampled reciprocal layers and a direct test of the predicted response at all 16 missing wavevectors.](docs/figures/diamond.png)
+
+**a** The smaller cell contains one representative of each coloured site. **b** Its two sampled layers contain a representative of every symmetry orbit. **c** A separate 64-atom calculation measured the response to a z displacement. On the 16 missing points the relative error was **0.0162%**. Remove the local imaginary blocks and it rises to **3.09%**. Each row represents a pair of opposite points. [Protocol recorded before the check](https://github.com/andreaenea0/offpath/blob/cdee04a3f2de296f4eb7008523b844b930d43210/docs/diamond-protocol.md) · [Figure code](research/diamond_figure.py)
+
+## How small can the cell be?
+
+For an ideal diamond crystal with $n$ repeats of the conventional cell in each direction, the minimum volume of a **single periodic supercell** is one third of the original when $3$ divides $n$, and one half otherwise. The proof allows unlimited displacements in the competing cell. The construction needs one atom and one direction. No interaction cutoff enters.
+
+| Target grid | Full cell | Minimum cell | Independent test in Si |
+| --- | ---: | ---: | --- |
+| 32 matrices | 64 atoms | **32 atoms** | One column at 16 absent points · **0.0162%** error |
+| 108 matrices | 216 atoms | **72 atoms** | [36 entries at one absent point](docs/silicon.md#a-complete-off-cell-matrix) · **0.0114%** error |
+
+Volume and computer time are different quantities. The reduced cells require more electronic k points for matched sampling. The theorem assumes ideal symmetry and exact harmonic response. The numerical tests compare finite displacements on matched electronic meshes and track changes under mesh refinement.
+
+```sh
+git clone https://github.com/andreaenea0/offpath.git
+cd offpath
+python -m pip install -e ".[phonopy,proof]"
+python research/diamond.py
+python research/silicon.py --export out/si
+```
+
+This replays the archived forces offline and checks every complex matrix after export. The Phonopy models are also available directly for [32 points](data/cp2k/silicon/phonopy_params.yaml) and [108 points](data/cp2k/silicon/108/phonopy_params.yaml). They use 864 and 108 primitive electronic k points respectively. [How to run CP2K from scratch](docs/silicon.md#reproduce) · [Which symmetries are essential?](docs/diamond.md#constructive-inverse-and-optimal-direction)
+
+## What can two entire reciprocal planes miss?
 
 On the CdGeO₃ lattice, **469 independent changes to the force constants** leave both planes exactly unchanged in a finite-range model. One well-chosen point detects every one of them with equal sensitivity. OffPath finds such gaps in reciprocal-space sampling and designs the supercells needed to test them.
 
@@ -43,7 +74,11 @@ At $(1,1,1)/3$ we [measured a nonzero response](docs/probe.md) on oxygen 8 with 
 
 ![The selected entry agrees, while the other two components break the prediction. The best common direction leaves a residual.](docs/figures/response.png)
 
-The full-block comparison was exploratory. This is a mismatch between calculated responses and a model class. Electronic sampling is Γ-only and differs between the two cells. The calculation does not establish a physical range or a phase transition. [All 30 force records, controls and derivation](docs/prediction.md#results) · [Figure code](research/response_figure.py)
+**Does this survive a change of electronic sampling?** The [original measurements](docs/prediction.md#results) above used supercell Γ, so the two cells had different electronic meshes. [Twelve further calculations](docs/matched.md#results) match the same 12 primitive k points. The discrepancy on zy rises from 1.33% to 6.87% at 900 Ry. The best common direction still misses **19.976%** of the two-block signal. The full-block test was exploratory. The common mesh lies in a plane, so three-dimensional convergence remains open. [Figure code](research/response_figure.py)
+
+## Can a local response keep a fixed axis?
+
+In a [second set of Phonix force constants](docs/replication.md#results), **60 of 112** eligible calculations contain a site where even the best fixed direction misses at least 20% of the imaginary same-site signal. That signal must amount to at least 1% of the whole same-site response to count. The two thresholds were [fixed before inspecting these forces](https://github.com/andreaenea0/offpath/blob/c216b730ae22a3808e15d254e3a3131f6e68bd88/docs/replication.md). This tests the direction of a local response across wavevectors, independently of the direction of the input displacement. Try `offpath data/examples/149.yaml.xz --short-range --audit-axes`.
 
 ## Can you change the cell instead of adding atoms?
 
