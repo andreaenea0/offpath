@@ -4,7 +4,7 @@
 
 On the CdGeO₃ lattice, **469 independent changes to the force constants** leave both planes exactly unchanged in a finite-range model. One well-chosen point detects every one of them with equal sensitivity.
 
-[Read the proof · PDF](docs/four.pdf) · [Try your own three points](docs/four.md#replay-the-argument) · [Audit a Phonopy file](#audit-your-calculation) · [Explore 149 structures](https://offpath.ableoasis34.chatgpt.site/#screen)
+[Read the proof · PDF](docs/four.pdf) · [Independent DFT test](docs/probe.md) · [Try your own three points](docs/four.md#replay-the-argument) · [Audit a Phonopy file](#audit-your-calculation) · [Explore 149 structures](https://offpath.ableoasis34.chatgpt.site/#screen)
 
 ![Opposite changes to four image blocks cancel on two reciprocal planes. A single point at one half, one half, one quarter has the highest worst-case sensitivity.](docs/figures/planes.png)
 
@@ -31,6 +31,8 @@ The proof assumes a hard 8.193 Å cutoff, transpose reciprocity, ideal C2/c cova
 ## What can a symmetry path miss?
 
 Even with a fixed cutoff, agreeing on the full matrices along nine ideal symmetry segments and on the source grid leaves an ambiguity in both models. It is confined to skew couplings between *the same basis site in different cells*. One additional matrix at $(1,1,1)/3$ resolves this entire ambiguity with maximum signal. This assumes independent path data.
+
+**A first-principles check at $(1,1,1)/3$.** The archived CdGeO₃ interpolation fixes the imaginary part of each same-site block to zero. At oxygen 8, fresh CP2K calculations give $\mathrm{Im}\,D_{zy}=+0.32179$ and $\mathrm{Im}\,D_{yz}=-0.32175$ THz² at 900 Ry. These estimates come from separate displacements. The test probes one local response with Γ-only electronic sampling. Some real entries remain sensitive to the grid. [Twenty force calculations, controls and limitations](docs/probe.md)
 
 [How large a change matters?](docs/locality.md#how-large-a-change-matters) · [Replay the certificates](research/compact.py) · [Change a longer-range model in your browser](https://offpath.ableoasis34.chatgpt.site/#experiment)
 
