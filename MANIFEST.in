@@ -1,0 +1,5 @@
+include CITATION.cff CONTRIBUTING.md
+recursive-include docs *.md *.html *.css *.js *.png
+recursive-include data *.md *.json *.npz *.xz *.csv
+recursive-include research *.py *.txt
+recursive-include tests *.py

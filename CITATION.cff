@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite the software version and the original phonon datasets used."
+type: software
+title: "OffPath"
+authors:
+  - family-names: Galesso
+    given-names: Andrea
+version: 0.1.0
+url: "https://offpath.ableoasis34.chatgpt.site"
+license: MIT
+keywords:
+  - phonons
+  - lattice dynamics
+  - interval arithmetic
+  - computational materials science

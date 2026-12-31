@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "offpath-phonons"
+version = "0.1.0"
+description = "Search finite phonon models for negative modes away from symmetry lines"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = ["numpy>=1.26"]
+
+[project.optional-dependencies]
+phonopy = ["phonopy>=4.15,<5", "seekpath>=2.2,<3"]
+proof = ["python-flint>=0.8,<1"]
+dev = ["pytest>=8", "ruff>=0.11", "matplotlib>=3.9", "scikit-image>=0.25", "build>=1.2"]
+
+[project.scripts]
+offpath = "offpath.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 96

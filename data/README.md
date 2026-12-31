@@ -1,0 +1,51 @@
+# Reproducing the screen
+
+Atsushi Togo's [MDR phonon calculation database](https://doi.org/10.48505/nims.4197) contains VASP and Phonopy calculations. The source files and derived scientific data here are provided under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The software is MIT-licensed. There is no endorsement by the original authors.
+
+## Selection
+
+We explored common reference crystals and a convenience sample favoring small chemical formulas and lower symmetries from the [PhononDB index](https://github.com/atztogo/phonondb/blob/main/mdr/phonondb/README.md). The frozen [manifest](sources.csv) defines the 172 records used. We excluded 23 with more than 24 atoms per primitive cell from the frequency screen. The three proof examples and the 0.5 THz cutoff were chosen after exploration. No incidence rate for the database or for physical crystals can be inferred.
+
+[Screen results](screen.csv) cover the manifest in the same order. For each of 149 eligible records, Phonopy evaluated all branches at 101 points per segment of the SeeK-path HPKOT path in the input primitive basis and at $q=(i,j,k)/8$ with $0\le i,j,k<8$. The two sample sizes differ. Each segment includes both endpoints. These are complementary baselines, with no speed comparison implied.
+
+| Imaginary magnitude above 0.5 THz | Both | Path only | Grid only | Neither | Total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Short-range, all eligible | 41 | 3 | 6 | 99 | 149 |
+| NAC enabled, inputs available | 17 | 0 | 0 | 118 | 135 |
+
+The second row uses a subset. Of the original six grid-only cases, mp-8762, mp-17722, mp-23018 and mp-540783 have NAC inputs and move to neither. The files for mp-2951 and mp-6340 lack these inputs. At Γ the sampled NAC calculation uses Phonopy's default without a direction. The screen does not sample directional limits there.
+
+## Files
+
+* `sources.csv` gives the numeric Materials Project ID, formula, space group, NIMS record key and SHA-256 of the extracted `phonopy_params.yaml.xz` member. For record key `KEY` use `https://mdr.nims.go.jp/concern/datasets/KEY`.
+* `screen.csv` gives primitive atom count, NAC availability, total line evaluations, signed minima (THz) and a minimizing grid triple for the short-range model. The two final fields are signed minima with NAC enabled. Blank fields mean skipped or unavailable. Degenerate grid points may exchange order across platforms.
+* `examples/` contains six unmodified compressed YAML members. The original source records are [Si](https://mdr.nims.go.jp/concern/datasets/m039k924j), [Ga₂O₃](https://mdr.nims.go.jp/concern/datasets/4t64gv244), [CdGeO₃](https://mdr.nims.go.jp/concern/datasets/8336h5937), [LiAlSi₂O₆](https://mdr.nims.go.jp/concern/datasets/jd473248v), [SrTiO₃](https://mdr.nims.go.jp/concern/datasets/5712mb81d) and [BiSbO₄](https://mdr.nims.go.jp/concern/datasets/6m311v72g).
+* `proofs/` contains real Fourier coefficients `c` (THz²), integer translations `r` and JSON records with exact round-tripping endpoints, file digests, the chosen cell and replay results. The archived spectra agree with Phonopy at 64 reproducible random points per model to within $8\times10^{-12}$ THz² over every branch.
+* `docs/atlas.js` stores 41³ isosurfaces at −0.25 THz², displacements, coordinates and table rows. Surface geometry uses linear edge interpolation. It has no role in the interval proof.
+
+## Commands from the repository root
+
+Use Python 3.12 for the reference dependency versions. The following environment variables limit nested parallelism on a laptop.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=2
+python -m pip install -c research/constraints.txt -e ".[phonopy,proof,dev]"
+python -m pytest -q
+python research/replay.py
+```
+
+The replay needs no internet or electronic structure software. To recalculate coefficients locally and regenerate the images and browser data, use a fresh checkout. These commands overwrite tracked outputs.
+
+```sh
+python research/replay.py --rebuild
+python research/figures.py
+python research/atlas.py
+```
+
+To repeat the 172-record collection, run the following from a clean directory at the repository root without ambient `BORN`, `FORCE_SETS` or `FORCE_CONSTANTS` files. The script downloads the NIMS ZIP archives, validates the extracted member digests and caches the compressed YAML files.
+
+```sh
+python research/screen.py --cache out/cache --output out/screen.csv
+```
+
+Compare numeric columns with [screen.csv](screen.csv). Use `--output data/screen.csv` before regenerating the atlas if intentionally replacing that table. The calculation uses the traditional force-constant solver with symmetrization enabled. Changes in Phonopy, BLAS and symmetry detection can change coefficients or branch choices slightly. Preserve the frozen archives to check the original statements.

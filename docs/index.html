@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OffPath · Phonon atlas</title>
+    <meta
+      name="description"
+      content="Explore phonon modes between symmetry lines, compare 149 harmonic models and inspect the smallest supercell that admits a witness."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <a href="#top" id="wordmark">OffPath</a>
+      <nav>
+        <a href="#screen">149 structures</a><a href="#method">Method</a>
+      </nav>
+    </header>
+    <main id="top">
+      <section class="story">
+        <div class="eyebrow">
+          Reciprocal space &nbsp; / &nbsp; Frozen phonons
+        </div>
+        <h1>Beyond the symmetry lines</h1>
+        <p class="intro">
+          Follow a soft phonon from its wavevector to the atoms it displaces.
+          Each example crosses −0.5 THz away from the entire prescribed path in
+          a finite, short-range model.
+        </p>
+        <div id="tabs" aria-label="Select crystal" role="group"></div>
+        <div class="plate">
+          <figure>
+            <figcaption>Reciprocal space</figcaption>
+            <canvas
+              tabindex="0"
+              aria-label="Rotate the reciprocal cell using the arrow keys or dragging"
+            ></canvas>
+            <div class="key">
+              <span class="line"></span>Symmetry path
+              <span class="spot"></span>−0.5 THz surface
+            </div>
+          </figure>
+          <figure>
+            <figcaption>Frozen displacement</figcaption>
+            <canvas
+              tabindex="0"
+              aria-label="Rotate the real supercell using the arrow keys or dragging"
+            ></canvas>
+            <div class="key" id="legend"></div>
+          </figure>
+        </div>
+        <div class="tools">
+          <div>
+            <button id="reset">Reset views</button
+            ><small>Drag either figure to rotate</small>
+          </div>
+          <div>
+            <button id="play">Sweep mode</button
+            ><input
+              id="phase"
+              type="range"
+              min="-100"
+              max="100"
+              value="65"
+              aria-label="Displacement phase"
+            /><button id="export">Save POSCAR</button>
+          </div>
+        </div>
+        <div class="caption" id="caption" aria-live="polite"></div>
+        <details>
+          <summary>How to read the figures</summary>
+          <p>
+            The cube represents one period in fractional primitive reciprocal
+            coordinates. The axes have equal display lengths. The thin blue
+            lines follow the SeeK-path segments in their original coordinates,
+            including extensions outside the cube. Orange surfaces interpolate a
+            41³ sample at −0.5 THz. Small features can escape this rendering.
+            The dark dot marks the particular rational wavevector used for the
+            displacement.
+          </p>
+          <p>
+            The right panel shows Cartesian positions in one supercell. Light
+            lines connect O to unlike atoms initially within 2.4 Å inside the
+            displayed cell. The slider scales one real standing wave up to ±0.05
+            Å, magnified 15 times on screen. The downloaded POSCAR uses the
+            current slider value at physical scale. Sweeping the amplitude
+            illustrates the motion pattern of an imaginary mode. There is no
+            physical oscillation period.
+          </p>
+        </details>
+      </section>
+      <section id="screen">
+        <div class="eyebrow">Exploratory screen &nbsp; / &nbsp; PhononDB</div>
+        <h2>Where do the samples disagree?</h2>
+        <p>
+          Compare the lowest signed frequencies in THz. Each line segment
+          contributes 101 points. The uniform grid has 8³ points including Γ. A
+          value strictly below −0.5 THz counts as a hit. Select a formula to
+          open its source record.
+        </p>
+        <div class="filters">
+          <input
+            id="query"
+            type="search"
+            aria-label="Search formula or ID"
+            placeholder="Formula or MP ID"
+          />
+          <select id="kind" aria-label="Filter results">
+            <option value="">All outcomes</option>
+            <option>Grid only</option>
+            <option>Path only</option>
+            <option>Both</option>
+            <option>Neither</option>
+          </select>
+          <label
+            ><input type="checkbox" id="nac" /> With NAC data only, correction
+            on</label
+          >
+        </div>
+        <p id="counts" aria-live="polite"></p>
+        <div class="table">
+          <table>
+            <thead>
+              <tr>
+                <th>Structure</th>
+                <th>MP ID</th>
+                <th>Path</th>
+                <th>Grid</th>
+                <th>Outcome</th>
+                <th>NAC data</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div id="pager">
+          <button id="prev">Previous</button><span id="page"></span
+          ><button id="next">Next</button
+          ><button id="csv">Save selection</button>
+        </div>
+      </section>
+      <section id="method">
+        <div class="eyebrow">Scope &amp; interpretation</div>
+        <h2>What survives a change of model?</h2>
+        <p>
+          The first screen drops non-analytic corrections (NAC) throughout. Of
+          six grid-only cases, four have Born-charge and dielectric data. All
+          four lose the grid-only classification with NAC enabled. The other two
+          lack those inputs. Their corrected behavior is unknown.
+        </p>
+        <p>
+          For three selected finite models, interval arithmetic verifies all
+          continuous line segments and a rational negative mode. It also
+          excludes every smaller supercell index at this threshold. The other
+          table entries describe samples. Neither sampling scheme alone
+          establishes stability.
+        </p>
+        <p>
+          These 149 structures have at most 24 atoms per primitive cell. They
+          come from an exploratory selection of 172 records. The threshold and
+          case studies were selected after exploration. Frequencies depend on
+          the input supercell, force-constant reconstruction, electrostatics and
+          temperature treatment. A result here does not establish a structural
+          phase transition.
+        </p>
+      </section>
+    </main>
+    <footer>
+      Derived from Atsushi Togo’s
+      <a href="https://doi.org/10.48505/nims.4197"
+        >MDR phonon calculation database</a
+      >, NIMS,
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+      Recomputed using Phonopy and SeeK-path.
+    </footer>
+    <script src="atlas.js"></script>
+    <script src="reader.js"></script>
+  </body>
+</html>
