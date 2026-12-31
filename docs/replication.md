@@ -59,3 +59,24 @@ The CLI reports each site's signal fraction, one- and two-axis residuals and the
 For a real periodised sequence, opposite axial vectors have opposite signs. The discrete Fourier transform is purely imaginary, and dividing its Gram matrix by the number of translations gives exactly the real-space Gram matrix. This is Parseval applied to each pair of components. Thus both singular-value ratios are invariant under Fourier transformation, a change of orthonormal Cartesian axes and a permutation of the images. A two-fold grid that has already added opposite interactions together cannot undo that addition.
 
 To regenerate from the original release, download [IDs 1–1000](https://huggingface.co/datasets/phonix-db/phonix-full/resolve/a2a9dfc422a088003b05a9dfd45396d0b233a872/subset_tar/data_0000001-0001000.tar.gz) and [IDs 2001–3000](https://huggingface.co/datasets/phonix-db/phonix-full/resolve/a2a9dfc422a088003b05a9dfd45396d0b233a872/subset_tar/data_0002001-0003000.tar.gz) into one directory. Run `python research/replication.py --cache /path/to/archives` to verify the two SHA-256 digests, rebuild the projections and compare them to the distributed copies. Add `--write` to regenerate the data files. [Provenance](../data/README.md#phonix)
+
+## Where the instability search came up empty
+
+We returned to the 328 matched calculations above for a separate, exploratory comparison. For each archived calculation we compared the minimum over the stored ALAMODE path with the minimum over **every mode of every point** in the harmonic eigenvector file. The number of points times the number of branches equals three times the supercell atom count in every record. The archived path minimum agreed with the tabulated minimum in all 328 cases.
+
+| Cutoff (cm⁻¹) | Neither below | Path only | Eigenvector list only | Both below |
+| ---: | ---: | ---: | ---: | ---: |
+| −5 | 237 | 61 | 0 | 30 |
+| −10 | 254 | 48 | 0 | 26 |
+| −15 | 265 | 40 | 0 | 23 |
+| −20 | 272 | 36 | 0 | 20 |
+| −30 | 280 | 32 | 0 | 16 |
+
+At −15 cm⁻¹ none of the 265 records above threshold on the path fell below it on the stored points. The converse occurred 40 times. The lists are different finite samplings. Neither is a continuous stability certificate. This check provides no evidence for relabelling a material as unstable. The two-shard selection limits any inference about prevalence. The constructed [silicon example](stability.md) answers a separate identifiability question.
+
+[All minima](../data/phonix/path-screen.csv) · [Source reader](../research/path_screen.py). The reader takes the signed square root of the eigenvalue and multiplies by 109737.3157 cm⁻¹. With the two source archives listed above, run the second command to reconstruct every row from the inner archives. The first runs offline on the saved table.
+
+```sh
+python research/path_screen.py
+python research/path_screen.py --sources /path/to/phonix-shards
+```

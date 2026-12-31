@@ -1,4 +1,8 @@
-# Reproducing the screen
+# Reproducing the calculations
+
+[Carbon DFPT calculations and ordered isotopes](carbon/README.md) · [Phonix path screen](../docs/replication.md#where-the-instability-search-came-up-empty)
+
+## Phonopy frequency screen
 
 Atsushi Togo's [MDR phonon calculation database](https://doi.org/10.48505/nims.4197) contains VASP and Phonopy calculations. The source files and derived scientific data here are provided under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The software is MIT-licensed. There is no endorsement by the original authors.
 

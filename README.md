@@ -1,10 +1,31 @@
 # OffPath
 
-**Can two crystals have the same phonon dispersion along the entire standard path, yet disagree on stability?**
+**What can a phonon spectrum hide?** OffPath tests which conclusions about a crystal survive when you leave the standard path, change the supercell or look at atomic motion instead of frequencies.
+
+[Ordered diamond](docs/isotopes.md) · [Silicon stability](docs/stability.md) · [Audit a Phonopy file](#audit-your-calculation) · [Design a smaller cell](docs/diamond.md) · [All results](docs/results.md)
+
+## Same frequencies everywhere. Opposite motion.
+
+Consider diamond with ¹²C on one sublattice and ¹³C on the other. Exchange the isotopes. Every frequency stays the same throughout the Brillouin zone, even though the phonon angular momentum and the charges of the Weyl points reverse at fixed wavevector.
+
+![Sixteen Weyl points near the plane qx = 0, a cut through two crossings and the fourth-mode orbits after an isotope exchange.](docs/figures/isotopes.png)
+
+**a** A section of reciprocal space shows 16 of **at least 48 Weyl points**. **b** A cut near W passes through the 2–3 and 3–4 crossings. We certified each of the 48 roots in five finite harmonic models built from first-principles data. **c** At the star, the fourth mode carries $+0.851\,\hbar$ along $y$ in one arrangement and $-0.851\,\hbar$ in the other. The arrows show the sense of rotation.
+
+**A prediction made before the calculation.** At $(0,8,15)/16$ in units of $2\pi/a$, we specified a frequency window, a minimum gap and two angular momentum bounds. Two direct density-functional perturbation theory calculations passed all four tests. The ideal isotope order remains hypothetical. The charge signs survive changes of model, while the cone types do not.
+
+[Read the result and its limits](docs/isotopes.md) · [Original prediction](https://github.com/andreaenea0/offpath/blob/4a39a8b046eabfa76c3fe8ce0395dab5b52cfa65/docs/carbon-prediction.md) · [Rebuild the force fields](data/carbon/README.md) · [Check the interval proof](src/offpath/weyl_proof.py)
+
+```sh
+git clone https://github.com/andreaenea0/offpath.git
+cd offpath
+python -m pip install -e ".[phonopy,proof]"
+python research/carbon.py --stars
+```
+
+## Can identical path spectra hide an instability?
 
 Yes, even if you also know the full complex dynamical matrix on **every cubic mirror plane**, two complete phonon grids and every derivative through order 17 at Γ. OffPath constructs a pair of finite harmonic models on the silicon lattice and proves where the first unstable mode appears.
-
-[Check the proof](docs/stability.md) · [Inspect the CP2K forces](docs/mirror-forces.md) · [Audit a Phonopy file](#audit-your-calculation) · [Design a smaller cell](docs/diamond.md) · [All results](docs/results.md)
 
 ![Identical silicon path spectra, two pockets of negative squared frequency off the path, and a cut across the first instability.](docs/figures/instability.png)
 
@@ -24,9 +45,6 @@ Here $a$ is the conventional lattice constant. The range bounds apply to finite 
 For the second row, normalise the softening to unit gain at the seven-cell probe. On the Si32 reference its first instability occurs between **12.713756 and 12.713757 THz²** of coupling, near conventional coordinates $(0.1662,0.3735,0.6396)$. The enclosure covers the continuous Brillouin zone. Changing the reference moves the threshold substantially more than the numerical proof tolerance. [All three enclosures](docs/stability.md#enclosing-the-first-instability)
 
 ```sh
-git clone https://github.com/andreaenea0/offpath.git
-cd offpath
-python -m pip install -e ".[phonopy,proof]"
 python research/stability.py
 python research/onset.py
 python research/mirrors.py
@@ -119,4 +137,4 @@ A scan can return `unresolved`. A floating-point bound has its own status, `boun
 
 The original Phonopy inputs are by Atsushi Togo, [MDR phonon calculation database](https://doi.org/10.48505/nims.4197), NIMS, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). OffPath derives new spectra, sections, displacement fields and proof inputs. Cite the source records, [Phonopy](https://phonopy.github.io/phonopy/citation.html), [SeeK-path](https://doi.org/10.1016/j.commatsci.2016.10.015) and [spglib](https://doi.org/10.1080/27660400.2024.2384822) when using these results.
 
-The supercell survey uses [Phonix v2026.03.28](https://huggingface.co/datasets/phonix-db/phonix-full) by [Ohnishi et al.](https://doi.org/10.1038/s41524-026-02033-w), CC BY 4.0. The independent [CP2K](https://doi.org/10.1063/5.0007045) calculations were performed for OffPath. See [data provenance and licences](data/README.md).
+The supercell survey and one carbon field use [Phonix v2026.03.28](https://huggingface.co/datasets/phonix-db/phonix-full) by [Ohnishi et al.](https://doi.org/10.1038/s41524-026-02033-w), CC BY 4.0. The [Quantum ESPRESSO](https://doi.org/10.1088/0953-8984/21/39/395502) and [CP2K](https://doi.org/10.1063/5.0007045) calculations were performed for OffPath. See [data provenance and licences](data/README.md).

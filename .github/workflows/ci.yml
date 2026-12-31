@@ -29,6 +29,10 @@ jobs:
       - run: python -m pip install "${{ matrix.extra }}" pytest
       - run: python -m pytest -q
       - run: offpath square
+      - run: python research/path_screen.py
+      - name: Certify the carbon crossings and check direct DFPT predictions
+        if: matrix.python == '3.12'
+        run: python research/carbon.py --stars
       - run: python research/replay.py
         if: matrix.python == '3.12'
       - name: Verify threshold intervals

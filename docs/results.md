@@ -1,6 +1,6 @@
 # Sampling, reconstruction and force tests
 
-[OffPath](../README.md) · [Stability and invisible interactions](stability.md)
+[OffPath](../README.md) · [Isotope order and Weyl phonons](isotopes.md) · [Path screen](replication.md#where-the-instability-search-came-up-empty) · [Stability and invisible interactions](stability.md)
 
 **How much of a phonon calculation can you recover from one displaced atom?**
 
