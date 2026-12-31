@@ -199,3 +199,19 @@ def verify_window(model, path, m, n, lower, upper, *, max_boxes=4096):
     if result["path"]["status"] == "certified":
         result["status"] = "certified"
     return result
+
+
+def verify_source(model, grid, tol):
+    """Check all pinned matrices, or certify one forcing point by Rayleigh quotient."""
+    with ctx.workprec(100):
+        threshold = _squared(tol)
+        series = _Series(model)
+        complete = True
+        for row in grid.numerators:
+            m = row.tolist()
+            a = series.value([arb(x) / grid.index for x in m])
+            if not _positive(a, threshold):
+                if verify_witness(model, m, tol, denominator=grid.index):
+                    return "forced_hit"
+                complete = False
+        return "clear_extension" if complete else "unresolved"

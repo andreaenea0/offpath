@@ -7,6 +7,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from . import from_phonopy, load_phonopy, path_scan, search, square, symmetry_path
+from .aliasing import SourceGrid, source_matrix
 from .cell import smallest_cell
 
 
@@ -29,6 +30,16 @@ def main():
     parser.add_argument(
         "--prove-volume", action="store_true", help="interval proof on the full torus"
     )
+    parser.add_argument(
+        "--prove-grid",
+        action="store_true",
+        help="check whether the source supercell forces a hit",
+    )
+    parser.add_argument(
+        "--audit-forces",
+        action="store_true",
+        help="test a common force offset estimated from opposite displacements at the cell (or scan) wavevector",
+    )
     parser.add_argument("--max-boxes", type=int, default=4096)
     parser.add_argument("--cell", type=Path, help="new output folder for a minimum-index mode")
     parser.add_argument("--max-index", type=int, default=10)
@@ -42,13 +53,17 @@ def main():
     toy = args.input in ("square", "control")
     if args.prove_cell and not args.cell:
         parser.error("--prove-cell requires --cell")
+    if toy and args.audit_forces:
+        parser.error("the force audit requires a crystal")
+    if toy and args.prove_grid:
+        parser.error("the source grid requires a crystal")
     if toy and args.cell:
         parser.error("cell export requires a crystal")
     if not toy and not args.short_range:
         parser.error("use --short-range to explicitly exclude non-analytic corrections")
     tol = args.threshold if args.threshold is not None else (0.1 if toy else 0.5)
     info = {"input": args.input, "threshold_thz": tol}
-    proof = args.prove_path or args.prove_cell or args.prove_volume
+    proof = args.prove_path or args.prove_cell or args.prove_volume or args.prove_grid
     try:
         if proof:
             from .proof import certify, verify_minimum, verify_witness
@@ -58,7 +73,9 @@ def main():
             source = Path(args.input)
             info["sha256"] = hashlib.sha256(source.read_bytes()).hexdigest()
             info["nac"] = "excluded"
-            model = from_phonopy(load_phonopy(source))
+            ph = load_phonopy(source)
+            model = from_phonopy(ph)
+            grid = SourceGrid(source_matrix(ph))
         path = symmetry_path(model)
         info["path"] = asdict(path_scan(model, tol, points=args.points, path=path))
         scan = search(model, tol, budget=args.budget)
@@ -69,6 +86,7 @@ def main():
             info["path_proof"] = certify(model, tol, path=path, max_boxes=args.max_boxes)
         if args.prove_volume:
             info["volume_proof"] = certify(model, tol, max_boxes=args.max_boxes)
+        frozen = None
         if args.cell:
             frozen = smallest_cell(
                 model, tol, max_index=args.max_index, amplitude=args.amplitude
@@ -87,10 +105,19 @@ def main():
                 }
                 if args.prove_cell:
                     info["cell_proof"] = verify_minimum(model, m, n, tol)
-                frozen.write(args.cell)
-                (args.cell / "mode.json").write_text(
-                    json.dumps(info, indent=2, allow_nan=False) + "\n"
-                )
+                info["source"] = grid.report(model, tol, witness=(m, n), prove=args.prove_grid)
+        if args.audit_forces:
+            from .forces import offset_test
+
+            q = [x / n for x in m] if frozen else scan.q
+            info["forces"] = offset_test(source, q)
+        if frozen:
+            frozen.write(args.cell)
+            (args.cell / "mode.json").write_text(
+                json.dumps(info, indent=2, allow_nan=False) + "\n"
+            )
+        if not toy and frozen is None:
+            info["source"] = grid.report(model, tol, prove=args.prove_grid)
     except (ImportError, ValueError, OSError) as exc:
         parser.error(str(exc))
     print(json.dumps(info, indent=2, allow_nan=False))

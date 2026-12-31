@@ -1,0 +1,297 @@
+[
+  {
+    "mp_id": 6340,
+    "model_sha256": "4f812618b062e1a1282311e92f13f3d668d8e931c0c9c5e2b5557465a58fa812",
+    "source": {
+      "matrix": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          -1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "index": 4,
+      "threshold_thz": 0.5,
+      "grid_min_thz": -0.00012416279031721153,
+      "grid_numerator": [
+        0,
+        0,
+        0
+      ],
+      "grid_denominator": 1,
+      "grid_status": "clear_extension",
+      "point": {
+        "numerator": [
+          1,
+          1,
+          -2
+        ],
+        "denominator": 7,
+        "pinned": false,
+        "model_thz": -0.953119193726335,
+        "extension_thz": 4.572596067078113,
+        "verified_hit": true,
+        "opposite_global_verdict_proved": true
+      }
+    },
+    "lift": {
+      "normals": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "orders": [
+        7,
+        7,
+        7,
+        7
+      ],
+      "perturbation_bracket_micro_thz2": [
+        658436,
+        658437
+      ],
+      "path_error_below_thz2": 1e-26,
+      "original_index": 7,
+      "new_index": 8,
+      "new_numerator": [
+        1,
+        1,
+        -2
+      ],
+      "new_thz": -0.7210320793329188,
+      "exclusions_by_order": [
+        1,
+        7,
+        13,
+        28,
+        62,
+        91,
+        171
+      ]
+    }
+  },
+  {
+    "mp_id": 2951,
+    "model_sha256": "08bc30746c0ae45a21f367ba67e3e4de9e2a577f2a4bd8498d541f2607886392",
+    "source": {
+      "matrix": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          -1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "index": 4,
+      "threshold_thz": 0.5,
+      "grid_min_thz": -0.0002962548410294613,
+      "grid_numerator": [
+        0,
+        0,
+        0
+      ],
+      "grid_denominator": 1,
+      "grid_status": "clear_extension",
+      "point": {
+        "numerator": [
+          1,
+          1,
+          -2
+        ],
+        "denominator": 8,
+        "pinned": false,
+        "model_thz": -0.5454295256075046,
+        "extension_thz": 2.1172722534133457,
+        "verified_hit": true,
+        "opposite_global_verdict_proved": true
+      }
+    },
+    "lift": {
+      "normals": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "orders": [
+        2,
+        4,
+        8,
+        8
+      ],
+      "perturbation_bracket_micro_thz2": [
+        47493,
+        47494
+      ],
+      "path_error_below_thz2": 1e-26,
+      "original_index": 8,
+      "new_index": 9,
+      "new_numerator": [
+        1,
+        1,
+        -2
+      ],
+      "new_thz": -0.519344873968898,
+      "exclusions_by_order": [
+        1,
+        7,
+        13,
+        28,
+        62,
+        91,
+        171,
+        224
+      ]
+    }
+  },
+  {
+    "mp_id": 23018,
+    "model_sha256": "1e0e73d4f8e748a5482bfdd64a43411b83c18e9fea5e57fd1026f76022522081",
+    "source": {
+      "matrix": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          -3,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "index": 12,
+      "threshold_thz": 0.5,
+      "grid_min_thz": -1.4241097286019193e-05,
+      "grid_numerator": [
+        0,
+        0,
+        0
+      ],
+      "grid_denominator": 1,
+      "grid_status": "clear_extension",
+      "point": {
+        "numerator": [
+          1,
+          1,
+          -2
+        ],
+        "denominator": 7,
+        "pinned": false,
+        "model_thz": -0.5608231746009449,
+        "extension_thz": 2.244413742699432,
+        "verified_hit": true,
+        "opposite_global_verdict_proved": true
+      }
+    },
+    "lift": {
+      "normals": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "orders": [
+        7,
+        7,
+        7,
+        7
+      ],
+      "perturbation_bracket_micro_thz2": [
+        64522,
+        64523
+      ],
+      "path_error_below_thz2": 1e-26,
+      "original_index": 7,
+      "new_index": 8,
+      "new_numerator": [
+        1,
+        1,
+        -2
+      ],
+      "new_thz": -0.5638536751570737,
+      "exclusions_by_order": [
+        1,
+        7,
+        13,
+        28,
+        62,
+        91,
+        171
+      ]
+    }
+  }
+]

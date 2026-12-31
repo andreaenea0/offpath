@@ -14,7 +14,7 @@
     <header>
       <a href="#top" id="wordmark">OffPath</a>
       <nav>
-        <a href="#screen">149 structures</a><a href="#method">Method</a>
+        <a href="#experiment">7 or 8?</a><a href="#screen">149 structures</a><a href="#method">Method</a>
       </nav>
     </header>
     <main id="top">
@@ -88,6 +88,37 @@
             illustrates the motion pattern of an imaginary mode. There is no
             physical oscillation period.
           </p>
+        </details>
+      </section>
+      <section id="experiment" aria-labelledby="experiment-title">
+        <div class="eyebrow">LiAlSi₂O₆ &nbsp; / &nbsp; A controlled change of model</div>
+        <h2 id="experiment-title">Seven cells or eight?</h2>
+        <p class="intro">Keep all four source matrices fixed. Leave every symmetry line unchanged to within 10⁻²⁶ THz². Move the slider to see which wavevector still crosses −0.5 THz.</p>
+        <div class="experiment">
+          <div class="plot">
+            <svg id="probe" viewBox="0 0 540 283" role="img" aria-label="Two lowest-branch curves along t times (1, 1, −2), with marks at one seventh and one eighth"></svg>
+            <div class="key"><span class="line"></span>Original<span class="line altered"></span>Alternative</div>
+          </div>
+          <div class="controls">
+            <label for="strength">Perturbation <output id="delta" for="strength"></output></label>
+            <input id="strength" type="range" min="0" max="800000" step="1" value="800000">
+            <div class="presets">
+              <button data-setting="0">Original</button>
+              <button data-setting="658437">Just past the switch</button>
+              <button data-setting="800000">Full shift</button>
+            </div>
+            <dl class="result">
+              <div><dt>At (1, 1, −2) / 7</dt><dd id="seven"></dd></div>
+              <div><dt>At (1, 1, −2) / 8</dt><dd id="eight"></dd></div>
+              <div><dt>Minimum cell index</dt><dd id="smallest"></dd></div>
+            </dl>
+          </div>
+        </div>
+        <details>
+          <summary>How can both answers fit the same data?</summary>
+          <p>Translations that differ by a supercell vector are indistinguishable to the periodic calculation. A finite Fourier perturbation can redistribute interactions among those images. Here the added term is positive semidefinite and vanishes on the source grid and the ideal symmetry planes. It allows longer-range interactions. Neither curve has been validated by a larger calculation.</p>
+          <p>The switch lies between 0.658436 and 0.658437 THz². Interval checks cover the slider through monotonicity and two rational witnesses. The display samples the cut through reciprocal space. The 3D views above always show the original model.</p>
+          <a href="https://github.com/andreaenea0/offpath/blob/main/docs/aliasing.md">Derivation and reproduction</a>
         </details>
       </section>
       <section id="screen">
@@ -176,5 +207,7 @@
     </footer>
     <script src="atlas.js"></script>
     <script src="reader.js"></script>
+    <script src="section.js"></script>
+    <script src="experiment.js"></script>
   </body>
 </html>

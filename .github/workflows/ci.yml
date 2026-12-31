@@ -37,3 +37,8 @@ jobs:
           python research/replay.py --case 6340 --window 0.48 0.95
           python research/replay.py --case 2951 --window 0.48 0.54
           python research/replay.py --case 23018 --window 0.36 0.56
+      - name: Reproduce interpolation and force sensitivity tests
+        if: matrix.python == '3.12'
+        run: |
+          python research/identify.py
+          python research/pinned.py

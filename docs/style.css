@@ -364,3 +364,52 @@ select#kind {
       center / 5px 5px no-repeat,
     white;
 }
+#experiment {
+  padding-top: 32px;
+  border-top: 1px solid var(--rule);
+}
+.experiment {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr);
+  gap: 5%;
+  align-items: center;
+}
+#probe {
+  display: block;
+  width: 100%;
+  fill: var(--quiet);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+#experiment .key { margin: 15px 0; }
+.altered { border-color: #147668; margin-left: 15px; }
+.controls { font-variant-numeric: tabular-nums; }
+.controls label, .presets, .result div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px;
+}
+#strength { width: 100%; margin: 19px 0 3px; accent-color: #147668; }
+.presets button { font-size: 13px; padding: 2px 0; color: var(--quiet); }
+.presets button[aria-pressed=true], .presets button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: #147668;
+}
+.result div {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.result dd { margin: 0; }
+#smallest { color: #147668; font: bold 23px var(--serif); }
+@media (max-width: 800px) {
+  .experiment { grid-template-columns: 1fr; gap: 14px; }
+  #probe { font-size: 17px; }
+  .controls { font-size: 15px; }
+  .controls, .plot { min-width: 0; }
+}
+@media (max-width: 540px) {
+  header nav { gap: 10px; }
+  header nav a[href="#method"] { display: none; }
+}

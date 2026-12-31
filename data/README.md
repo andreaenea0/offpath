@@ -19,7 +19,7 @@ The second row uses a subset. Of the original six grid-only cases, mp-8762, mp-1
 
 * `sources.csv` gives the numeric Materials Project ID, formula, space group, NIMS record key and SHA-256 of the extracted `phonopy_params.yaml.xz` member. For record key `KEY` use `https://mdr.nims.go.jp/concern/datasets/KEY`.
 * `screen.csv` gives primitive atom count, NAC availability, total line evaluations, signed minima (THz) and a minimizing grid triple for the short-range model. The two final fields are signed minima with NAC enabled. Blank fields mean skipped or unavailable. Degenerate grid points may exchange order across platforms.
-* `examples/` contains six unmodified compressed YAML members. The original source records are [Si](https://mdr.nims.go.jp/concern/datasets/m039k924j), [Ga₂O₃](https://mdr.nims.go.jp/concern/datasets/4t64gv244), [CdGeO₃](https://mdr.nims.go.jp/concern/datasets/8336h5937), [LiAlSi₂O₆](https://mdr.nims.go.jp/concern/datasets/jd473248v), [SrTiO₃](https://mdr.nims.go.jp/concern/datasets/5712mb81d) and [BiSbO₄](https://mdr.nims.go.jp/concern/datasets/6m311v72g).
+* `examples/` contains seven unmodified compressed YAML members. The original source records are [Si](https://mdr.nims.go.jp/concern/datasets/m039k924j), [Ga₂O₃](https://mdr.nims.go.jp/concern/datasets/4t64gv244), [CdGeO₃](https://mdr.nims.go.jp/concern/datasets/8336h5937), [LiAlSi₂O₆](https://mdr.nims.go.jp/concern/datasets/jd473248v), [SrTiO₃](https://mdr.nims.go.jp/concern/datasets/5712mb81d), [CsAuSe₃](https://mdr.nims.go.jp/concern/datasets/73666b29z) and [BiSbO₄](https://mdr.nims.go.jp/concern/datasets/6m311v72g).
 * `proofs/` contains real Fourier coefficients `c` (THz²), integer translations `r` and JSON records with exact round-tripping endpoints, file digests, the chosen cell and replay results. The archived spectra agree with Phonopy at 64 reproducible random points per model to within $8\times10^{-12}$ THz² over every branch.
 * `docs/atlas.js` stores 41³ isosurfaces at −0.25 THz², displacements, coordinates and table rows. Surface geometry uses linear edge interpolation. It has no role in the interval proof.
 
@@ -40,6 +40,7 @@ The replay needs no internet or electronic structure software. To recalculate co
 python research/replay.py --rebuild
 python research/figures.py
 python research/atlas.py
+python research/ambiguity.py
 ```
 
 To repeat the 172-record collection, run the following from a clean directory at the repository root without ambient `BORN`, `FORCE_SETS` or `FORCE_CONSTANTS` files. The script downloads the NIMS ZIP archives, validates the extracted member digests and caches the compressed YAML files.
@@ -61,3 +62,14 @@ python research/replay.py --case 23018 --window 0.36 0.56
 ```
 
 To rebuild the interval plate, run the two commands at the top of [order.tex](../research/order.tex) from the research directory with XeLaTeX, DejaVu Sans and Poppler. Move the resulting PNG to `docs/figures/order.png`. The schematic lattice in panel a is a fractional-coordinate section. Its aspect ratio has no metric significance.
+
+## Interpolation and force sensitivity
+
+[identifiability.json](identifiability.json) records two distinct checks on the archived models. One builds a globally clear continuation using just the source matrices. The other changes the minimum index while protecting the symmetry lines. [pinned.json](pinned.json) covers the separate CsAuSe₃ case. It already had a path hit in the original screen. The follow-up question concerns the depth of the instability and uses a different, exploratory threshold. See [derivations and limitations](../docs/aliasing.md).
+
+```sh
+python research/identify.py
+python research/pinned.py
+```
+
+Add `--write` to replace the corresponding JSON. Use a clean working directory with no external Phonopy inputs. The pinned case refits the published force data on each run. Its short-range interval checks apply to those local binary64 fits. The continuous NAC-corrected paths have no such certificate. The alternative-model slider and opening plate share the same source in [ambiguity.py](../research/ambiguity.py), which writes `docs/section.js` and `docs/figures/ambiguity.png`. The schematic workflow is separate. Build it from [workflow.tex](../research/workflow.tex) as for the interval plate, using `-scale-to 2350`.

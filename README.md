@@ -1,60 +1,85 @@
 # OffPath
 
-**How small a supercell can reveal a phonon instability missed by an entire symmetry path?**
+**How much of an imaginary phonon is fixed by the calculation?**
 
-For one published LiAlSi₂O₆ force-constant model the answer is **seven primitive cells**. Every point on the nine prescribed line segments stays above −0.5 THz. Move to $\mathbf q=(1,1,-2)/7$ and the lowest signed frequency reaches **−0.953 THz**. The first six supercell indices can be ruled out.
+Two models of LiAlSi₂O₆ reproduce the same periodic force constants. Their dynamical matrices agree to better than 10⁻²⁶ THz² along all nine symmetry lines. Yet the smallest cell that reveals a mode below −0.5 THz contains **seven primitive cells in one model and eight in the other**.
 
-[Explore the 3D atlas](https://offpath.ableoasis34.chatgpt.site) · [Replay the proof](#replay-the-result) · [Read the mathematics](docs/method.md) · [Inspect the data](data/README.md)
+[Change the model in your browser](https://offpath.ableoasis34.chatgpt.site/#experiment) · [Run the audit](#audit-your-calculation) · [Verify the bounds](docs/aliasing.md) · [Browse 149 structures](https://offpath.ableoasis34.chatgpt.site/#screen)
 
-![LiAlSi₂O₆. The lowest branch clears the threshold along all nine segments. Order seven is the first supercell index below it. A section through reciprocal space shows two pockets either side of the path.](docs/figures/lithium.png)
+![LiAlSi₂O₆. The same data admit two reciprocal-space pockets. A small change at the edge excludes the order-seven point, leaving the order-eight point inside.](docs/figures/ambiguity.png)
 
-*PhononDB [mp-6340](https://mdr.nims.go.jp/concern/datasets/jd473248v).* **a** Equal horizontal space per segment. Faint curves show the next two branches. **b** Lowest frequency among wavevectors of each exact order. **c** A section in primitive reciprocal coordinates. Dashes mark selected path segments and the dot marks the 8³ grid witness. The order-seven mode lies in the same pocket.
+**a–b** The lowest branch in the $(h,h,\ell)$ section. The rust contour marks −0.5 THz. **c** The dashed cut passes through $q_n=(1,1,-2)/n$. At $q_7$ the frequency moves from −0.953 to −0.329 THz. At $q_8$ it remains below the threshold. [Source data](https://mdr.nims.go.jp/concern/datasets/jd473248v) · [Figure code](research/ambiguity.py)
 
-OffPath turns a self-contained Phonopy calculation into a wavevector, a displacement pattern and a pair of structures for follow-up calculations. You can independently check the threshold crossing, the entire continuous path and the smallest commensurate cell using interval arithmetic.
+The original supercell contains only four primitive cells. It fixes four reciprocal-space matrices. Neither marked point is among them. By allowing longer-range interactions we can change the answer while preserving the original periodized blocks, point symmetry and long-wavelength expansion through second order. The alternative is a controlled counterexample. A larger calculation would be needed to decide which description is closer to the material.
 
-> [!IMPORTANT]
-> The proofs apply to specific finite harmonic models. The source for LiAlSi₂O₆ lacks the inputs for a non-analytic correction (NAC). In another example, BiSbO₄, including that correction removes the sampled discrepancy. **A model witness alone cannot establish a phase transition.**
+## Audit your calculation
 
-## Run a calculation
+OffPath reads a self-contained VASP Phonopy YAML and returns a rational wavevector, a minimum-index supercell and opposite frozen displacements. It checks where interpolation enters and whether a shared force offset could change the result.
 
-Use Python 3.11 or newer. After installation, the examples and proofs run offline.
+![Workflow. Inspect opposite force pairs, find the source grid, prove a threshold crossing and export both signs of a frozen displacement.](docs/figures/workflow.png)
+
+[Schematic in TikZ](research/workflow.tex) · Python 3.11+ · Runs offline after installation
 
 ```sh
 git clone https://github.com/andreaenea0/offpath.git
 cd offpath
 python -m pip install -e ".[phonopy,proof]"
-offpath data/examples/6340.yaml.xz --short-range --threshold 0.5 --cell out/li
+offpath data/examples/6340.yaml.xz --short-range --threshold 0.5 \
+  --cell out/li --prove-grid --audit-forces
 ```
 
-The JSON separates three questions.
+Read `out/li/mode.json` alongside `POSCAR.reference`, `POSCAR.plus` and `POSCAR.minus`. The maximum atomic shift is 0.05 Å by default. Choose a fresh directory for each run.
 
-| Question | LiAlSi₂O₆ result | Meaning |
-| --- | ---: | --- |
-| What does the path sample see? | −0.3405 THz | 101 evaluations per segment |
-| How deep a mode can a 3D search find? | −1.0841 THz | A local witness, with no global optimality claim |
-| What is the smallest cell crossing the threshold? | −0.9531 THz | 7 primitive cells, 140 atoms |
+| In the JSON | What to check | LiAlSi₂O₆ |
+| --- | --- | --- |
+| `cell` | How many atoms would a follow-up need? | 140 atoms in 7 primitive cells |
+| `source.point.pinned` | Does this exact wavevector fold into the input supercell? | `false` |
+| `source.grid_status` | Do all compatible finite models have a hit? | `clear_extension` &nbsp; One model clears the threshold everywhere |
+| `forces` | What if the mean center of opposite force pairs were subtracted? | −0.953 → −0.923 THz |
 
-Open `out/li/POSCAR.reference`, `POSCAR.plus` and `POSCAR.minus`. The two distortions have opposite signs and a maximum shift of 0.05 Å. The accompanying `mode.json` records the chosen wavevector, integer cell matrix, input digest and frequency. Use a new directory for each run.
+Use `--prove-cell --prove-path` as well to verify the minimum index and every point along the continuous path. For a new calculation replace the example with your `phonopy_params.yaml` or `.yaml.xz`. The flag `--short-range` explicitly omits non-analytic corrections (NAC). Negative frequencies denote imaginary modes. A clear path at this threshold may contain smaller imaginary modes.
 
-For a new material, substitute a self-contained VASP `phonopy_params.yaml` or `.yaml.xz`. The `--short-range` flag explicitly excludes NAC. Check the original calculation with its electrostatic terms before interpreting any soft mode.
+## What if the wavevector *is* fixed?
+
+In [CsAuSe₃](https://mdr.nims.go.jp/concern/datasets/73666b29z), $(1,1,0)/3$ is one of twelve points fixed by the fitted source cell. Two force-constant solvers and three treatments of electrostatics all put this mode below −1.41 THz. None of their sampled symmetry paths reaches that depth.
+
+Then we went back to the forces. The six pairs of opposite displacements share a substantial even component. Subtracting their mean center before refitting leaves every paired force difference intact.
+
+| Lowest signed frequency at the same point | Original forces | After subtraction | Omit one pair from the estimate |
+| --- | ---: | ---: | ---: |
+| Traditional | −2.338 | +0.371 | −0.566 to +0.732 |
+| symfc | −1.570 | +0.749 | +0.731 to +0.750 |
+
+All values in THz with NAC off. The sign is sensitive to how we estimate the offset. **The next useful calculation is the force at zero displacement.** The subtraction is a diagnostic because the even component may include anharmonicity. The deeper threshold was chosen after inspection. At 0.5 THz the path already shows an instability.
+
+```sh
+offpath data/examples/567913.yaml.xz --short-range --threshold 1.5 \
+  --cell out/cs --prove-grid --audit-forces
+python research/pinned.py
+```
+
+[Force-pair analysis](docs/aliasing.md#when-a-pinned-mode-is-fragile) · [360-dimensional Hessian check and all refits](data/pinned.json)
 
 ## Replay the result
 
-The three archived cases can be checked with NumPy and python-flint alone. The input matrices, path endpoints and witness vectors are in [data/proofs](data/proofs).
-
 ```sh
 python research/replay.py --case 6340
+python research/identify.py --case 6340
 ```
 
-The verifier covers nine continuous segments in **805 interval boxes** including parent boxes. It checks a negative Rayleigh quotient at the rational witness and excludes **202 lower-order wavevectors** up to time reversal. These computations use the stored binary64 coefficients as exact inputs.
+The first command verifies the original model and excludes **202 lower-order wavevectors** up to time reversal. The second constructs the alternative and checks all **171 order-seven points** as well. Omit `--case 6340` to replay all three examples.
 
-| Model | Path sample | 8³ grid | Smallest index | NAC inputs |
-| --- | ---: | ---: | ---: | --- |
-| [LiAlSi₂O₆](data/proofs/6340.json) | −0.340 | −1.061 | 7 | Absent |
-| [CdGeO₃](data/proofs/2951.json) | −0.268 | −0.545 | 8 | Absent |
-| [BiSbO₄](data/proofs/23018.json) | ≈ 0 | −0.614 | 7 | Present |
+| Model | Input cells | Minimum index before → after | Perturbation bracket (THz²) |
+| --- | ---: | ---: | ---: |
+| [LiAlSi₂O₆](data/proofs/6340.json) | 4 | 7 → 8 | 0.658436 – 0.658437 |
+| [CdGeO₃](data/proofs/2951.json) | 4 | 8 → 9 | 0.047493 – 0.047494 |
+| [BiSbO₄](data/proofs/23018.json) | 12 | 7 → 8 | 0.064522 – 0.064523 |
 
-Values in THz with NAC off. Run `python research/replay.py` for all three cases. To verify a new input, add `--prove-path --prove-cell` to the calculation above. The proof can take substantially longer than the scan.
+The bracket measures the smallest uniform change in the dynamical matrix that can **increase** the index. The lower bound holds for arbitrary Hermitian perturbations. The upper bound comes from a finite, symmetry-preserving construction. The opening figure uses 0.8 THz² to make the separation visible. [Derivation](docs/aliasing.md) · [Proof records](data/identifiability.json)
+
+![The original LiAlSi₂O₆ model along the nine path segments, at increasing supercell indices and in a wider reciprocal-space section.](docs/figures/lithium.png)
+
+In the original model the entire path clears −0.5 THz. The dot on the right is the order-eight grid point. A full 3D search finds a deeper mode near −1.084 THz. Finding the deepest mode and finding the cheapest cell are different optimization problems.
 
 ## Does the choice of threshold decide the result?
 
@@ -91,7 +116,7 @@ The first command verifies an off-path witness and a clear path. The second encl
 
 ## What changes in a larger screen?
 
-In a [convenience sample of 149 structures](data/screen.csv), six cross the threshold on the 8³ grid alone, three on the path alone, 41 on both and 99 on neither. Four of the six grid-only cases have NAC data. **All four lose the discrepancy with NAC enabled.** The two remaining cases have unknown corrected behavior. The selection and threshold are exploratory.
+In a [convenience sample of 149 structures](data/screen.csv), six cross the threshold on the 8³ grid alone, three on the path alone, 41 on both and 99 on neither. Four of the six grid-only cases have NAC data. **All four lose the discrepancy with NAC enabled.** The two remaining cases have unknown corrected behavior. The selection and threshold are exploratory. [LiAlSi₂O₆ and CdGeO₃ lack NAC inputs](data/README.md). BiSbO₄ loses the sampled discrepancy with NAC. None of the model proofs establishes a phase transition.
 
 The [atlas](https://offpath.ableoasis34.chatgpt.site) lets you rotate both spaces, sweep the displacement, export a POSCAR and compare the screens. For local use, open [docs/index.html](docs/index.html) with the adjacent files intact.
 

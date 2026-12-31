@@ -14,7 +14,7 @@ phonopy = pytest.importorskip("phonopy")
 pytest.importorskip("seekpath")
 
 
-@pytest.mark.parametrize("i", [6340, 2951, 23018, 149, 886, 5229])
+@pytest.mark.parametrize("i", [6340, 2951, 23018, 149, 886, 5229, 567913])
 def test_conversion_against_phonopy(i):
     f = DATA / f"examples/{i}.yaml.xz"
     with (DATA / "sources.csv").open() as stream:
