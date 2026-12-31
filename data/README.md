@@ -73,3 +73,11 @@ python research/pinned.py
 ```
 
 Add `--write` to replace the corresponding JSON. Use a clean working directory with no external Phonopy inputs. The pinned case refits the published force data on each run. Its short-range interval checks apply to those local binary64 fits. The continuous NAC-corrected paths have no such certificate. The alternative-model slider and opening plate share the same source in [ambiguity.py](../research/ambiguity.py), which writes `docs/section.js` and `docs/figures/ambiguity.png`. The schematic workflow is separate. Build it from [workflow.tex](../research/workflow.tex) as for the interval plate, using `-scale-to 2350`.
+
+## Finite-range inverse problems
+
+[Reproduction guide](../docs/locality.md) · [Technical note](../docs/locality.pdf) · [Probe sets and holdouts](tomography.json) · [Rational perturbations](compact.json)
+
+The study reuses the unmodified mp-6340 and mp-2951 inputs and their short-range archives. The six-point and 27-point designs both use full matrices. The mesh null-vector example is synthetic. The cutoff controls refit the same six observations after omitting the last shell. The 128 held-out observations per model are Phonopy evaluations on the same input. No external force measurements were added.
+
+Use `python research/tomography.py --write` and `python research/compact.py --write` only to regenerate records. To regenerate the vector figure, install ReportLab 4.4.10 and run `python research/resolution.py`. Then run `pdftocairo -png -singlefile -scale-to 2280 docs/figures/sampling.pdf docs/figures/sampling`. Build the note with two XeLaTeX passes on `locality.tex` from the research directory and place the result in `docs/locality.pdf`.

@@ -1,0 +1,255 @@
+{
+  "probes": [
+    [
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      1,
+      3
+    ],
+    [
+      1,
+      0,
+      -1,
+      3
+    ],
+    [
+      1,
+      1,
+      -1,
+      3
+    ],
+    [
+      1,
+      -1,
+      0,
+      3
+    ],
+    [
+      1,
+      -1,
+      1,
+      4
+    ]
+  ],
+  "supercells": [
+    [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        0,
+        3
+      ]
+    ],
+    [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        3
+      ]
+    ],
+    [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        3
+      ]
+    ],
+    [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    [
+      [
+        1,
+        0,
+        3
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        4
+      ]
+    ]
+  ],
+  "gram_bounds": [
+    "0.38",
+    "13.6"
+  ],
+  "holdout_points": 128,
+  "results": [
+    {
+      "omitted_shell": {
+        "cutoff_angstrom": "7.086",
+        "max_training_error_thz2": 3.46348311516482,
+        "relative_holdout_frobenius": 0.0032734263612175063,
+        "original_q": [
+          0.14285714285714285,
+          0.14285714285714285,
+          -0.2857142857142857
+        ],
+        "refit_thz": -0.7024591922597117,
+        "full_thz": -0.9531191937262157
+      },
+      "mp_id": 6340,
+      "radius_angstrom": "7.087",
+      "mixed": {
+        "full_rank": true,
+        "deficient_pairs": [],
+        "ordered_blocks": 3192,
+        "largest_support": 11,
+        "bounds_proved": true
+      },
+      "uniform": {
+        "full_rank": true,
+        "deficient_pairs": [],
+        "ordered_blocks": 3192,
+        "largest_support": 11
+      },
+      "max_entry_error_thz2": {
+        "fit": 1.1601640008627929e-12,
+        "holdout": 1.537574670170612e-12
+      },
+      "full_rank_through_angstrom": "7.66295",
+      "singular_at_angstrom": "7.66296",
+      "first_failing_pair": [
+        6,
+        13
+      ]
+    },
+    {
+      "omitted_shell": {
+        "cutoff_angstrom": "8.192",
+        "max_training_error_thz2": 1.3829881267358815,
+        "relative_holdout_frobenius": 0.0028255743432418295,
+        "original_q": [
+          0.125,
+          0.125,
+          -0.25
+        ],
+        "refit_thz": -0.4028278667493851,
+        "full_thz": -0.5454295256076577
+      },
+      "mp_id": 2951,
+      "radius_angstrom": "8.193",
+      "mixed": {
+        "full_rank": true,
+        "deficient_pairs": [],
+        "ordered_blocks": 3512,
+        "largest_support": 11,
+        "bounds_proved": true
+      },
+      "uniform": {
+        "full_rank": false,
+        "deficient_pairs": [
+          [
+            4,
+            7,
+            1
+          ],
+          [
+            5,
+            6,
+            1
+          ],
+          [
+            6,
+            5,
+            1
+          ],
+          [
+            7,
+            4,
+            1
+          ]
+        ],
+        "ordered_blocks": 3512,
+        "largest_support": 11
+      },
+      "max_entry_error_thz2": {
+        "fit": 6.258368196874675e-13,
+        "holdout": 6.823416404048209e-13
+      },
+      "full_rank_through_angstrom": "8.24272",
+      "singular_at_angstrom": "8.24273",
+      "first_failing_pair": [
+        16,
+        18
+      ],
+      "synthetic_control": {
+        "uniform_signal": 1.4475537224895361e-15,
+        "mixed_signal": 1.4142135623730951,
+        "max_coefficient_error": 4.893713176219583e-16
+      }
+    }
+  ]
+}

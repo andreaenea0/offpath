@@ -1,0 +1,157 @@
+% Compile twice with XeLaTeX from research/. The diagram is from resolution.py.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,fontspec,xcolor,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\definecolor{ink}{HTML}{142840}
+\definecolor{accent}{HTML}{096858}
+\definecolor{rust}{HTML}{A4371F}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=ink,
+pdftitle={Finite-range identification of phonon dynamical matrices},pdfauthor={OffPath}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\bfseries\color{ink}OffPath\quad\textnormal{\sffamily Technical note 01}}
+\rhead{\small\sffamily\color{ink}Lattice dynamics\quad / \quad December 2026}
+\lfoot{\small\sffamily\color{ink}\href{https://github.com/andreaenea0/offpath}{github.com/andreaenea0/offpath}}
+\rfoot{\small\sffamily\color{ink}Research software\quad / \quad \thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.6pt}\linespread{1.105}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\newcommand{\titleline}[2]{{\sffamily\bfseries\color{rust}#1}\quad{\LARGE\color{ink}#2}\par\medskip}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}\ }
+\newcommand{\Li}{LiAlSi$_2$O$_6$}
+\newcommand{\Cd}{CdGeO$_3$}
+\newcommand{\Op}{\operatorname}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{#1}}}
+\newcommand{\git}[2]{\href{https://github.com/andreaenea0/offpath/blob/main/#1}{#2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\raggedbottom
+\begin{document}
+{\fontsize{26}{30}\selectfont\color{ink}Finite-range identification of phonon\\ dynamical matrices\par}
+\vspace{2mm}
+{\large\itshape Six reciprocal points, an invisible interaction and a sharp stability radius\par}
+\vspace{3mm}
+\key{Abstract.} What information would distinguish two short-range force models that give exactly the same conventional dispersion plot? We give two answers on the primitive geometries of \Li{} and \Cd{}. First, six full dynamical matrices identify the entire model in explicit finite-range classes. Five cannot suffice. In one geometry, even the complete uniform $3^3$ mesh fails. Second, if the full matrices along nine lines and on the source grid are known, the remaining ambiguity has a simple analytic form. We compute how large it must be to reduce the minimum supercell index for an imaginary mode.
+
+\medskip
+\includegraphics[width=\linewidth]{../docs/figures/sampling.pdf}
+{\small\key{Figure 1.} An oxygen pair in \Cd{}. \textbf{a} Two images separated by three primitive translations have phase contrast $2|\sin(3\pi\ell)|$. All uniform mesh points see zero contrast. The mixed design includes $\ell=1/4$. \textbf{b} Singular values of the real observation matrix for this pair, divided by $\sqrt{N_q}$. The final red value is exactly zero.\par}
+
+\medskip
+\key{Why the smaller set wins.} Use zero-based indices 4 and 7 in the primitive order of the archived input. Both $R=(0,0,-1)$ and $(0,0,2)$ lie about 8.1643\,\AA{} from the reference atom after including the basis offset. The uniform mesh sees identical columns. Add any real block to the first image, subtract it from the second and impose transpose reciprocity on the reverse pair. The resulting difference vanishes at all 27 points. One quarter-period observation separates the two images. Page 2 checks every pair.
+
+\key{Scope.} These are conditional inverse results for finite harmonic models, with complex matrix observations in a fixed gauge. A phonon frequency plot provides less information. The two structures and radii were selected after exploration. Numerical tests reuse published inputs mp-6340 and mp-2951 [1]. No new electronic-structure calculation, material instability or priority claim is implied.
+
+\newpage
+\titleline{01}{Six samples are necessary and sufficient}
+Let $A$ have primitive lattice vectors as rows and $s_i$ be fractional basis positions. Write the mass-weighted blocks in the cell-periodic gauge as
+\[
+ D_{ij}(q)=\sum_{R\in T_{ij}} C_{ij}(R)e^{2\pi i q\cdot R},\qquad
+ T_{ij}=\{R\in\Z^3:\|(R+s_j-s_i)A\|_2\le r\}.
+\]
+The real $3\times3$ coefficients obey $C_{ji}(-R)=C_{ij}(R)^\mathsf T$. Here we impose neither space-group reduction nor sum rules. The rank claim concerns \emph{all} interactions inside the ball, including blocks absent from the archived fit. Use the same six wavevectors in both input primitive bases,
+\[
+ \mathcal Q=\left\{0,\frac{(0,1,1)}3,\frac{(1,0,-1)}3,
+ \frac{(1,1,-1)}3,\frac{(1,-1,0)}3,\frac{(1,-1,1)}4\right\}.
+\]
+\key{Upper bound.} For each ordered pair, stack the real and imaginary rows of $V_{qR}=e^{2\pi i q\cdot R}$ into $B$. Each of nine real coefficient vectors is measured by $B$. Twice the Gram matrix has integer entries,
+\[
+ (2B^\mathsf T B)_{RT}=\sum_{q\in\mathcal Q}2\cos(2\pi q\cdot(R-T)).
+\]
+The replay checks strict positive leading principal minors of the two scaled differences in $0.38 I < B^\mathsf T B < 13.6 I$ using integers. Hence $\kappa_2(B)<6$ for every nonempty pair. The support enumeration uses exact binary64 lattice and site inputs and decimal radii. Each coordinate obeys $|R_j|<1+r\|(A^{-1})_{:j}\|_2$.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Structure & $r$ (\AA) & Ordered blocks & Deficient pairs, $3^3$ & First loss of rank (\AA)\\
+\midrule
+\Li & 7.087 & 3,192 & 0 & $(7.66295,7.66296]$\\
+\Cd & 8.193 & 3,512 & 4 & $(8.24272,8.24273]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\key{Lower bound.} Each self pair has the origin and five opposite translation pairs. Restrict changes to one fixed real symmetric tensor times an even scalar on this support. Six real amplitudes remain. A full matrix at one $q$ yields just one scalar on this subspace. Five observations therefore leave a kernel for \emph{any} choice of points. This lower bound does not count additional information supplied by physical constraints.
+
+\key{Noise amplification.} With correct support, a stacked Frobenius measurement error $\epsilon$ yields coefficient error at most $\epsilon/\sqrt{0.38}$. Cauchy--Schwarz over at most eleven images per pair then bounds the error at any new $q$ by $\sqrt{11/0.38}\,\epsilon$. The same bound controls absolute errors in squared frequencies by Hermitian eigenvalue perturbation.
+
+\key{Range stress test.} Rank is monotone under removal of columns. At the lower endpoints in the table all pairs remain identifiable. At the upper endpoints a distinct-site pair has twelve or more images. With $\Gamma$ and five other probes there are at most eleven real rows of information per component. Each interval concerns the fixed design and geometry.
+
+\newpage
+\titleline{02}{The ambiguity left by an entire path}
+Suppose instead that two models agree on the source grid $Sq\in\Z^3$, with rows of $S$ given by $(1,1,0),(-1,1,0),(0,0,2)$, and on the full ideal symmetry path. In the archived bases the nine nonempty segments lie on the following lines modulo integers,
+\[
+ t(1,-1,0)+b,\quad b\in\{0,(0,0,1/2)\},\qquad
+ t v,\quad v\in\{(1,1,0),(1,1,-1),(0,0,1),(1,0,-1),(1,0,0)\}.
+\]
+The line parameters and integer translates are in \texttt{compact.py}. Stored endpoints lie within $10^{-14}$ in each coordinate of their ideal versions. Exact equality below refers to the ideal lines.
+
+\key{Kernel calculation.} For each line $q=b+tv$, group translations by $v\cdot R$ and sum their coefficients with signs $e^{2\pi i b\cdot R}=\pm1$. A finite trigonometric polynomial vanishes on an interval exactly when each such sum vanishes. Append the alias sums for $R$ modulo $S^\mathsf T\Z^3$. Integer rank checks at the page 2 radii give nullity zero for all 380 distinct-site pairs and one for each of the 20 self pairs, per scalar entry in both structures.
+
+The null vector is odd. On translations $e_1,e_2,e_3,e_1+e_3,e_2+e_3$ its weights $w_R$ are $1,1,2,-1,-1$, with opposite weights at $-R$. Reciprocity therefore forces a skew tensor $[b_j]_\times$ at each site, where $[b]_\times v=b\times v$. In particular
+\[
+ \Delta D_{jj}=2i g(q)[b_j]_\times,\qquad
+ g=\sin x+\sin y+2\sin z-\sin(x+z)-\sin(y+z),
+\]
+with $(x,y,z)=2\pi q$. The full operator is Hermitian. Its zeroth through second real-space moments vanish. No new interaction distance is needed. Fixing equal weights for all tied images in advance would exclude this freedom.
+
+\key{One optimal additional point.} The kernel is invisible to every order-one and order-two wavevector. For $s=|\sin(z/2)|$ we have
+\[
+ |g|\le4s(1+\sqrt{1-s^2})\le3\sqrt3 .
+\]
+The first bound follows by pairing the sine differences, the second by maximizing over $0\le s\le1$. Equality holds at $q_*=(1,1,1)/3$. A single full matrix there thus resolves every remaining coefficient with maximum gain for this kernel. Two compatible continuations have their largest operator-norm disagreement at this same point. An order-three cell can realize $q_*$ [3]. This conclusion requires the independent line data assumed above. Replotting a source interpolation adds no observations.
+
+\key{A direct consistency test.} Fix any one compatible continuation $D_0$. Under the stated hypotheses a new matrix $D_*$ must satisfy
+\[
+ [b_j]_\times=\frac{(D_*-D_0(q_*))_{jj}}{6i\sqrt3},\qquad
+ (D_*-D_0(q_*))_{jk}=0\quad(j\ne k).
+\]
+The right-hand sides give an explicit falsification test. A nonzero distinct-site difference above numerical uncertainty rules out the joint assumptions. In particular, if the matrix differs from the interpolation in other channels, adjusting only the invisible interaction cannot explain it.
+
+\newpage
+\titleline{03}{How large a change moves the first crossing?}
+A hit means $\lambda_{\min}(D)<-0.25$ in THz$^2$. The index of a rational point is its least positive integer denominator. Let $\rho$ be the infimum of the largest relative Frobenius change to any original nonzero $3\times3$ block needed to \emph{decrease} the minimum hit index. Use the kernel on page 3 and require the changes to transform under the $C2/c$ site operations. We preserve any pre-existing symmetry residual of the archived fit.
+
+\begin{center}\small
+\begin{tabular}{@{}lcrrr@{}}
+\toprule
+Structure & Index & Lower bound & Upper bound & Points checked\\
+\midrule
+\Li & $7\to6$ & 0.05515829 & 0.05515830 & 202\\
+\Cd & $8\to7$ & 0.42851082 & 0.42851083 & 373\\
+\bottomrule
+\end{tabular}
+\end{center}
+\key{Admissible changes.} Inversion maps $b_j$ to $-b_j$. The glide swaps the first two primitive coordinates and adds $(0,0,1/2)$. Its Cartesian reflection is $F=\mathrm{diag}(1,-1,1)$, so it maps the axial vector to $-F b_j$. The input site permutations are identified to $10^{-7}$ in fractional coordinates. Since $\|[b]_\times\|_F=\sqrt2\|b\|_2$, a budget $r_b$ means
+\[
+ \|b_j\|_2\le r_b c_j,\qquad
+ c_j=\min_{w_R\ne0}\frac{\|C_{jj}(R)\|_F}{\sqrt2|w_R|}.
+\]
+\key{Uniform lower bound.} Put $C=\mathrm{diag}_j(c_j I_3)$. Ordinarily it suffices to prove $D+0.25 I-2|g|r_b C\succ0$. At the critical point $(1,1,-2)/n$, with $n$ the new index, we sharpen this majorant. For any unit real vector $a$ and $t\ge1$ put $H=tI-(t-1/t)aa^\mathsf T$. Then $H\succeq\pm i[b]_\times$ for every $\|b\|\le1$. Indeed, congruence by $H^{-1/2}$ gives a skew term of norm $\sqrt{b^\mathsf T H b/\det H}\le1$.
+
+The perturbation commutes with the phase-normalized glide involution $J$. For $P=(I+J)/2$ and $Q=I-P$, replace $C$ by $P\,\mathrm{diag}_j(c_j H_j)P+QCQ$. The sector split acts only on the perturbation. Cross terms vanish since $P\Delta DQ=0$, so one can majorize the two sectors separately without discarding the off-diagonal part of the unperturbed model. Numerical singular vectors propose $H_j$. Interval arithmetic encloses the projectors, normalizations and all matrix tests. Page 5 gives the implementation details.
+
+\key{Upper bound.} Integer vectors divided by $10^{12}$ in \texttt{compact.json} obey the budget and site constraints. An interval Rayleigh test gives a hit at the critical point. The simpler lower-bound test at the upper budget excludes every smaller order. Counts identify $q$ with $-q$.
+
+\newpage
+\titleline{04}{Validation and limits}
+\key{Reconstruction.} We sampled the short-range Phonopy models [1,2] at the six points, converted to the periodic gauge and solved independent real least-squares problems. At 128 held-out points per model, maximum absolute matrix-entry errors were $1.54\times10^{-12}$ and $6.83\times10^{-13}$ THz$^2$ for \Li{} and \Cd{}, respectively. This tests the inversion against Phonopy on the same inputs. It cannot test the actual range of forces in the materials.
+
+\key{A failing control.} For \Cd{}, reduce the assumed radius from 8.193 to 8.192\,\AA{}, removing a shell at 8.19268\,\AA{}. Refitting the same data gives a relative Frobenius error of $0.283\%$ over the held-out stack. At $(1,1,-2)/8$ the lowest signed frequency moves from $-0.545$ to $-0.403$ THz. The threshold verdict changes. The maximum training residual is already 1.383 THz$^2$. This unconstrained refit need not satisfy acoustic or rotational sum rules. A small global error is insufficient evidence about a soft branch.
+
+\key{Certificate details.} For a glide taking site $j$ to $k$ plus integer shift $L_j$, $J_{kj}=e^{-2\pi i(q\cdot L_j-q_3/2)}F$ at $q_1=q_2$. The phases cancel on applying $J$ twice. A trial complex mode $u_j$ gives a direction from $\Re u_j\times\Im u_j$. Successive Rayleigh searches propose a perturbation. The leading left singular vector and singular value ratio of $(\Re u_j,\Im u_j)$ propose $a_j,t_j$. Convergence of this search is unnecessary for the proof. The verifier uses 110-bit balls on exact binary64 coefficients and proves positivity by strict diagonal dominance after an approximate inverse Cholesky congruence.
+
+\key{Context.} Image partitioning [4], small commensurate supercells [3] and nonuniform reciprocal sampling [5] are established methods. Here the objectives are injectivity on a specified support and a worst-case margin over symmetry-compatible changes. No speedup, priority, universal six-point rule or continuous long-range electrostatic certificate is claimed. The next physical check requires independently computed matrices with the same gauge, geometry and electrostatic convention, including points outside the design.
+
+\medskip
+{\small\key{Reproduction.} Run \git{research/tomography.py}{\texttt{python research/tomography.py}}, \git{research/replay.py}{\texttt{python research/replay.py}} and \git{research/compact.py}{\texttt{python research/compact.py}} after installing the \texttt{phonopy} and \texttt{proof} extras. See the \git{data/README.md}{data manifest} for hashes, credits and numerical conventions.\par}
+\medskip
+{\footnotesize
+[1] A. Togo, MDR Phonon Calculation Database, NIMS, CC BY 4.0. \doi{10.48505/nims.4197}.\par
+[2] A. Togo et al., J. Phys. Condens. Matter \textbf{35}, 353001 (2023). \doi{10.1088/1361-648X/acd831}.\par
+[3] J. H. Lloyd-Williams and B. Monserrat, Phys. Rev. B \textbf{92}, 184301 (2015). \doi{10.1103/PhysRevB.92.184301}.\par
+[4] C.-C. Lee et al., J. Phys. Condens. Matter \textbf{33}, 055902 (2021). \doi{10.1088/1361-648X/abc358}.\par
+[5] S. Chen et al., Phys. Rev. B \textbf{106}, 155102 (2022). \doi{10.1103/PhysRevB.106.155102}.\par}
+\end{document}

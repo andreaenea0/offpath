@@ -1,10 +1,26 @@
 # OffPath
 
-**How much of an imaginary phonon is fixed by the calculation?**
+**Can six dynamical matrices distinguish interactions that a 27-point mesh cannot?**
 
-Two models of LiAlSi₂O₆ reproduce the same periodic force constants. Their dynamical matrices agree to better than 10⁻²⁶ THz² along all nine symmetry lines. Yet the smallest cell that reveals a mode below −0.5 THz contains **seven primitive cells in one model and eight in the other**.
+In a finite-range model on the CdGeO₃ lattice, **yes**. Two oxygen images produce identical phases at every point of the uniform 3 × 3 × 3 mesh. A set of six wavevectors separates them and determines every allowed force-constant block. Five wavevectors cannot do that in the same model class.
 
-[Change the model in your browser](https://offpath.ableoasis34.chatgpt.site/#experiment) · [Run the audit](#audit-your-calculation) · [Verify the bounds](docs/aliasing.md) · [Browse 149 structures](https://offpath.ableoasis34.chatgpt.site/#screen)
+[Technical note · PDF](docs/locality.pdf) · [Reproduce the result](docs/locality.md) · [Audit a Phonopy file](#audit-your-calculation) · [Explore 149 structures](https://offpath.ableoasis34.chatgpt.site/#screen)
+
+![CdGeO₃. An invisible difference between two oxygen images and the singular values of the observation map. The uniform grid has a zero singular value. The six-point design has none.](docs/figures/sampling.png)
+
+**a** The translations differ by three primitive steps. All 27 sampled phases agree for this pair of images. One point with $\ell=1/4$ separates them. **b** Ten possible images contribute to this oxygen pair. The smallest singular value reveals whether all ten contributions can be distinguished. [Figure code](research/resolution.py)
+
+The count refers to **full complex dynamical matrices** in a fixed basis. It assumes a hard interaction cutoff of 8.193 Å on the input geometry and allows all real pair tensors with transpose reciprocity. Frequencies alone provide less information. The same six points work for LiAlSi₂O₆ at 7.087 Å. These calculations reuse published force data. No timing advantage or physical cutoff is inferred.
+
+**Where the result breaks.** Drop the outermost shell of the CdGeO₃ model. The relative matrix error at 128 held-out points is only 0.283%, yet the lowest signed frequency at $(1,1,-2)/8$ moves from −0.545 to −0.403 THz. A threshold of −0.5 THz now gives the opposite verdict there.
+
+## What can a symmetry path miss?
+
+Even with a fixed cutoff, agreeing on the full matrices along nine ideal symmetry segments and on the source grid leaves an ambiguity in both models. It is confined to skew couplings between *the same basis site in different cells*. One additional matrix at $(1,1,1)/3$ resolves this entire ambiguity with maximum signal. This assumes independent path data.
+
+[How large a change matters?](docs/locality.md#how-large-a-change-matters) · [Replay the certificates](research/compact.py) · [Change a longer-range model in your browser](https://offpath.ableoasis34.chatgpt.site/#experiment)
+
+The next figure asks a different question. Allow longer-range interactions while keeping the fitted periodic blocks fixed. In LiAlSi₂O₆ the smallest cell crossing −0.5 THz changes from **seven primitive cells to eight**. The two dynamical matrices differ by less than 10⁻²⁶ THz² along the nine stored line segments.
 
 ![LiAlSi₂O₆. The same data admit two reciprocal-space pockets. A small change at the edge excludes the order-seven point, leaving the order-eight point inside.](docs/figures/ambiguity.png)
 
