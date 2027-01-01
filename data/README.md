@@ -2,6 +2,14 @@
 
 [Carbon DFPT calculations and ordered isotopes](carbon/README.md) · [Phonix path screen](../docs/replication.md#where-the-instability-search-came-up-empty)
 
+## Isotope measurements and spin models
+
+[odmr.csv](carbon/odmr.csv), [window.csv](carbon/window.csv) and [profile.csv](carbon/profile.csv) store derived statistics of [Parker et al., preprint Figs. 2(b) and 3](https://arxiv.org/pdf/1708.00561v1). The [extraction procedure](../docs/window.md#reproduce) checks the source PDF fingerprint. Frequencies and effective widths are in MHz. Areas, Fourier magnitudes and negative-mass fractions are dimensionless. [Profile bins](../docs/profile.md#beyond-independent-substitution) are ordered from the centre out. The same acquisitions and baseline variants recur in all three tables.
+
+[unden.csv](carbon/unden.csv) transcribes sample A of [Unden et al., Table 1](https://doi.org/10.1038/s41534-018-0089-8), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The four reported groups have been relabelled by first-shell ¹³C count. See [analysis and uncertainties](../docs/unden.md).
+
+The [domain theorem](../docs/domains.md) and [probe geometry](../docs/probe-radius.md) use the ideal lattice. No external spectra enter their calculations. With the development dependencies installed, regenerate the plates using `python research/domain_figure.py` and `python research/radius_figure.py`.
+
 ## Phonopy frequency screen
 
 Atsushi Togo's [MDR phonon calculation database](https://doi.org/10.48505/nims.4197) contains VASP and Phonopy calculations. The source files and derived scientific data here are provided under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The software is MIT-licensed. There is no endorsement by the original authors.

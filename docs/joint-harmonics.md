@@ -4,6 +4,8 @@
 
 **How much would the response per centre have to vary to explain two Fourier coefficients without changing the isotope probabilities?** For the nominal 50% trace in Parker et al., [preprint Fig. 2(b)](https://arxiv.org/pdf/1708.00561v1#page=6), the threshold ratio of largest to smallest response lies between **1.665 and 1.70** in the model below. This is a conditional sensitivity result from two statistics, not an estimate of detector gain.
 
+**Follow-up.** The [finite-window test](window.md) rejects the same response cap on a further statistic from each scan. The construction below remains a fit to two coefficients.
+
 This analysis was developed **after** the [primary comparison](odmr-protocol.md). Both complex coefficients were saved before this analysis. We use the four baseline choices for each acquisition as separate reductions of the same trace. We temporarily treat each reduction as a complete normalized spectrum. The finite window is an important limitation.
 
 ## What changes when the tensor varies?

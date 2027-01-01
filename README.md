@@ -1,33 +1,67 @@
 # OffPath
 
-**What can a finite measurement tell us about a crystal?** OffPath studies isotope order, phonon topology and lattice stability. Each calculation starts with a measurement and asks which different crystals could have produced it.
+**How much of a crystal can a measurement recover?** OffPath constructs different atomic arrangements that give exactly the same data, then asks what extra measurement separates them. The examples span isotope order, phonon topology and lattice stability.
 
-[Local order](docs/nv-parity.md) · [Measured spectra](docs/odmr.md) · [Thermal motion](docs/displacement.md) · [Fourier limits](docs/recoil-local.md) · [Weyl phonons](docs/isotopes.md) · [Silicon stability](docs/stability.md) · [Phonopy tools](#audit-your-calculation) · [References](docs/references.md)
+[Isotope order](docs/domains.md) · [Local probes](docs/probe-radius.md) · [Measured spectra](docs/window.md) · [Thermal motion](docs/displacement.md) · [Weyl phonons](docs/isotopes.md) · [Silicon stability](docs/stability.md) · [Phonopy tools](#audit-your-calculation) · [References](docs/references.md)
 
-## Can a defect reveal the order it destroys?
+## One NMR curve, every defect fraction
 
-Imagine a diamond in which every carbon has two ¹²C and two ¹³C neighbours. To place a nitrogen–vacancy probe, replace one carbon by nitrogen and remove its neighbour. One vertex of the very tetrahedron we want to measure has disappeared. **Can the remaining atoms tell us whether the original rule held?**
+Imagine a diamond made of equal parts ¹²C and ¹³C. In the perfectly ordered reference, every atom has two neighbours of each isotope. Now rotate the magnetic field and measure the second moment of the ¹³C NMR line at **every angle**, without noise. How many tetrahedra could be breaking the rule?
 
-![Projection along the NV axis, three equal values of a two-shell spin response and the upper limits of an intensity model compared with two published acquisitions.](docs/figures/shells.png)
+**Any fraction strictly between zero and one.** For the cubic average of every perfect reference, we construct a disordered crystal with exactly the same angular second moment and a prescribed fraction of violations. The equality survives the boundaries between domains. Each construction uses one stationary random crystal with independence beyond a finite distance.
 
-**a · Count the neighbours.** Count ¹³C on the inner triangle ($K$) and outer hexagon ($L$). For one fixed directed probe orientation on a periodic, half-filled sublattice, the two-and-two rule holds everywhere **if and only if $L=2K$ at every placement**. A single exchange between sublattices leaves a signature at nine of 512 placements per polarity. Ideal joint counts need 169 independent centres for a 95% chance of seeing a distinguishing event, compared with 1,533 using the inner shell alone.
+![Two isotope tetrahedra and the shared angular second moment. The red interval shows where identical three-site probabilities leave a wide range of possible defect fractions.](docs/figures/domains.png)
 
-**b · Let the lines overlap.** In an ideal two-shell spectrum, three Fourier samples suffice to test the same equality. The three times give the same response for a compliant environment. Strict convexity prevents opposite defects from cancelling. Including spin mixing breaks this test. We give replacement filters and quantify the required calibration.
+**a** Filled sites are ¹³C. The central atom can be either isotope. **b** The shared curve is the cubic average of the ordered X pattern, shown along one rotation. **c** Remove one uniformly chosen vertex. Every point in the green band at an interior defect fraction is attainable with the curve in **b**. On the red segment **all eight labelled triples are equally likely**, yet **42.94% to 93.02%** of tetrahedra can violate the rule. At 62.5%, even the sixteen four-neighbour assignments are equiprobable.
 
-**c · Try published data.** The points are Fourier magnitudes derived from Parker et al., [preprint Figs. 2(b) and 3](https://arxiv.org/pdf/1708.00561v1#page=6), at different microwave amplitudes. The shading bounds a random-occupancy model at four central hyperfine tensors, allowing arbitrary losses from centres with three spinful neighbours. At nominal 50% enrichment both traces exceed the bound. This warns against treating optical contrast as an unbiased count. The spectra do not establish isotope order.
+These are results for the thermodynamic limit of an ideal high-field dipolar model. They concern a second moment. Full line shapes and individual anisotropic domains may differ. The constructions establish possibilities for isotope fields. Whether growth produces them is open.
 
-**Could the isotopes still be random?** Yes. At 50%, changing the response per centre lets a random model reproduce two complex Fourier coefficients of each acquisition. For the first trace, the required ratio of largest to smallest response lies between **1.665 and 1.70** with tensor 1, equal spin populations and a common broadening kernel. This is a conditional bound on two statistics. [Construction and 324 tensor scenarios](docs/joint-harmonics.md)
+[Proof including interfaces](docs/domains.md) · [Simultaneous local and bulk data](docs/domain-pairs.md) · [Seven-direction test](docs/dipolar.md) · [Limits on clustering](docs/pair-nmr.md) · [Related work](docs/moment-literature.md) · [Figure source](research/domain_figure.py)
 
-[Local proof and sampling limits](docs/nv-parity.md) · [Unresolved spectra](docs/shell-spectrum.md) · [Frozen test](https://github.com/andreaenea0/offpath/blob/a973f00174791e068da06d49a20a633310286248/docs/odmr-protocol.md) · [Results and controls](docs/odmr.md) · [Figure source](research/shell_figure.py)
+## Which four atoms should a probe read?
+
+A nitrogen–vacancy centre replaces one carbon and removes another. Suppose a probe reports the joint isotope distribution on the **33 closest surviving carbon sites**. Even this information, combined with the entire angular NMR second moment, can leave the violation fraction uncertain by over 18 percentage points.
+
+![The 33 closest remaining sites contain no complete tetrahedron. One additional site at squared radius 19 closes a four-site set spanning three shells.](docs/figures/probe-radius.png)
+
+**Four well-chosen sites suffice.** Under stationary, unbiased sampling with equivalent sublattices, the numerical violation fraction is identifiable for every isotope law exactly when at least one patch includes all four neighbours of an actual lattice site. The first such set reaches $\sqrt{19}\,a/4$, about **3.89 Å** from the vacancy. Reading its four-site count jointly would suffice. This geometric threshold is independent of instrumental resolution.
+
+A different construction shows what can hide even from **every three-site distribution anywhere in the crystal**. They can all match independent half occupation while the defect fraction ranges over $(1/4,1)$ for finitely dependent fields. A fourth-order statistic from a twelve-site count distinguishes members of this family.
+
+[Optimal radius and coordinates](docs/probe-radius.md) · [Sharp three-site result and sampler](docs/tetra-parity.md) · [Projection source](research/radius_figure.py)
 
 ```sh
 git clone https://github.com/andreaenea0/offpath.git
 cd offpath
 python -m pip install -e .
-python research/nv_parity.py
-python research/shell_spectrum.py
-python research/odmr.py
-python research/joint_harmonics.py
+python research/probe_radius.py
+python research/tetra_parity.py
+python research/dipolar.py
+python research/pair_nmr.py
+python research/dipolar_mimic.py
+python research/domains.py
+python research/domain_pairs.py
+```
+
+## What do published spectra actually support?
+
+**Testing perfect order is easier than estimating how often it fails.** On a periodic, half-filled sublattice, the [three inner and six outer counts](docs/nv-parity.md) for a fixed directed probe obey $L=2K$ at every placement exactly when the rule holds. Can optical contrast supply the needed probabilities?
+
+A random model with unequal response per centre [matches two Fourier coefficients](docs/joint-harmonics.md) of each published 50% scan. We froze a further check on those same figures before extracting additional statistics. The model fails at both microwave settings.
+
+![A central-band test of the digitized ODMR curves and its sensitivity to the assumed baseline.](docs/figures/window.png)
+
+The 50% scans in [Parker et al., preprint Figs. 2(b) and 3](https://arxiv.org/pdf/1708.00561v1#page=6) put **50.13–50.28%** and **43.74–44.65%** of their displayed areas in the central band. The model ceiling is **39.96%** with response ratio at most 1.70, equal initial weights and four central tensor assignments. It allows arbitrary shared broadening and clips every shifted spectrum to the measured window. The 25% control stays below its ceiling.
+
+The comparison tests a response model. For the second trace, restoring a constant as small as **1.82% of peak height** can bring the statistic to 40%. These plots alone cannot establish isotope order. A [separate single-centre study](docs/unden.md) motivates a direct test of the outer-neighbour counts.
+
+[Frozen protocol](https://github.com/andreaenea0/offpath/blob/f2897c977f58eb77f72843e207b9298e6e5dfbe9/docs/window-protocol.md) · [Results and controls](docs/window.md) · [Further profile tests](docs/profile.md) · [Microwave saturation](docs/saturation.md) · [Unresolved spectra](docs/shell-spectrum.md) · [Original comparison](docs/odmr.md)
+
+```sh
+python research/line_window.py
+python research/profile_bounds.py
+python research/saturation.py
+python research/unden.py
 ```
 
 ## Same three measurements. Opposite isotope order.

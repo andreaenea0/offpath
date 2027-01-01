@@ -2,7 +2,7 @@
 
 [OffPath](../README.md) · [BibTeX with full author lists](../references.bib) · [Data and attribution](../data/README.md)
 
-The sections follow the calculations that use each source. Entries link to the publisher or repository. Preprints are marked explicitly. The short labels correspond to the BibTeX keys. Metadata checked against Crossref and DataCite on 31 December 2026.
+The sections follow the calculations that use each source. Entries link to the publisher or repository. Preprints are marked explicitly. The short labels correspond to the BibTeX keys. Metadata checked against Crossref and DataCite through 1 January 2027.
 
 ## Coherent scattering, recoil and isotope contrast
 
@@ -62,6 +62,48 @@ The sections follow the calculations that use each source. Entries link to the p
 - <a id="Mindarava2020"></a>`Mindarava2020` · Mindarava et al. (2020). [Synthesis and coherent properties of ¹³C-enriched sub-micron diamond particles with nitrogen vacancy color centers](https://doi.org/10.1016/j.carbon.2020.04.071). Carbon **165**, 395–403. Section 2.4 (isotope enrichment from hyperfine satellites).
 - <a id="Aslam2013"></a>`Aslam2013` · Aslam et al. (2013). [Photo-induced ionization dynamics of the nitrogen vacancy defect in diamond investigated by single-shot charge state detection](https://doi.org/10.1088/1367-2630/15/1/013064). New Journal of Physics **15**, 013064. Light-induced charge conversion.
 - <a id="Wang2013"></a>`Wang2013` · Wang et al. (2013). [Sensitive magnetic control of ensemble nuclear spin hyperpolarization in diamond](https://doi.org/10.1038/ncomms2930). Nature Communications **4**, 1940. First-shell nuclear polarization near the ground-state level anticrossing.
+- <a id="Jensen2013"></a>`Jensen2013` · Jensen et al. (2013). [Light narrowing of magnetic resonances in ensembles of nitrogen-vacancy centers in diamond](https://doi.org/10.1103/PhysRevB.87.014115). Physical Review B **87**, 014115. Appendix A, Eqs. (A2)–(A4) give the contrast and linewidth used in the [saturation test](saturation.md).
+- <a id="Simanovskaia2013"></a>`Simanovskaia2013` · Simanovskaia et al. (2013). [Sidebands in optically detected magnetic resonance signals of nitrogen vacancy centers in diamond](https://doi.org/10.1103/PhysRevB.87.224106). Physical Review B **87**, 224106. Table I compares microwave saturation at the central resonance and the ¹³C satellites at zero field.
+- <a id="Unden2018"></a>`Unden2018` · Unden et al. (2018). [Coherent control of solid state nuclear spin nano-ensembles](https://doi.org/10.1038/s41534-018-0089-8). npj Quantum Information **4**, 39. Table 1 and Fig. 2 give the first-shell frequencies for the [conditional prediction](unden.md). Figure 3 reports linewidths.
+
+## Finite exchangeability, concentration and moment bounds
+
+- <a id="Diaconis1980"></a>`Diaconis1980` · Diaconis and Freedman (1980). [Finite Exchangeable Sequences](https://doi.org/10.1214/aop/1176994663). The Annals of Probability **8**, 745–764. Sampling without replacement and finite exchangeability.
+- <a id="Wood1999"></a>`Wood1999` · Wood (1999). [Binomial mixtures: geometric estimation of the mixing distribution](https://doi.org/10.1214/aos/1017939148). The Annals of Statistics **27**, 1706–1721. Geometry and nonuniqueness of binomial mixing distributions.
+- <a id="Lasserre2011"></a>`Lasserre2011` · Lasserre (2011). [Bounding the support of a measure from its marginal moments](https://doi.org/10.1090/S0002-9939-2011-10865-7). Proceedings of the American Mathematical Society **139**, 3375–3382. Support bounds from moments of the local concentration in the [two-shell model](unden.md#a-shared-local-concentration).
+- <a id="Hoeffding1963"></a>`Hoeffding1963` · Hoeffding (1963). [Probability Inequalities for Sums of Bounded Random Variables](https://doi.org/10.1080/01621459.1963.10500830). Journal of the American Statistical Association **58**, 13–30. Theorem 1 gives the relative-entropy tail bound used for the [classification frequencies](unden.md#sampling-and-rounding).
+- <a id="Rogozin1961"></a>`Rogozin1961` · Rogozin (1961). [An Estimate for Concentration Functions](https://doi.org/10.1137/1106009). Theory of Probability & Its Applications **6**, 94–97. Concentration of sums of independent variables in a sliding interval.
+- <a id="Winkler1988"></a>`Winkler1988` · Winkler (1988). [Extreme Points of Moment Sets](https://doi.org/10.1287/moor.13.4.581). Mathematics of Operations Research **13**, 581–587. Extreme probability laws under finitely many integral constraints.
+
+## Dipolar broadening and lattice order
+
+- <a id="VanVleck1948"></a>`VanVleck1948` · Van Vleck (1948). [The Dipolar Broadening of Magnetic Resonance Lines in Crystals](https://doi.org/10.1103/PhysRev.74.1168). Physical Review **74**, 1168–1183. Trace formula for the [dipolar second moment](dipolar.md#what-the-second-moment-counts).
+- <a id="Balla2020"></a>`Balla2020` · Balla et al. (2020). [Degenerate manifolds, helimagnets, and multi-Q chiral phases in the classical Heisenberg antiferromagnet on the face-centered-cubic lattice](https://doi.org/10.1103/PhysRevResearch.2.043278). Physical Review Research **2**, 043278. Lines of degenerate ordering wavevectors on the face-centred cubic lattice.
+- <a id="Verhulst2003"></a>`Verhulst2003` · Verhulst et al. (2003). [Double and single peaks in nuclear magnetic resonance spectra of natural and ²⁹Si-enriched single-crystal silicon](https://doi.org/10.1103/PhysRevB.68.054105). Physical Review B **68**, 054105. Table I gives a silicon benchmark for the second moment.
+- <a id="Lefmann1994"></a>`Lefmann1994` · Lefmann et al. (1994). [NMR spectra of pure ¹³C diamond](https://doi.org/10.1103/PhysRevB.50.15623). Physical Review B **50**, 15623–15627. Orientation dependence of the spectrum in isotopically enriched diamond.
+- <a id="Luttinger1946"></a>`Luttinger1946` · Luttinger and Tisza (1946). [Theory of Dipole Interaction in Crystals](https://doi.org/10.1103/PhysRev.70.954). Physical Review **70**, 954–964. Spectral relaxation of a quadratic interaction. The [pair bound](pair-nmr.md#a-fourier-lower-bound-for-all-textures) uses a different kernel.
+- <a id="Sharma2019"></a>`Sharma2019` · Sharma et al. (2019). [Enhancement of nuclear spin coherence times by driving dynamic nuclear polarization at defect centers in solids](https://doi.org/10.1103/PhysRevB.99.205423). Physical Review B **99**, 205423. [Eq. (19)](https://link.aps.org/accepted/10.1103/PhysRevB.99.205423#page=7) assumes random occupation in diamond.
+- <a id="Ajoy2019"></a>`Ajoy2019` · Ajoy et al. (2019). [Hyperpolarized relaxometry based nuclear T₁ noise spectroscopy in diamond](https://doi.org/10.1038/s41467-019-13042-3). Nature Communications **10**, 5160. [Fig. 5 and the enrichment discussion](https://www.nature.com/articles/s41467-019-13042-3.pdf#page=9) use an average of local dipolar scales in a relaxation model.
+- <a id="Ren2023"></a>`Ren2023` · Ren et al. (2023). [Demonstration of NV-detected ¹³C NMR at 4.2 T](https://doi.org/10.1103/PhysRevB.108.045421). Physical Review B **108**, 045421. [Eqs. (4)–(7)](https://link.aps.org/accepted/10.1103/PhysRevB.108.045421#page=6) distinguish like-spin and unlike-spin contributions.
+
+## Random media and finite dependence
+
+- <a id="Jiao2010"></a>`Jiao2010` · Jiao et al. (2010). [Geometrical ambiguity of pair statistics. II. Heterogeneous media](https://doi.org/10.1103/PhysRevE.82.011106). Physical Review E **82**, 011106. Two-phase media with the same two-point statistics. See the [distinction from moment matching](moment-literature.md).
+- <a id="Broder1997"></a>`Broder1997` · Broder (1997). [On the resemblance and containment of documents](https://doi.org/10.1109/SEQUEN.1997.666900). In *Compression and Complexity of SEQUENCES 1997*, pp. 21–29. [Theorem 1](https://www.cs.princeton.edu/courses/archive/spring13/cos598C/broder97resemblance.pdf#page=5) gives the shared minimum probability for a random ordering.
+- <a id="Bordenave2006"></a>`Bordenave2006` · Bordenave et al. (2006). [The dead leaves model: a general tessellation modeling occlusion](https://doi.org/10.1239/aap/1143936138). Advances in Applied Probability **38**, 31–46. [Section 4.1 of the author manuscript](https://perso.telecom-paristech.fr/gousseau/rev.pdf#page=14) recalls Matheron’s probability of coverage by one visible object.
+- <a id="Gousseau2007"></a>`Gousseau2007` · Gousseau and Roueff (2007). [Modeling Occlusion and Scaling in Natural Images](https://doi.org/10.1137/060659041). Multiscale Modeling & Simulation **6**, 105–134. [Eq. (3.3) in the author manuscript](https://perso.telecom-paristech.fr/gousseau/gr06.pdf) gives the two-point distribution of a textured tessellation.
+- <a id="Holroyd2016"></a>`Holroyd2016` · Holroyd and Liggett (2016). [Finitely dependent coloring](https://doi.org/10.1017/fmp.2016.7). Forum of Mathematics, Pi **4**, e9. The distinction between block factors and finite dependence.
+- <a id="Pivato2001"></a>`Pivato2001` · Pivato (2001). [Building a Stationary Stochastic Process From a Finite-Dimensional Marginal](https://doi.org/10.4153/CJM-2001-016-3). Canadian Journal of Mathematics **53**, 382–413. Theorem 16 gives mixing extensions of interior finite marginal laws.
+- <a id="Galicza2026"></a>`Galicza2026` · Galicza and Pete (2026). [Sparse reconstruction in spin systems II: Ising and other factor of IID measures](https://doi.org/10.1007/s00440-025-01395-4). Probability Theory and Related Fields **195**, 1359–1454. Discussion of weak approximation by factors of independent labels on amenable groups.
+
+## Tetrahedral parity and higher correlations
+
+- <a id="Baake2010"></a>`Baake2010` · Baake and Ward (2010). [Planar Dynamical Systems with Pure Lebesgue Diffraction Spectrum](https://doi.org/10.1007/s10955-010-9984-x). Journal of Statistical Physics **140**, 90–102. [Theorem 4 of the preprint](https://arxiv.org/pdf/1003.1536#page=7) compares the Ledrappier and Bernoulli shifts through diffraction and higher correlations.
+- <a id="Deng2009"></a>`Deng2009` · Deng and Moody (2009). [How Model Sets Can Be Determined by Their Two-point and Three-point Correlations](https://doi.org/10.1007/s10955-009-9742-0). Journal of Statistical Physics **135**, 621–637. Examples of aperiodic model sets with identical two- and three-point correlations.
+- <a id="Einsiedler2005"></a>`Einsiedler2005` · Einsiedler and Ward (2005). [Entropy geometry and disjointness for zero-dimensional algebraic actions](https://doi.org/10.1515/crll.2005.2005.584.195). Journal für die reine und angewandte Mathematik (Crelles Journal) **584**, 195–214. [Example 6.3 in the author manuscript](https://people.math.ethz.ch/~einsiedl/disj.pdf#page=16) gives the four-dot constraint in three dimensions.
+- <a id="Johnston2017"></a>`Johnston2017` · Johnston et al. (2017). [Plaquette Ising models, degeneracy and scaling](https://doi.org/10.1140/epjst/e2016-60329-4). The European Physical Journal Special Topics **226**, 749–764. [Plane flips in the cubic plaquette model](https://www.physik.uni-leipzig.de/~janke/Paper/epjst226_749_2017.pdf#page=3).
+- <a id="Devakul2019"></a>`Devakul2019` · Devakul et al. (2019). [Fractal Symmetric Phases of Matter](https://doi.org/10.21468/SciPostPhys.6.1.007). SciPost Physics **6**, 007. [Eq. (60)](https://scipost.org/10.21468/SciPostPhys.6.1.007/pdf#page=21) gives the Sierpinski tetrahedron Hamiltonian.
+- <a id="MyersonJain2022"></a>`MyersonJain2022` · Myerson-Jain et al. (2022). [Construction of Fractal Order and Phase Transition with Rydberg Atoms](https://doi.org/10.1103/PhysRevLett.128.017601). Physical Review Letters **128**, 017601. [Eqs. (17)–(20) of the preprint](https://arxiv.org/pdf/2108.07765v2#page=9) give the diamond geometry and four-point correlations at dyadic separations.
 
 ## Angular momentum, disorder and spectral moments
 
@@ -141,6 +183,7 @@ The sections follow the calculations that use each source. Entries link to the p
 
 ## Primary records and software
 
+- Ron Peled, [K-wise Independent Percolation](https://www.math.tau.ac.il/~peledron/k_wise_percolation.html). The row and column example illustrates independence of every three sites in a random sign field.
 - [NIST isotopic compositions of carbon](https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=6) supplies the central masses. No mass uncertainty is propagated.
 - [Phonix v2026.03.28, pinned dataset](https://huggingface.co/datasets/phonix-db/phonix-full/tree/a2a9dfc422a088003b05a9dfd45396d0b233a872) supplies the archived harmonic blocks. The newer release changes some identifiers and non-analytic corrections. See the [replication records](replication.md) for the frozen selection.
 - [Carbon inputs, pseudopotential hashes and versions](../data/carbon/README.md) and [Phonopy data records](../data/sources.csv) identify individual numerical inputs. See also the [CP2K documentation on grid cutoffs](https://manual.cp2k.org/cp2k-2025_1-branch/methods/dft/cutoff.html).

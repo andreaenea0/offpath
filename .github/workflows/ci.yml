@@ -79,6 +79,22 @@ jobs:
           python research/shell_spectrum.py
           python research/odmr.py
           python research/joint_harmonics.py
+          python research/line_window.py
+          python research/unden.py
+          python research/tetra_parity.py
+          python research/probe_radius.py
+      - name: Verify the infinite-lattice bounds and isotope domain constructions
+        run: |
+          python research/dipolar.py
+          python research/pair_nmr.py
+          python research/dipolar_mimic.py
+          python research/domains.py
+          python research/domain_pairs.py
+      - name: Recompute optical profile and saturation sensitivity over the tensor grid
+        if: matrix.python == '3.12'
+        run: |
+          python research/saturation.py
+          python research/profile_bounds.py
       - run: python research/replay.py
         if: matrix.python == '3.12'
       - name: Verify threshold intervals

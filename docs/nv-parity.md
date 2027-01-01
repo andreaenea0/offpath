@@ -6,6 +6,10 @@ A nitrogen–vacancy centre replaces one carbon by nitrogen and removes a second
 
 The distinction between counting sites and measuring a spectrum matters. The six outer sites supply extra information if resolved. If they act as unresolved broadening, the same six can reverse the sign of a first-shell spectral statistic. We give both calculations below. These are predictions for counterfactual, dilute probes of a fixed texture. No observed crystal is assumed to obey this rule.
 
+The [geometric threshold](probe-radius.md) addresses a different question. A perfect-rule test can succeed even when estimating the violation fraction for arbitrary fields requires more sites. See also the [nine-site counterexamples](tetra-parity.md).
+
+![Local shell geometry, unresolved spectral test and initial optical comparison](figures/shells.png)
+
 ## The geometry
 
 Use the [diamond convention](isotope-order.md) with A at the origin and B at $a(1,1,1)/4$. Register the cubic axes and let $d=V-N$ point **from nitrogen to vacancy**. A positive product $d_xd_yd_z$ places N on A, a negative product on B. An undirected axis loses this information. [Michl et al.](https://doi.org/10.1063/1.4868128) measured a preferential polarity in (111) growth, distinct from alignment along the axis.
