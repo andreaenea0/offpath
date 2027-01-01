@@ -83,6 +83,9 @@ jobs:
           python research/unden.py
           python research/tetra_parity.py
           python research/probe_radius.py
+          python research/shell_access.py
+          python research/strong_shells.py
+          python research/nv_feasibility.py
       - name: Verify the infinite-lattice bounds and isotope domain constructions
         run: |
           python research/dipolar.py
@@ -90,6 +93,14 @@ jobs:
           python research/dipolar_mimic.py
           python research/domains.py
           python research/domain_pairs.py
+          python research/higher_moments.py
+          python research/nmr_feasibility.py
+      - name: Certify the [100] layer extrema and replay the interface test
+        run: |
+          python research/layer_nmr.py
+          python research/layer_optima.py
+          python research/layer_control.py
+          python research/interface_nmr.py
       - name: Recompute optical profile and saturation sensitivity over the tensor grid
         if: matrix.python == '3.12'
         run: |

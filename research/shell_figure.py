@@ -133,7 +133,7 @@ def main():
     )
     fig = plt.figure(figsize=(12.2, 3.8))
     heading(fig, 0.019, "a", "Two carbon shells")
-    heading(fig, 0.313, "b", "Three matched times")
+    heading(fig, 0.313, "b", "Synthetic spectrum")
     heading(fig, 0.669, "c", "Published ¹³C spectra")
     projection(fig.add_axes([0.013, 0.177, 0.263, 0.69]))
     arguments(fig.add_axes([0.351, 0.255, 0.255, 0.57]))
@@ -172,7 +172,12 @@ def main():
         )
         fig.text(x + 0.011, 0.078, label, va="center", fontsize=10.4, color=color)
     fig.text(
-        0.479, 0.069, r"$A=131.14$ MHz,  $B=14$ MHz", ha="center", color=GRAY, fontsize=10.5
+        0.479,
+        0.069,
+        r"Assumed outer splitting  $B=14$ MHz",
+        ha="center",
+        color=GRAY,
+        fontsize=10.5,
     )
     fig.savefig(OUT, dpi=200, facecolor="white")
     plt.close(fig)

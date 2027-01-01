@@ -6,6 +6,8 @@ A local probe can report a distribution of frequencies even when it cannot ident
 
 Here $K=0,\ldots,3$ and $L=0,\ldots,6$ are heavy-carbon counts around the same vacancy, in the [three-site and six-site orbits](nv-parity.md#the-geometry). Their joint distribution is arbitrary. No independence of isotope labels is needed. A claim about every site requires positive sampling weight at every site. A quantitative claim about the fraction of sites requires uniform sampling and equal detected area per centre, or independently corrected weights. With nonzero error, sufficiently rare violations may be undetectable.
 
+**Scope of the 14 MHz calculation.** This is a synthetic example. For the six sites counted by $L$, the [revised assignment](nv-parity.md#the-geometry) indicates a much smaller coupling. Applying the same filter to that scale fails even on a perfect parent. The strong groups around 13 MHz have [different geometry](strong-shells.md).
+
 ## Matching three arguments
 
 Use the centred, area-normalized real Fourier transform $S(t)$ of the transition measure, with frequency in MHz and time in microseconds. A calibrated, nonzero common transfer factor can first be divided out of the *complex* transform. This increases the required precision if the factor is small.
@@ -66,7 +68,7 @@ Separation uses $pm-2d$, rounded down. The sum of absolute weights is below 1.00
 
 **Carrier control.** The filter assumes exact centring at the calculated carrier. For tensor 3, $B=14$ MHz and $\sigma=5$ MHz, a common shift of just +50 kHz relative to this reference takes the 28-sample score of a clean half-filled parent to $1.88\times10^{-6}$, outside its allowed range. This affects real samples even though the [harmonic magnitudes](joint-harmonics.md) are insensitive to a common shift.
 
-**Outer coupling control.** With tensor 1, $\sigma=5$ MHz and $B=13.7$ MHz, the 28-sample filter scores a perfect half-filled parent at $9.71\times10^{-6}$, above its nominal null budget. The 13.7 MHz scale appears in [earlier multi-shell modelling](references.md#Jarmola2016). Uncontrolled outer couplings, populations or optical response can invalidate this test. [Existing ensemble data](odmr.md) already fail a simpler intensity check. We do not apply these filters to infer order from those spectra.
+**Outer coupling control.** With tensor 1, $\sigma=5$ MHz and $B=13.7$ MHz, the 28-sample filter scores a perfect half-filled parent at $9.71\times10^{-6}$, above its nominal null budget. The 13.7 MHz scale appears in [earlier multi-shell modelling](references.md#Jarmola2016). Using 4.2 MHz as a scalar proxy for the E/F scale raises the perfect-parent score to **0.02345**, above the minimum score of **0.00925** among flagged environments. The filter can reverse the ordering. This stress test changes only one parameter. It does not model the full [hyperfine tensors](nv-feasibility.md), optical response or unknown spin populations. [Existing ensemble data](odmr.md) already fail a simpler intensity check. We do not apply these filters to infer order from those spectra.
 
 ## Reproduce
 

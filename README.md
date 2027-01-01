@@ -2,7 +2,35 @@
 
 **How much of a crystal can a measurement recover?** OffPath constructs different atomic arrangements that give exactly the same data, then asks what extra measurement separates them. The examples span isotope order, phonon topology and lattice stability.
 
-[Isotope order](docs/domains.md) · [Local probes](docs/probe-radius.md) · [Measured spectra](docs/window.md) · [Thermal motion](docs/displacement.md) · [Weyl phonons](docs/isotopes.md) · [Silicon stability](docs/stability.md) · [Phonopy tools](#audit-your-calculation) · [References](docs/references.md)
+[NMR of isotope layers](docs/layer-nmr.md) · [Limits of inference](docs/domains.md) · [Local probes](docs/probe-radius.md) · [Measured spectra](docs/window.md) · [Thermal motion](docs/displacement.md) · [Weyl phonons](docs/isotopes.md) · [Silicon stability](docs/stability.md) · [Phonopy tools](#audit-your-calculation) · [References](docs/references.md)
+
+## Can NMR see a shift of one atomic plane?
+
+Grow a diamond crystal in alternating ¹²C-rich and ¹³C-rich layers along [100]. Move the isotope pattern by one atomic plane, about **0.089 nm**. The chemical composition and the layer thicknesses are unchanged. What can a bulk measurement see?
+
+**Four field directions predict a sign reversal.** The nearest bonds between successive planes alternate between two projected diagonals. Compare the ¹³C line variances along the four body diagonals. In the ideal dipolar model this signed contrast vanishes for equal, odd-width layers. For every even width it changes sign under the shift.
+
+![Bonds in successive planes, the predicted opposite signals for even layer widths and their cancellation in a mixed specimen.](docs/figures/registry.png)
+
+**a** A₀ and A₂ are carbon planes on opposite sides of B₁. **b** The first high-¹³C plane can lie on A or B. For twelve planes per layer the periodic prediction is **±0.688 kHz²**. **c** In the nominal film on a natural diamond substrate it falls to **±0.146 kHz²**. Equal populations of opposite registries cancel the signal. These are predictions for an existing growth geometry. The [original experiment](docs/references.md#Weng2021) measured acoustic propagation.
+
+| What can be inferred? | Result in the model |
+| --- | --- |
+| [Which interfaces dominate?](docs/interface-nmr.md) | Six directions estimate the difference between adjacent heavy-pair densities with absolute model error below 0.0000195. Instrument error is separate. |
+| [Is there modulation beyond two planes?](docs/layer-control.md) | A nine-direction combination has a strict sign and cancels any rigidly rotated cubic background. |
+| [Which binary stack maximizes axial contrast?](docs/layer-optima.md) | At equal duty, blocks of two planes maximize it and blocks of five minimize it over **all stationary sequences**. Partial mixing can strengthen the negative signal by over 32%. |
+
+[Model and finite films](docs/layer-nmr.md) · [Calibration on published data](docs/nmr-feasibility.md) · [Prior work and challenges](docs/priority.md) · [Figure source](research/layer_figure.py)
+
+```sh
+git clone https://github.com/andreaenea0/offpath.git
+cd offpath
+python -m pip install -e .
+python research/layer_nmr.py
+python research/layer_optima.py
+python research/layer_control.py
+python research/interface_nmr.py
+```
 
 ## One NMR curve, every defect fraction
 
@@ -16,6 +44,8 @@ Imagine a diamond made of equal parts ¹²C and ¹³C. In the perfectly ordered 
 
 These are results for the thermodynamic limit of an ideal high-field dipolar model. They concern a second moment. Full line shapes and individual anisotropic domains may differ. The constructions establish possibilities for isotope fields. Whether growth produces them is open.
 
+**What if the entire line is measured?** Invert the active spins on one sublattice while leaving the host in place. Every dipolar bond tensor is unchanged. At 25% ¹³C two periodic crystals then have identical spectra at every angle with violation rates **5/8 and 1**. At 50% the [sharp gap in a class of phase mixtures](docs/higher-moments.md) is **3/11**. This leaves the homogeneous half-filled problem open.
+
 [Proof including interfaces](docs/domains.md) · [Simultaneous local and bulk data](docs/domain-pairs.md) · [Seven-direction test](docs/dipolar.md) · [Limits on clustering](docs/pair-nmr.md) · [Related work](docs/moment-literature.md) · [Figure source](research/domain_figure.py)
 
 ## Which four atoms should a probe read?
@@ -28,13 +58,17 @@ A nitrogen–vacancy centre replaces one carbon and removes another. Suppose a p
 
 A different construction shows what can hide even from **every three-site distribution anywhere in the crystal**. They can all match independent half occupation while the defect fraction ranges over $(1/4,1)$ for finitely dependent fields. A fourth-order statistic from a twelve-site count distinguishes members of this family.
 
+Grouping by symmetry changes the answer. Even the [joint counts of twelve groups covering 45 sites](docs/shell-access.md) plus one identified atom can leave the rate undetermined. A specific two-site count restores it. A [tensor-level test](docs/nv-feasibility.md) identifies a different four-site target in 672 dilute environments. Its sparse neighbourhood assumption fails overwhelmingly at half enrichment.
+
 [Optimal radius and coordinates](docs/probe-radius.md) · [Sharp three-site result and sampler](docs/tetra-parity.md) · [Projection source](research/radius_figure.py)
 
 ```sh
-git clone https://github.com/andreaenea0/offpath.git
-cd offpath
-python -m pip install -e .
 python research/probe_radius.py
+python research/shell_access.py
+python research/strong_shells.py
+python research/nv_feasibility.py
+python research/higher_moments.py
+python research/nmr_feasibility.py
 python research/tetra_parity.py
 python research/dipolar.py
 python research/pair_nmr.py
@@ -45,7 +79,7 @@ python research/domain_pairs.py
 
 ## What do published spectra actually support?
 
-**Testing perfect order is easier than estimating how often it fails.** On a periodic, half-filled sublattice, the [three inner and six outer counts](docs/nv-parity.md) for a fixed directed probe obey $L=2K$ at every placement exactly when the rule holds. Can optical contrast supply the needed probabilities?
+**Testing perfect order is easier than estimating how often it fails.** On a periodic, half-filled sublattice, the [three inner and six outer counts](docs/nv-parity.md) for a fixed directed probe obey $L=2K$ at every placement exactly when the rule holds. The [strong groups near 13 MHz](docs/strong-shells.md) occupy different sites from this six-site orbit. Merging their counts for one directed orientation can hide **two-thirds violations**. One more parity bit closes the ambiguity. The earlier illustration at 14 MHz is [a synthetic test with a corrected assignment](docs/nv-parity.md#the-geometry). Can optical contrast supply the needed probabilities?
 
 A random model with unequal response per centre [matches two Fourier coefficients](docs/joint-harmonics.md) of each published 50% scan. We froze a further check on those same figures before extracting additional statistics. The model fails at both microwave settings.
 

@@ -2,7 +2,7 @@
 
 [OffPath](../README.md) · [BibTeX with full author lists](../references.bib) · [Data and attribution](../data/README.md)
 
-The sections follow the calculations that use each source. Entries link to the publisher or repository. Preprints are marked explicitly. The short labels correspond to the BibTeX keys. Metadata checked against Crossref and DataCite through 1 January 2027.
+The sections follow the calculations that use each source. Entries link to the publisher or repository. Preprints are marked explicitly. The short labels correspond to the BibTeX keys. Metadata checked against Crossref, DataCite and primary records through 1 January 2027.
 
 ## Coherent scattering, recoil and isotope contrast
 
@@ -14,7 +14,7 @@ The sections follow the calculations that use each source. Entries link to the p
 - <a id="Gan2013"></a>`Gan2013` · Gan et al. (2013). [Crystallographic refinement of collective excitations using standing wave inelastic X-ray scattering](https://doi.org/10.1016/j.chemphys.2012.06.018). Chemical Physics **414**, 160–167.
 - <a id="Kohn2012"></a>`Kohn2012` · Kohn and Kazimirov (2012). [High-resolution study of (002, 113, 11−1) four-beam diffraction in Si](https://doi.org/10.1107/S0108767312012305). Acta Crystallographica Section A Foundations of Crystallography **68**, 331–336.
 - <a id="Bindzus2014"></a>`Bindzus2014` · Bindzus et al. (2014). [Experimental determination of core electron deformation in diamond](https://doi.org/10.1107/S2053273313026600). Acta Crystallographica Section A Foundations and Advances **70**, 39–48.
-- <a id="Baron2016"></a>`Baron2016` · Baron (2016). [High-Resolution Inelastic X-Ray Scattering II: Scattering Theory, Harmonic Phonons, and Calculations](https://doi.org/10.1007/978-3-319-14394-1_52). In *Synchrotron Light Sources and Free-Electron Lasers*, pp. 1721–1757. [Revised review, §2.6, equation (9)](https://arxiv.org/abs/1504.01098).
+- <a id="Baron2016"></a>`Baron2016` · Baron (2016). [High-Resolution Inelastic X-Ray Scattering II: Scattering Theory, Harmonic Phonons, and Calculations](https://doi.org/10.1007/978-3-319-14394-1_52). In *Synchrotron Light Sources and Free-Electron Lasers*, pp. 1721–1757. [Revised review, `2.6, equation (9)](https://arxiv.org/abs/1504.01098).
 - <a id="Zegenhagen2019"></a>`Zegenhagen2019` · Zegenhagen (2019). [X-ray standing waves technique: Fourier imaging active sites](https://doi.org/10.7567/1347-4065/ab4dec). Japanese Journal of Applied Physics **58**, 110502.
 - <a id="Senga2022"></a>`Senga2022` · Senga et al. (2022). [Imaging of isotope diffusion using atomic-scale vibrational spectroscopy](https://doi.org/10.1038/s41586-022-04405-w). Nature **603**, 68–72.
 
@@ -49,6 +49,10 @@ The sections follow the calculations that use each source. Entries link to the p
 - <a id="Grimm2008"></a>`Grimm2008` · Grimm and Baake (2008). [Homometric point sets and inverse problems](https://doi.org/10.1524/zkri.2008.1043). Zeitschrift für Kristallographie **223**, 777–781. The [two-shell test](nv-parity.md) uses equality of autocorrelations.
 - <a id="Degen2004"></a>`Degen2004` · Degen et al. (2004). [NMR investigation of atomic ordering in AlₓGa₁₋ₓAs thin films](https://doi.org/10.1103/PhysRevB.69.193303). Physical Review B **69**, 193303. Local order from arsenic coordination.
 - <a id="Knijn2016"></a>`Knijn2016` · Knijn et al. (2016). [A multi-nuclear magnetic resonance and density functional theory investigation of epitaxially grown InGaP₂](https://doi.org/10.1039/C5CP04593B). Physical Chemistry Chemical Physics **18**, 21296–21304. Five phosphorus coordination environments.
+- <a id="Sanchez1984"></a>`Sanchez1984` · Sanchez et al. (1984). [Generalized cluster description of multicomponent systems](https://doi.org/10.1016/0378-4371(84)90096-7). Physica A: Statistical Mechanics and its Applications **128**, 334–350. Cluster basis for configuration probabilities.
+- <a id="Dubiel2018"></a>`Dubiel2018` · Dubiel et al. (2018). [Effect of 0.25 and 2.0 MeV He-Ion Irradiation on Short-Range Ordering in Model (EFDA) Fe-Cr Alloys](https://doi.org/10.1007/s11661-018-4656-6). Metallurgical and Materials Transactions A **49**, 3729–3737. Separate and combined neighbour counts.
+- <a id="Liu2026"></a>`Liu2026` · Liu et al. (2026). [Short-Range Order and LiₓTM₄₋ₓ Probability Maps for Disordered Rocksalt Cathodes](https://doi.org/10.1002/smll.202514811). Small **22**, e14811. Tetrahedral populations in disordered rocksalt.
+- <a id="Feinsilver2018"></a>`Feinsilver2018` · Feinsilver and Schott (2020). [Krawtchouk transforms and convolutions](https://doi.org/10.1142/S1664360719500097). Bulletin of Mathematical Sciences **10**, 1950009. [Original online edition (2018)](https://doi.org/10.1007/s13373-018-0132-2). Symmetric sums in the [shell reconstruction](shell-access.md).
 
 ## Nitrogen–vacancy spectroscopy in diamond
 
@@ -65,6 +69,17 @@ The sections follow the calculations that use each source. Entries link to the p
 - <a id="Jensen2013"></a>`Jensen2013` · Jensen et al. (2013). [Light narrowing of magnetic resonances in ensembles of nitrogen-vacancy centers in diamond](https://doi.org/10.1103/PhysRevB.87.014115). Physical Review B **87**, 014115. Appendix A, Eqs. (A2)–(A4) give the contrast and linewidth used in the [saturation test](saturation.md).
 - <a id="Simanovskaia2013"></a>`Simanovskaia2013` · Simanovskaia et al. (2013). [Sidebands in optically detected magnetic resonance signals of nitrogen vacancy centers in diamond](https://doi.org/10.1103/PhysRevB.87.224106). Physical Review B **87**, 224106. Table I compares microwave saturation at the central resonance and the ¹³C satellites at zero field.
 - <a id="Unden2018"></a>`Unden2018` · Unden et al. (2018). [Coherent control of solid state nuclear spin nano-ensembles](https://doi.org/10.1038/s41534-018-0089-8). npj Quantum Information **4**, 39. Table 1 and Fig. 2 give the first-shell frequencies for the [conditional prediction](unden.md). Figure 3 reports linewidths.
+
+## Hyperfine assignments and local spin mapping
+
+- <a id="Smeltzer2011"></a>`Smeltzer2011` · Smeltzer et al. (2011). [¹³C hyperfine interactions in the nitrogen-vacancy centre in diamond](https://doi.org/10.1088/1367-2630/13/2/025021). New Journal of Physics **13**, 025021. Table 1 and Fig. 4 give the low-field splittings and candidate sites used for the [shell assignments](nv-feasibility.md).
+- <a id="Dreau2012"></a>`Dreau2012` · Dréau et al. (2012). [High-resolution spectroscopy of single NV defects coupled with nearby ¹³C nuclear spins in diamond](https://doi.org/10.1103/PhysRevB.85.134107). Physical Review B **85**, 134107. Table I (hyperfine families).
+- <a id="Takacs2024"></a>`Takacs2024` · Takács and Ivády (2024). [Accurate hyperfine tensors for solid state quantum applications: case of the NV center in diamond](https://doi.org/10.1038/s42005-024-01668-9). Communications Physics **7**, 178. [NV-2 tensor data](https://ivadygroup.elte.hu/hyperfine/nv/index.html), revision of 30 December 2023.
+- <a id="Newman2024"></a>`Newman2024` · Newman et al. (2024). [Tensor gradiometry with a diamond magnetometer](https://doi.org/10.1103/PhysRevApplied.21.014003). Physical Review Applied **21**, 014003. Appendix A gives the ¹⁴N spacing used in the [false-sign check](strong-shells.md#what-would-the-measurement-require).
+- <a id="Qiu2021"></a>`Qiu2021` · Qiu et al. (2021). [Nuclear spin assisted magnetic field angle sensing](https://doi.org/10.1038/s41534-021-00374-6). npj Quantum Information **7**, 39. ¹⁵N hyperfine parameters.
+- <a id="Zopes2018"></a>`Zopes2018` · Zopes et al. (2018). [Three-dimensional localization spectroscopy of individual nuclear spins with sub-Angstrom resolution](https://doi.org/10.1038/s41467-018-07121-0). Nature Communications **9**, 4678. Nuclear position measurements with a transverse field.
+- <a id="Abobeih2019"></a>`Abobeih2019` · Abobeih et al. (2019). [Atomic-scale imaging of a 27-nuclear-spin cluster using a quantum sensor](https://doi.org/10.1038/s41586-019-1834-7). Nature **576**, 411–415. [Selection of weakly coupled sites](https://arxiv.org/pdf/1905.02095#page=6).
+- <a id="VanDeStolpe2024"></a>`VanDeStolpe2024` · van de Stolpe et al. (2024). [Mapping a 50-spin-qubit network through correlated sensing](https://doi.org/10.1038/s41467-024-46075-4). Nature Communications **15**, 2006. [Selection criteria in the preprint](https://arxiv.org/pdf/2307.06939#page=7).
 
 ## Finite exchangeability, concentration and moment bounds
 
@@ -86,6 +101,31 @@ The sections follow the calculations that use each source. Entries link to the p
 - <a id="Ajoy2019"></a>`Ajoy2019` · Ajoy et al. (2019). [Hyperpolarized relaxometry based nuclear T₁ noise spectroscopy in diamond](https://doi.org/10.1038/s41467-019-13042-3). Nature Communications **10**, 5160. [Fig. 5 and the enrichment discussion](https://www.nature.com/articles/s41467-019-13042-3.pdf#page=9) use an average of local dipolar scales in a relaxation model.
 - <a id="Ren2023"></a>`Ren2023` · Ren et al. (2023). [Demonstration of NV-detected ¹³C NMR at 4.2 T](https://doi.org/10.1103/PhysRevB.108.045421). Physical Review B **108**, 045421. [Eqs. (4)–(7)](https://link.aps.org/accepted/10.1103/PhysRevB.108.045421#page=6) distinguish like-spin and unlike-spin contributions.
 
+## Diamond NMR and angular averaging
+
+- <a id="Pruski1994"></a>`Pruski1994` · Pruski et al. (1994). [Structure of thin diamond films: A ¹H and ¹³C nuclear-magnetic-resonance study](https://doi.org/10.1103/PhysRevB.49.10635). Physical Review B **49**, 10635–10642.
+- <a id="Jensen1995"></a>`Jensen1995` · Jensen (1995). [Dipolar broadening of I = 1/2 NMR spectra of solids](https://doi.org/10.1103/PhysRevB.52.9611). Physical Review B **52**, 9611–9619. [Table III of the preprint](https://arxiv.org/pdf/cond-mat/9501039#page=20) gives the measured and calculated diamond widths for the [scale check](nmr-feasibility.md).
+- <a id="Schaumburg1995"></a>`Schaumburg1995` · Schaumburg et al. (1995). [NMR Studies of Orientation-Dependent Nuclear Spin-Spin Relaxation and Lineshapes in ¹³C-Enriched Diamonds](https://doi.org/10.1006/jmra.1995.1029). Journal of Magnetic Resonance, Series A **112**, 176–181.
+- <a id="Nizovtsev2024"></a>`Nizovtsev2024` · Nizovtsev et al. (2024). [Indirect interaction of ¹³C nuclear spins in diamond with NV centers: simulation of the full J-coupling tensors](https://doi.org/10.3389/frqst.2024.1332264). Frontiers in Quantum Science and Technology **3**, 1332264.
+- <a id="Heo2001"></a>`Heo2001` · Heo and Xu (2001). [Constructing fully symmetric cubature formulae for the sphere](https://doi.org/10.1090/S0025-5718-00-01198-4). Mathematics of Computation **70**, 269–279.
+- <a id="BurkardtLebedev005"></a>`BurkardtLebedev005` · Burkardt (2010). [SPHERE_LEBEDEV_RULE: Quadrature Rules for the Sphere, precision 5](https://people.math.sc.edu/Burkardt/datasets/sphere_lebedev_rule/lebedev_005.txt). University of South Carolina, numerical quadrature data. [Dataset index](https://people.math.sc.edu/Burkardt/datasets/sphere_lebedev_rule/sphere_lebedev_rule.html), revised 9 September 2010. The 14 nodes give seven unoriented axes.
+
+## Higher dipolar moments and the spectral limit
+
+- <a id="KnakJensen1973"></a>`KnakJensen1973` · Knak Jensen and Kjaersgaard Hansen (1973). [Sixth and Eighth Moments of the Magnetic-Resonance Lines of a Dipolar-Coupled Rigid Lattice](https://doi.org/10.1103/PhysRevB.7.2910). Physical Review B **7**, 2910–2917. Higher moments in a rigid lattice.
+- <a id="Drabold1988"></a>`Drabold1988` · Drabold and Fedders (1988). [Dipolar broadening in magnetically diluted lattices](https://doi.org/10.1103/PhysRevB.37.3440). Physical Review B **37**, 3440–3447. Configuration averages through sixth order.
+- <a id="Berger2012"></a>`Berger2012` · Berger et al. (2012). [Is Enantiomer Assignment Possible by NMR Spectroscopy Using Residual Dipolar Couplings from Chiral Nonracemic Alignment Media?—A Critical Assessment](https://doi.org/10.1002/anie.201107626). Angewandte Chemie International Edition **51**, 8388–8391. Inversion ambiguity in residual dipolar couplings.
+- <a id="Lin2017"></a>`Lin2017` · Lin (2017). [Recent developments on the moment problem](https://doi.org/10.1186/s40488-017-0059-2). Journal of Statistical Distributions and Applications **4**, 5. Carleman’s criterion and the Fréchet–Shohat theorem in the [bulk limit](higher-moments.md).
+- <a id="ChenLucas2021"></a>`ChenLucas2021` · Chen and Lucas (2021). [Optimal Frobenius light cone in spin chains with power-law interactions](https://doi.org/10.1103/PhysRevA.104.062420). Physical Review A **104**, 062420. Operator growth in the Frobenius norm for one-dimensional systems.
+
+## Layered crystals and stationary stacking sequences
+
+- <a id="Giuliani2006"></a>`Giuliani2006` · Giuliani et al. (2006). [Ising models with long-range antiferromagnetic and short-range ferromagnetic interactions](https://doi.org/10.1103/PhysRevB.74.064420). Physical Review B **74**, 064420. Periodic states under competing interactions.
+- <a id="Bochi2016"></a>`Bochi2016` · Bochi and Zhang (2016). [Ergodic Optimization of Prevalent Super-continuous Functions](https://doi.org/10.1093/imrn/rnv340). International Mathematics Research Notices **2016**, 5988–6017. [Sections 3–4 of the preprint](https://arxiv.org/pdf/1501.00961#page=11) give the graph and gap criterion compared in the [stacking proof](layer-optima.md).
+- <a id="Goldstein2017"></a>`Goldstein2017` · Goldstein et al. (2017). [Translation Invariant Extensions of Finite Volume Measures](https://doi.org/10.1007/s10955-016-1595-8). Journal of Statistical Physics **166**, 765–782. Stationary extension of local probability laws.
+- <a id="Bertocchi2014"></a>`Bertocchi2014` · Bertocchi et al. (2014). [Defects and strain enhancements of second-harmonic generation in Si/Ge superlattices](https://doi.org/10.1063/1.4880756). The Journal of Chemical Physics **140**, 214705. The introduction discusses antiphase domains as a possible cause of a weaker optical signal in odd-layer stacks.
+- <a id="Schaetzle2023"></a>`Schaetzle2023` · Schätzle et al. (2023). [A Chemical Vapor Deposition Diamond Reactor for Controlled Thin-Film Growth with Sharp Layer Interfaces](https://doi.org/10.1002/pssa.202200351). physica status solidi (a) **220**, 2200351. Diamond growth and interface control.
+
 ## Random media and finite dependence
 
 - <a id="Jiao2010"></a>`Jiao2010` · Jiao et al. (2010). [Geometrical ambiguity of pair statistics. II. Heterogeneous media](https://doi.org/10.1103/PhysRevE.82.011106). Physical Review E **82**, 011106. Two-phase media with the same two-point statistics. See the [distinction from moment matching](moment-literature.md).
@@ -95,6 +135,7 @@ The sections follow the calculations that use each source. Entries link to the p
 - <a id="Holroyd2016"></a>`Holroyd2016` · Holroyd and Liggett (2016). [Finitely dependent coloring](https://doi.org/10.1017/fmp.2016.7). Forum of Mathematics, Pi **4**, e9. The distinction between block factors and finite dependence.
 - <a id="Pivato2001"></a>`Pivato2001` · Pivato (2001). [Building a Stationary Stochastic Process From a Finite-Dimensional Marginal](https://doi.org/10.4153/CJM-2001-016-3). Canadian Journal of Mathematics **53**, 382–413. Theorem 16 gives mixing extensions of interior finite marginal laws.
 - <a id="Galicza2026"></a>`Galicza2026` · Galicza and Pete (2026). [Sparse reconstruction in spin systems II: Ising and other factor of IID measures](https://doi.org/10.1007/s00440-025-01395-4). Probability Theory and Related Fields **195**, 1359–1454. Discussion of weak approximation by factors of independent labels on amenable groups.
+- <a id="Bradley2012"></a>`Bradley2012` · Bradley (2012). [On possible mixing rates for some strong mixing conditions for N-tuplewise independent random fields](https://www.math.uh.edu/~hjm/Vol38-3.html). Houston Journal of Mathematics **38**, 815–832. [Preprint](https://arxiv.org/abs/1107.3854). Stationarity, mixing and independence of finite tuples.
 
 ## Tetrahedral parity and higher correlations
 
@@ -128,7 +169,7 @@ The sections follow the calculations that use each source. Entries link to the p
 - <a id="Sun2022"></a>`Sun2022` · Sun et al. (2022). [Structural Damage Assessment Using Multiple-Stage Dynamic Flexibility Analysis](https://doi.org/10.3390/aerospace9060295). Aerospace **9**, 295.
 - <a id="Bhatia2000"></a>`Bhatia2000` · Bhatia and Davis (2000). [A Better Bound on the Variance](https://doi.org/10.1080/00029890.2000.12005203). The American Mathematical Monthly **107**, 353–357.
 - <a id="Wang2026"></a>`Wang2026` · Wang et al. (2026). [Inelastic neutron scattering signatures of chiral phonons](https://doi.org/10.1103/nmdy-9tkl). Physical Review B **114**, 034302.
-- <a id="Grimes2026"></a>`Grimes2026` · Grimes et al. (2026). [Electric-field switching of g-wave phonon chirality in ferroelectric BaTiO3](https://doi.org/10.1038/s41563-026-02737-w). Nature Materials.
+- <a id="Grimes2026"></a>`Grimes2026` · Grimes et al. (2026). [Electric-field switching of g-wave phonon chirality in ferroelectric BaTiO3](https://doi.org/10.1038/s41563-026-02737-w). Nature Materials, published online 7 September 2026.
 
 ## Diamond isotopes and Weyl phonons
 

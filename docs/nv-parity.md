@@ -10,11 +10,15 @@ The [geometric threshold](probe-radius.md) addresses a different question. A per
 
 ![Local shell geometry, unresolved spectral test and initial optical comparison](figures/shells.png)
 
+Panel **b** uses a hypothetical outer splitting. Panel **c** compares only the first-shell response to published data. The [site assignment and tensor check](nv-feasibility.md) explains why one cannot read panel **b** as a prediction for these particular atoms.
+
 ## The geometry
 
 Use the [diamond convention](isotope-order.md) with A at the origin and B at $a(1,1,1)/4$. Register the cubic axes and let $d=V-N$ point **from nitrogen to vacancy**. A positive product $d_xd_yd_z$ places N on A, a negative product on B. An undirected axis loses this information. [Michl et al.](https://doi.org/10.1063/1.4868128) measured a preferential polarity in (111) growth, distinct from alignment along the axis.
 
-Let $h(R)$ be the pre-substitution indicator of ¹³C on the nitrogen sublattice. With N at $R$, let $K(R)$ count the heavy carbons among the three remaining neighbours of V. Let $L(R)$ count the heavy carbons in the six-site orbit at third-neighbour distance. In units of $a/4$ this orbit has $r=C-V$, $r^2=11$, $r\cdot(-d)=3$. It excludes the two other three-site orbits at that radius. The choice follows the six equivalent $C_g$ positions in the EPR assignment of [Felton et al., Sec. V D](https://doi.org/10.1103/PhysRevB.79.075203).
+Let $h(R)$ be the pre-substitution indicator of ¹³C on the nitrogen sublattice. With N at $R$, let $K(R)$ count the heavy carbons among the three remaining neighbours of V. Let $L(R)$ count the heavy carbons in the six-site orbit at third-neighbour distance. In units of $a/4$ this orbit has $r=C-V$, $r^2=11$, $r\cdot(-d)=3$. It excludes the two other three-site orbits at that radius. The count theorem below fixes these sites by their coordinates alone.
+
+**Spectroscopic correction.** The earlier illustration associated the six-site geometry of the [historic EPR assignment](references.md#Felton2009) with an outer splitting near 14 MHz. [Smeltzer et al., Table 1](references.md#Smeltzer2011) place the six and three sites with 13.72 and 12.78 MHz splittings around 3.89 and 3.90 Å. Their unresolved E/F groups near 2.93 and 2.96 Å have a splitting around 4.2 MHz. The [independent tensor check](nv-feasibility.md) gives the same separation of scales. The strong groups lie at squared radius **19**, whereas $L$ is at **11**. They require a [different count theorem](strong-shells.md).
 
 For $d=(1,1,1)$ the three remaining first neighbours relative to N are at the primitive translations $u_1,u_2,u_3$ given by permutations of $(0,2,2)$. The six outer sites are at $u_i-u_j$ for $i\ne j$. The other directed choices give equivalent primitive bases. All nine positions lie on the N sublattice.
 
@@ -128,7 +132,7 @@ The intervals allow arbitrary incoherent populations at fixed detected shell fra
 
 ## Two ways to get the wrong sign
 
-**Correlated outer shells.** In a separate secular control, add $L$ independent unpolarized spins with common 14 MHz splitting. This scale is motivated by [Mizuochi et al., Figs. 1 and 3](https://doi.org/10.1103/PhysRevB.80.041201). Their linewidth model includes nine outer sites. Here we retain just the six-site orbit to isolate a correlation. Conditional on $K,L$ the fundamental becomes
+**Correlated outer shells.** In a synthetic secular control, assign the $L$ independent unpolarized spins a common 14 MHz splitting to stress the response. This scale is motivated by [Mizuochi et al., Figs. 1 and 3](https://doi.org/10.1103/PhysRevB.80.041201). Their linewidth model includes nine outer sites. Here we retain just the six-site orbit to isolate a correlation. Conditional on $K,L$ the fundamental becomes
 
 $$
 (-1)^K\cos^L(\pi\,14/131.14).

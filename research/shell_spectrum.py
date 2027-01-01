@@ -209,6 +209,11 @@ def check():
     shifted = (response(time * 0.001, 3, 5, 14, shift=0.050) @ w)[~FLAG].mean()
     assert shifted > 1.8e-6
     print(f"+50 kHz frequency offset, parent score {shifted:.5g}")
+    # A reassignment to a plausible scalar scale for the actual r²=11 group.
+    # This is a stress test of the original filter, not a spin-Hamiltonian fit.
+    revised = response(time * 0.001, 1, 5, 4.2) @ w
+    assert revised[~FLAG].mean() > 0.023 > revised[FLAG].min()
+    print(f"4.2 MHz, perfect parent score {revised[~FLAG].mean():.6f}")
     assert wrong > 9e-6
     print(f"13.7 MHz instead of 14 MHz, parent score {wrong:.5g}")
 
